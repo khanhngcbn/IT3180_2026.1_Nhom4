@@ -27,6 +27,10 @@ public class BillService {
     private BillRepository billRepository;
     @Autowired
     private ApartmentRepository apartmentRepository;
+    @Autowired
+    private NotificationService notificationService;
+    @Autowired
+    private ResidentRepository residentRepository;
 
     public List<Bill> getAllBills() {
         return billRepository.findAll();
@@ -178,7 +182,9 @@ public class BillService {
         bill.setStatus(BillStatus.UNPAID);
         
         billRepository.save(bill);
-        
+
+        sendBillNotification(bill);
+
         Apartment apartment = apartmentRepository.findByApartmentNumber(billDTO.getApartmentNumber());
         if (apartment != null) {
             Set<Long> billIds = apartment.getBillIds();
@@ -205,6 +211,8 @@ public class BillService {
         bill.setStatus(BillStatus.UNPAID);
         bill.setAmount((double) apartment.getArea() * fee);
         billRepository.save(bill);
+
+        sendBillNotification(bill);
 
         // Gán bill vào căn hộ
         if (apartment != null) {
@@ -245,6 +253,63 @@ public class BillService {
     }
     public Optional<Bill> findById(Long id) {
         return billRepository.findById(id);
+    }
+
+    private void sendBillNotification(Bill bill) {
+        Apartment apartment = apartmentRepository.findByApartmentNumber(bill.getApartmentNumber());
+        if (apartment == null || apartment.getResidentIds() == null || apartment.getResidentIds().isEmpty()) {
+            return;
+        }
+
+        List<Resident> residents = residentRepository.findAllById(apartment.getResidentIds());
+
+        String notificationMessage = String.format(
+                "Hóa đơn %s mới cho căn hộ %s. Số tiền: %,.0f VNĐ. Hạn thanh toán: %s",
+                bill.getBillType(),
+                bill.getApartmentNumber(),
+                bill.getAmount(),
+                bill.getDueDate().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
+        );
+
+        for (Resident resident : residents) {
+            notificationService.createNotification(
+                    resident.getId(),
+                    notificationMessage,
+                    "Bill: " + bill.getDescription(),
+                    "/bills/" + bill.getId() + "/payment"
+            );
+        }
+    }
+
+    @Scheduled(cron = "0 0 8 * * ?")
+    @Transactional
+    public void sendPaymentReminders() {
+        LocalDate today = LocalDate.now();
+        LocalDate reminderDate = today.plusDays(5);
+
+        List<Bill> billsWithDueDateApproaching = billRepository.findBillsWithDueDateApproaching(reminderDate, BillStatus.UNPAID);
+
+        for (Bill bill : billsWithDueDateApproaching) {
+            Apartment apartment = apartmentRepository.findByApartmentNumber(bill.getApartmentNumber());
+            if (apartment == null || apartment.getResidentIds() == null || apartment.getResidentIds().isEmpty()) {
+                continue;
+            }
+
+            Set<Long> residentIds = apartment.getResidentIds();
+            String reminderMessage = String.format(
+                    "NHẮC NHỞ THANH TOÁN: Hóa đơn %s cho căn hộ %s sắp đến hạn. " +
+                    "Số tiền: %,.0f VNĐ. Hạn thanh toán: %s. Vui lòng thanh toán đúng hạn!",
+                    bill.getBillType(),
+                    bill.getApartmentNumber(),
+                    bill.getAmount(),
+                    bill.getDueDate().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
+            );
+
+            for (Long residentId : residentIds) {
+                notificationService.createNotification(residentId, reminderMessage,
+                        "Bill: " + bill.getDescription(), "/bills/" + bill.getId() + "/payment");
+            }
+        }
     }
 
     @Transactional

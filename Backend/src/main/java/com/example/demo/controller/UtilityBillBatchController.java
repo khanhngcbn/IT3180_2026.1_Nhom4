@@ -29,6 +29,9 @@ public class UtilityBillBatchController {
     @Autowired
     private ApartmentFeeUnitService feeUnitService;
 
+    @Autowired
+    private NotificationService notificationService;
+
 
     @GetMapping
     public ResponseEntity<Map<String, Object>> getUtilityBillsData() {
@@ -121,11 +124,21 @@ public class UtilityBillBatchController {
                 if (apartment != null) {
                     apartment.getBillIds().add(bill.getId());
                     apartmentService.save(apartment);
+                    if (apartment.getResidentIds() != null) {
+                        for (Long residentId : apartment.getResidentIds()) {
+                            notificationService.createNotification(
+                                    residentId,
+                                    "Hoá đơn mới: " + bill.getDescription() + " - " + bill.getAmount() + " VND",
+                                    "Bill: " + bill.getDescription(),
+                                    "/bills/" + bill.getId() + "/payment"
+                            );
+                        }
+                    }
                 }
             }
             
             Map<String, Object> response = new HashMap<>();
-            response.put("message", String.format("Đã tạo %d khoản thu điện nước!", newBills.size()));
+            response.put("message", String.format("Đã tạo %d khoản thu điện nước và gửi thông báo cho cư dân!", newBills.size()));
             response.put("status", "success");
             response.put("billsCount", newBills.size());
             response.put("bills", newBills);
