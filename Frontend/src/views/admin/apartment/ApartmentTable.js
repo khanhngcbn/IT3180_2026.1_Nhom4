@@ -42,7 +42,7 @@ import { MdCancel, MdCheckCircle } from 'react-icons/md';
 import AppartmentModal from './ApartmentModal';
 import columnsDataIcon from '../dataTables/components/AppartmentIconButton';
 import UserListModal from '../dataTables/components/UserListModal';
-import { FiPlus, FiFilter, FiCheckSquare, FiXSquare, FiEdit } from 'react-icons/fi';
+import { FiPlus, FiFilter, FiCheckSquare, FiXSquare, FiDownload, FiEdit } from 'react-icons/fi';
 
 const columnHelper = createColumnHelper();
 const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
@@ -239,6 +239,56 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
     setData(newData);
     setCurrentPage(1);
     setIsLoading(false);
+  };
+
+  const handleExport = async () => {
+    setIsLoading(true);
+    try {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        throw new Error('Authentication failed: No token found!');
+      }
+
+      const response = await fetch(`${API_BASE_URL}/api/export/apartments`, {
+        method: 'GET',
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to export apartments');
+      }
+
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'apartments.xlsx';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+
+      toast({
+        title: 'Export Successful!',
+        description: 'The apartment data has been exported to an Excel file.',
+        status: 'success',
+        duration: 2000,
+        isClosable: true,
+      });
+    } catch (error) {
+      console.error('Error exporting apartments:', error);
+      toast({
+        title: 'Export Failed!',
+        description: 'An error occurred while exporting the apartment data.',
+        status: 'error',
+        duration: 2000,
+        isClosable: true,
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
 
@@ -700,6 +750,19 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
             onClick={handleSetStatus}
           >
             Set Status
+          </Button>
+          <Button
+            leftIcon={<FiDownload />}
+            variant="darkBrand"
+            color="white"
+            fontSize="sm"
+            fontWeight="500"
+            borderRadius="10px"
+            px="15px"
+            py="5px"
+            onClick={handleExport}
+          >
+            Export
           </Button>
         </Flex>
         <Box w={{ base: '100%', md: '300px' }}>

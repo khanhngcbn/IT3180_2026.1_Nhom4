@@ -32,6 +32,7 @@ import {
   FiUserCheck, 
   FiUserX, 
   FiTrash2, 
+  FiBell, 
   FiDownload 
 } from 'react-icons/fi';
 import { useToast } from '@chakra-ui/react';
@@ -50,6 +51,7 @@ import { IconButton } from '@chakra-ui/react';
 import { MdCancel, MdCheckCircle } from 'react-icons/md';
 import UserModal from './UserModal';
 import UserFilterModal from './FilterModal';
+import NotificationModal from './NotifModal';
 import columnsIcon from './IconButton';
 
 const columnHelper = createColumnHelper();
@@ -552,6 +554,16 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
       onOpen: onDeleteModalOpen,
       onClose: onDeleteModalClose,
   } = useDisclosure();
+  const {
+      isOpen: isNotifyModalOpen,
+      onOpen: onNotifyModalOpen,
+      onClose: onNotifyModalClose,
+  } = useDisclosure();
+  const {
+      isOpen: isNotificationModalOpen,
+      onOpen: onNotificationModalOpen,
+      onClose: onNotificationModalClose,
+  } = useDisclosure();
   const [searchTerm, setSearchTerm] = React.useState('');
 
   // Debounce search term to prevent excessive filtering
@@ -883,6 +895,26 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
       }
   };
 
+  const handleBatchNotify = async () => {
+      if (selectedRows.length === 0) {
+          toast({
+              title: 'No users selected!',
+              description: 'Please select at least one user to notify.',
+              status: 'warning',
+              duration: 2000,
+              isClosable: true,
+          });
+          return;
+      }
+      onNotifyModalOpen();
+  };
+
+  const handleConfirmNotify = () => {
+      localStorage.setItem('ids', JSON.stringify(selectedRows));
+      onNotifyModalClose();
+      onNotificationModalOpen();
+  };
+
   const columns = generateColumns(
       columnsConfig,
       textColor,
@@ -1046,6 +1078,19 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
                       onClick={handleBatchDelete}
                   >
                       Delete
+                  </Button>
+                  <Button
+                      leftIcon={<FiBell />}
+                      variant="darkBrand"
+                      color="white"
+                      fontSize="sm"
+                      fontWeight="500"
+                      borderRadius="10px"
+                      px="15px"
+                      py="5px"
+                      onClick={handleBatchNotify}
+                  >
+                      Notify
                   </Button>
                   <Button
                       leftIcon={<FiDownload />}
@@ -1258,6 +1303,37 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
               </ModalContent>
           </Modal>
 
+          <Modal isOpen={isNotifyModalOpen} onClose={onNotifyModalClose}>
+              <ModalOverlay />
+              <ModalContent>
+                  <ModalHeader>Confirm Notification</ModalHeader>
+                  <ModalCloseButton />
+                  <ModalBody>
+                      Are you sure you want to send notifications to {selectedRows.length} users?
+                  </ModalBody>
+                  <ModalFooter>
+                      <Button variant="ghost" mr={3} onClick={onNotifyModalClose}>
+                          Cancel
+                      </Button>
+                      <Button
+                          bg="gray.700"
+                          color="white"
+                          onClick={handleConfirmNotify}
+                      >
+                          Notify
+                      </Button>
+                  </ModalFooter>
+              </ModalContent>
+          </Modal>
+
+          <NotificationModal
+              isOpen={isNotificationModalOpen}
+              onClose={() => {
+                  onNotificationModalClose();
+                  setSelectedRows([]);
+              }}
+              tableData={tableData}
+          />
       </Card>
   );
 }

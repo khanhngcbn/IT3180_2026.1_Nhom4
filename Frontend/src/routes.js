@@ -13,6 +13,7 @@ import {
   MdElectricalServices,
   MdSell,
   MdPeople,
+  MdNotifications,
   MdExplore,
   MdLocationCity,
 } from 'react-icons/md';
@@ -27,6 +28,7 @@ import FeeUnitList from "views/admin/feeUnit/FeeUnitList";
 import FeeUnitForm from "views/admin/feeUnit/FeeUnitForm";
 // import BatchBillCreation from "views/admin/utilities/BatchBillCreation";
 import UtilityBillsCreation from "views/admin/utilities/UtilityBillsCreation";
+import Notif from "views/admin/notif";
 import Bill from "views/admin/bill";
 
 // User Imports (if there are differences in the future)
@@ -113,6 +115,13 @@ export const adminRoutes = [
     path: '/utility-bills',
     icon: <Icon as={MdElectricalServices} width="20px" height="20px" color="inherit" />,
     component: <UtilityBillsCreation />,
+  },
+  {
+    name: 'Notification Service',
+    layout: '/admin',
+    path: '/notifications',
+    icon: <Icon as={MdNotifications} width="20px" height="20px" color="inherit" />,
+    component: <Notif />,
   },
 ];
 
