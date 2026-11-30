@@ -31,6 +31,8 @@ public class BillService {
     private NotificationService notificationService;
     @Autowired
     private ResidentRepository residentRepository;
+    @Autowired
+    private SepayQrService sepayQrService;
 
     public List<Bill> getAllBills() {
         return billRepository.findAll();
@@ -183,6 +185,16 @@ public class BillService {
         
         billRepository.save(bill);
 
+        bill.setPaymentReferenceCode(sepayQrService.generateReferenceCode(bill));
+        try {
+            String qrCodeUrl = sepayQrService.generateQrCodeUrl(bill, false);
+            bill.setQrCodeUrl(qrCodeUrl);
+            billRepository.save(bill);
+        } catch (Exception e) {
+            bill.setPaymentError("Lỗi tạo mã QR: " + e.getMessage());
+            billRepository.save(bill);
+        }
+
         sendBillNotification(bill);
 
         Apartment apartment = apartmentRepository.findByApartmentNumber(billDTO.getApartmentNumber());
@@ -211,6 +223,16 @@ public class BillService {
         bill.setStatus(BillStatus.UNPAID);
         bill.setAmount((double) apartment.getArea() * fee);
         billRepository.save(bill);
+
+        bill.setPaymentReferenceCode(sepayQrService.generateReferenceCode(bill));
+        try {
+            String qrCodeUrl = sepayQrService.generateQrCodeUrl(bill, false);
+            bill.setQrCodeUrl(qrCodeUrl);
+            billRepository.save(bill);
+        } catch (Exception e) {
+            bill.setPaymentError("Lỗi tạo mã QR: " + e.getMessage());
+            billRepository.save(bill);
+        }
 
         sendBillNotification(bill);
 
@@ -309,6 +331,39 @@ public class BillService {
                 notificationService.createNotification(residentId, reminderMessage,
                         "Bill: " + bill.getDescription(), "/bills/" + bill.getId() + "/payment");
             }
+        }
+    }
+
+    @Transactional
+    public Bill regenerateQrCode(Long billId) {
+        Bill bill = billRepository.findById(billId)
+            .orElseThrow(() -> new RuntimeException("Không tìm thấy hóa đơn"));
+
+        if (bill.isPaid()) {
+            throw new RuntimeException("Hóa đơn đã được thanh toán, không thể tạo lại mã QR");
+        }
+
+        try {
+            bill.setPaymentReferenceCode(sepayQrService.generateReferenceCode(bill));
+            String qrCodeUrl = sepayQrService.generateQrCodeUrl(bill, false);
+            bill.setQrCodeUrl(qrCodeUrl);
+            bill.setPaymentError(null);
+            billRepository.save(bill);
+        } catch (Exception e) {
+            bill.setPaymentError("Lỗi tạo mã QR: " + e.getMessage());
+            billRepository.save(bill);
+            throw new RuntimeException("Không thể tạo mã QR: " + e.getMessage());
+        }
+
+        return bill;
+    }
+
+    public void regenerateAllQrCode() {
+        List<Bill> bills = billRepository.findAll();
+        for (Bill bill : bills) {
+            String qrCodeUrl = sepayQrService.generateQrCodeUrl(bill, false);
+            bill.setQrCodeUrl(qrCodeUrl);
+            billRepository.save(bill);
         }
     }
 

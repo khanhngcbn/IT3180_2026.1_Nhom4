@@ -44,7 +44,10 @@ public class InvoiceService {
     
     @Autowired
     private NotificationService notificationService;
-    
+
+    @Autowired
+    private SepayQrService sepayQrService;
+
     @Autowired
     private WordDocumentService wordDocumentService;
     
@@ -137,10 +140,21 @@ public class InvoiceService {
             billRepository.save(bill);
         }
         invoice.setDescription("Hóa đơn " + apartmentNumber + " " + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss")));
+        invoice.setPaymentReferenceCode(sepayQrService.generateInvoiceReferenceCode(invoice));
+        invoice.setQrCodeUrl(sepayQrService.generateQrCodeUrl(invoice, false));
         invoice = invoiceRepository.save(invoice);
         sendInvoiceNotification(invoice, new ArrayList<>(apartment.getResidentIds()));
         
         return invoice;
+    }
+
+    public void regenerateAllQrCode() {
+        List<Invoice> invoices = invoiceRepository.findAll();
+        for (Invoice invoice : invoices) {
+            String qrCodeUrl = sepayQrService.generateQrCodeUrl(invoice, false);
+            invoice.setQrCodeUrl(qrCodeUrl);
+            invoiceRepository.save(invoice);
+        }
     }
     
     public ByteArrayOutputStream generateInvoiceDocument(Long invoiceId) {

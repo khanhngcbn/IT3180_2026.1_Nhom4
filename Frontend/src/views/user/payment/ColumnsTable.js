@@ -23,6 +23,7 @@ import {
     Link,
   } from '@chakra-ui/react';
   import * as React from 'react';
+  import { useToast } from '@chakra-ui/react';
   import { HStack } from '@chakra-ui/react';
   import { WarningIcon } from '@chakra-ui/icons';
   import {
@@ -32,24 +33,81 @@ import {
     getSortedRowModel,
     useReactTable,
   } from '@tanstack/react-table';
+  import axios from 'axios';
   import { MdCheckCircle, MdCancel, MdHourglassEmpty, MdAutorenew } from 'react-icons/md';
   // Custom components
   import Card from 'components/card/Card';
   import Menu from 'components/menu/TableMenu';
+  import PaymentModal from './PaymentModal';
   
   const columnHelper = createColumnHelper();
+  const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
   
-  export default function BillPaymentTable({ tableData, columnsConfig }) {
+  export default function BillPaymentTable({ tableData, columnsConfig, refreshData }) {
     const [sorting, setSorting] = React.useState([]);
     const textColor = useColorModeValue('secondaryGray.900', 'white');
     const borderColor = useColorModeValue('gray.200', 'whiteAlpha.100');
+    const toast = useToast();
     const [data, setData] = React.useState([]);
     const [originalData, setOriginalData] = React.useState([]);
+    const [error, setError] = React.useState('');
     const [currentPage, setCurrentPage] = React.useState(1);
     const [isVisible, setIsVisible] = React.useState(true);
     const rowsPerPage = 5;
+    const [mode, setMode] = React.useState('');
+    const [selectedBillId, setSelectedBillId] = React.useState(null);
     const [selectedContent, setSelectedContent] = React.useState('');
+    const { isOpen, onOpen, onClose } = useDisclosure(); // For PaymentModal
     const contentDisclosure = useDisclosure(); // For content view modal
+    const [newPayment, setNewPayment] = React.useState({
+      title: '',
+      content: '',
+      type: 'Payment',
+    });
+  
+    const handleSubmit = async (formData) => {
+      setError([]);
+      try {
+        const token = localStorage.getItem('token');
+        if (!token) {
+          throw new Error('Authentication failed: No token found!');
+        }
+  
+        const response = await axios.post(
+          `${API_BASE_URL}/api/payments/process`,
+          formData,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+              'Content-Type': 'application/json',
+            },
+          },
+        );
+  
+        if (response.status === 200) {
+          toast({
+            title: 'Payment Submitted!',
+            description: 'Your payment has been successfully submitted.',
+            status: 'success',
+            duration: 2000,
+            isClosable: true,
+          });
+          refreshData();
+          onClose();
+        }
+      } catch (err) {
+        console.error('Submit Error:', err);
+        const errorMessage = err.response?.data?.message || 'Error in server, please try later.';
+        setError([errorMessage]);
+        toast({
+          title: 'Payment Failed!',
+          description: errorMessage,
+          status: 'error',
+          duration: 2000,
+          isClosable: true,
+        });
+      }
+    };
   
     React.useEffect(() => {
       if (Array.isArray(tableData)) {
@@ -190,7 +248,38 @@ import {
         }),
       );
   
-      return dataColumns;
+      const actionColumn = columnHelper.display({
+        id: 'action',
+        header: () => (
+          <Text fontSize={{ sm: '10px', lg: '12px' }} color="gray.400">
+            ACTION
+          </Text>
+        ),
+        cell: (info) => {
+          const row = info.row.original;
+          const isDisabled = row.status === 'PAID';
+          return (
+            <Button
+              colorScheme="green"
+              fontSize="sm"
+              fontWeight="500"
+              borderRadius="10px"
+              px="15px"
+              py="5px"
+              isDisabled={isDisabled}
+              onClick={() => {
+                setSelectedBillId(row.id);
+                setMode('pay');
+                onOpen();
+              }}
+            >
+              Pay
+            </Button>
+          );
+        },
+      });
+  
+      return [...dataColumns, actionColumn];
     };
   
     const columns = generateColumns(columnsConfig);
@@ -334,6 +423,11 @@ import {
           </>
         )}
   
+            <PaymentModal
+            isOpen={isOpen}
+            onClose={onClose}
+            id={selectedBillId}
+            />
   
         <Modal isOpen={contentDisclosure.isOpen} onClose={contentDisclosure.onClose} size="2xl">
           <ModalOverlay />
