@@ -54,6 +54,11 @@ public class InvoiceService {
     @Autowired
     private PdfDocumentService pdfDocumentService;
 
+    @Autowired
+    private ResidentContributionRepository residentContributionRepository;
+    @Autowired
+    private ContributionRepository contributionRepository;
+
     private static final DateTimeFormatter INVOICE_NUMBER_FORMAT = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
 
     public List<Invoice> findAll() {
@@ -247,7 +252,13 @@ public class InvoiceService {
             bill.setLastCheckTime(LocalDateTime.now());
         }
         billRepository.saveAll(bills);
-        
+
+        residentContributionRepository.findByInvoiceId(invoiceId).ifPresent(contribution -> {
+            contribution.setPaymentStatus(PaymentStatus.PAID);
+            contribution.setPaidAt(LocalDateTime.now());
+            residentContributionRepository.save(contribution);
+        });
+
         System.out.println("Admin " + username + " đã xác nhận thanh toán cho hóa đơn ID: " + invoiceId);
         
         Apartment apartment = apartmentRepository.findByApartmentNumber(invoice.getApartmentNumber());
@@ -287,7 +298,19 @@ public class InvoiceService {
                     bill.setLastCheckTime(LocalDateTime.now());
                 }
                 billRepository.saveAll(bills);
-                
+
+                residentContributionRepository.findByInvoiceId(invoice.getId()).ifPresent(contribution -> {
+                    contribution.setPaymentStatus(PaymentStatus.PAID);
+                    contribution.setPaidAt(LocalDateTime.now());
+                    contribution.setTransactionId(transactionId);
+                    residentContributionRepository.save(contribution);
+
+                    contributionRepository.findById(contribution.getContributionId()).ifPresent(contribution1 -> {
+                        contribution1.setCurrentAmount(contribution1.getCurrentAmount() + contribution.getAmount());
+                        contributionRepository.save(contribution1);
+                    });
+                });
+
                 Apartment apartment = apartmentRepository.findByApartmentNumber(invoice.getApartmentNumber());
                 if (apartment != null) {
                     sendPaymentConfirmation(invoice, new ArrayList<>(apartment.getResidentIds()));

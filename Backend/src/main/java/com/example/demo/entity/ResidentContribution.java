@@ -33,6 +33,9 @@ public class ResidentContribution {
     @Column(name = "note", length = 1000)
     private String note;
 
+    @Column(name = "qr_code")
+    private String qrCode;
+
     @Column(name = "payment_status", nullable = false)
     @Enumerated(EnumType.STRING)
     private PaymentStatus paymentStatus;
@@ -40,11 +43,17 @@ public class ResidentContribution {
     @Column(name = "paid_at")
     private LocalDateTime paidAt;
 
+    @Column(name = "transaction_id")
+    private String transactionId;
+
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
+
+    @Column(name = "invoice_id")
+    private Long invoiceId;
 
     @Column(name = "contribution_type_name")
     private String contributionName;

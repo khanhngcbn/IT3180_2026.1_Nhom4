@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface ResidentContributionRepository extends JpaRepository<ResidentContribution, Long> {
@@ -14,4 +15,5 @@ public interface ResidentContributionRepository extends JpaRepository<ResidentCo
     List<ResidentContribution> findByApartmentNumber(String apartmentNumber);
     List<ResidentContribution> findByPaymentStatus(PaymentStatus paymentStatus);
     List<ResidentContribution> findByContributionIdAndPaymentStatus(Long contributionId, PaymentStatus paymentStatus);
+    Optional<ResidentContribution> findByInvoiceId(Long invoiceId);
 } 

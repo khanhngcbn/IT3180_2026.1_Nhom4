@@ -132,7 +132,8 @@ const ContributeModal = ({ isOpen, onClose, contribution, onRefresh }) => {
         id: response,
         contributionName: contribution.title || contribution.name,
         amount: Number(formValues.amount),
-        createdDate: new Date()
+        createdDate: new Date(),
+        transferContent: `CONTRIBUTION_${response}`
       });
 
       toast({
@@ -197,12 +198,12 @@ const ContributeModal = ({ isOpen, onClose, contribution, onRefresh }) => {
             <Box>
               <Alert status="success" mb={4}>
                 <AlertIcon />
-                Contribution recorded! The management board will confirm your payment.
+                Contribution successful! Please make payment using the information below.
               </Alert>
 
               <Flex direction="column" gap={3}>
                 <Flex justify="space-between">
-                  <Text fontWeight="bold">Contribution ID:</Text>
+                  <Text fontWeight="bold">Invoice ID:</Text>
                   <Text>{invoice.id}</Text>
                 </Flex>
                 <Flex justify="space-between">
@@ -219,9 +220,18 @@ const ContributeModal = ({ isOpen, onClose, contribution, onRefresh }) => {
                 </Flex>
                 <Flex justify="space-between">
                   <Text fontWeight="bold">Status:</Text>
-                  <Text color="orange.500">Unpaid</Text>
+                  <Text color="orange.500">Pending Payment</Text>
                 </Flex>
 
+                <Divider my={2} />
+
+                <Text fontWeight="bold" mb={2}>Payment Information:</Text>
+                <Box bg="gray.50" p={3} borderRadius="md">
+                  <Text>Bank: {invoice.bankInfo?.bankName || 'Vietcombank'}</Text>
+                  <Text>Account Number: {invoice.bankInfo?.accountNumber || '1234567890'}</Text>
+                  <Text>Account Name: {invoice.bankInfo?.accountName || 'BLUEMOON APARTMENT'}</Text>
+                  <Text fontWeight="semibold">Payment Reference: {invoice.transferContent}</Text>
+                </Box>
               </Flex>
             </Box>
           ) : (

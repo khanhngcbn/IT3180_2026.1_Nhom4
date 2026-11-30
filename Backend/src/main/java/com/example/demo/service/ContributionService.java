@@ -5,17 +5,20 @@ import com.example.demo.entity.Apartment;
 import com.example.demo.entity.Bill;
 import com.example.demo.entity.Contribution;
 import com.example.demo.entity.ContributionType;
+import com.example.demo.entity.Invoice;
 import com.example.demo.entity.Resident;
 import com.example.demo.entity.ResidentContribution;
 import com.example.demo.entity.User;
 import com.example.demo.enums.BillStatus;
 import com.example.demo.enums.BillType;
 import com.example.demo.enums.ContributionStatus;
+import com.example.demo.enums.InvoiceStatus;
 import com.example.demo.enums.PaymentStatus;
 import com.example.demo.repository.ApartmentRepository;
 import com.example.demo.repository.BillRepository;
 import com.example.demo.repository.ContributionRepository;
 import com.example.demo.repository.ContributionTypeRepository;
+import com.example.demo.repository.InvoiceRepository;
 import com.example.demo.repository.ResidentRepository;
 import com.example.demo.repository.ResidentContributionRepository;
 import com.example.demo.repository.UserRepository;
@@ -29,6 +32,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
@@ -54,6 +58,18 @@ public class ContributionService {
 
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private InvoiceRepository invoiceRepository;
+
+    @Autowired
+    private InvoiceService invoiceService;
+
+    @Autowired
+    private NotificationService notificationService;
+    
+    @Autowired
+    private SepayQrService sepayQrService;
 
     public List<ContributionDTO> getAllContributions() {
         List<Contribution> contributions = contributionRepository.findAll();
@@ -155,6 +171,7 @@ public class ContributionService {
         contribution.setTargetAmount(dto.getTargetAmount());
         contribution.setCreatedBy(currentUserId);
         contribution.setStatus(ContributionStatus.ACTIVE);
+        contribution.setIsNotified(false);
 
         return contributionRepository.save(contribution);
     }
@@ -209,6 +226,24 @@ public class ContributionService {
         }
 
         contribution.setStatus(ContributionStatus.ACTIVE);
+        contributionRepository.save(contribution);
+    }
+
+    @Transactional
+    public void sendNotification(Long id) {
+        Contribution contribution = contributionRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Không tìm thấy khoản đóng góp"));
+
+        if (contribution.getIsNotified()) {
+            throw new RuntimeException("Đã gửi thông báo cho khoản đóng góp này");
+        }
+
+        String message = "Có khoản đóng góp mới: " + contribution.getTitle() + 
+                ". Thời gian đóng góp từ " + contribution.getStartDate() + 
+                " đến " + contribution.getEndDate();
+        
+        contribution.setIsNotified(true);
+        contribution.setNotificationSentAt(LocalDateTime.now());
         contributionRepository.save(contribution);
     }
 
@@ -369,7 +404,36 @@ public class ContributionService {
         residentContribution.setPaymentStatus(PaymentStatus.UNPAID);
         residentContribution.setCreatedAt(LocalDateTime.now());
         
-        residentContributionRepository.save(residentContribution);
+        ResidentContribution savedContribution = residentContributionRepository.save(residentContribution);
+        
+        Invoice invoice = new Invoice();
+        invoice.setInvoiceNumber("INV-" + UUID.randomUUID().toString().substring(0, 8));
+        invoice.setApartmentNumber(apartment.getApartmentNumber());
+        invoice.setResidentName(resident.getFullName());
+        invoice.setTotalAmount(amount.longValue());
+        invoice.setDescription("Đóng góp: " + contribution.getTitle());
+        invoice.setStatus(InvoiceStatus.UNPAID);
+        invoice.setCreatedAt(LocalDateTime.now());
+        invoice.setDueDate(LocalDate.now().plusDays(30));
+        invoice.setBillIds(new ArrayList<>()); 
+        
+        Invoice savedInvoice = invoiceRepository.save(invoice);
+        
+        String qrCodeUrl = sepayQrService.generateQrCodeUrl(savedInvoice, false);
+        savedInvoice.setQrCodeUrl(qrCodeUrl);
+        invoiceRepository.save(savedInvoice);
+        
+        savedContribution.setInvoiceId(savedInvoice.getId());
+        savedContribution.setQrCode(qrCodeUrl);
+        residentContributionRepository.save(savedContribution);
+        
+        notificationService.createNotification(
+            resident.getId(), 
+            "Khoản đóng góp mới: " + contribution.getTitle() + 
+            " với số tiền " + amount + " VNĐ đã được tạo cho căn hộ của bạn.",
+                "Contribution: " + contribution.getTitle(),
+                "/users/" + contribution.getId() + "/contribute"
+        );
     }
 
     private ContributionDTO convertToDTO(Contribution contribution) {
@@ -385,6 +449,8 @@ public class ContributionService {
         dto.setCreatedAt(contribution.getCreatedAt());
         dto.setCreatedBy(contribution.getCreatedBy());
         dto.setStatus(contribution.getStatus());
+        dto.setIsNotified(contribution.getIsNotified());
+        dto.setNotificationSentAt(contribution.getNotificationSentAt());
 
         contributionTypeRepository.findById(contribution.getContributionTypeId())
                 .ifPresent(type -> dto.setContributionTypeName(type.getName()));
