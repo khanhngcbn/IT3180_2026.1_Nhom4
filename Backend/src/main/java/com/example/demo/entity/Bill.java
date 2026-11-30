@@ -42,7 +42,13 @@ public class Bill {
 
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
-    
+
+    @Column(name = "last_check_time")
+    private LocalDateTime lastCheckTime;
+
+    @Column(name = "invoice_id")
+    private Long invoiceId;
+
     public boolean isPaid() {
         return this.status == BillStatus.PAID;
     }

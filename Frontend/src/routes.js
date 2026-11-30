@@ -11,6 +11,7 @@ import {
   MdReceiptLong,
   MdWaterDrop,
   MdElectricalServices,
+  MdLibraryBooks,
   MdSell,
   MdPeople,
   MdNotifications,
@@ -24,6 +25,8 @@ import Profile from 'views/admin/profile';
 import UserProfile from 'views/user/profile';
 import Contributions from 'views/admin/contributions';
 import UserContribution from 'views/user/contribution';
+import InvoicesAdmin from "views/admin/invoices";
+import UserInvoice from "views/user/invoice";
 import FeeUnitList from "views/admin/feeUnit/FeeUnitList";
 import FeeUnitForm from "views/admin/feeUnit/FeeUnitForm";
 // import BatchBillCreation from "views/admin/utilities/BatchBillCreation";
@@ -96,6 +99,13 @@ export const adminRoutes = [
     component: <Contributions />,
   },
   {
+    name: 'Invoice Management',
+    layout: '/admin',
+    path: '/invoices',
+    icon: <Icon as={MdLibraryBooks} width="20px" height="20px" color="inherit" />,
+    component: <InvoicesAdmin />,
+  },
+  {
     name: 'Fee Unit Management',
     layout: '/admin',
     path: '/fee-units',
@@ -154,6 +164,13 @@ export const userRoutes = [
     path: '/contribution',
     icon: <Icon as={MdAttachMoney} width="20px" height="20px" color="inherit" />,
     component: <UserContribution />,
+  },
+  {
+    name: 'Invoices',
+    layout: '/user',
+    path: '/invoice',
+    icon: <Icon as={MdReceiptLong} width="20px" height="20px" color="inherit" />,
+    component: <UserInvoice />,
   },
 ];
 
