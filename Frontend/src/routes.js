@@ -47,6 +47,7 @@ import SignUpCentered from 'views/auth/signUp';
 import VerifySignUpCentered from 'views/auth/verify';
 import ForgotSignUpCentered from 'views/auth/forgotPassword';
 import VerifyForgotSignUpCentered from 'views/auth/verifyForgot';
+import AdminComplaint from 'views/admin/complaint';
 import AdminApartment from 'views/admin/apartment';
 import UserTable from 'views/admin/user';
 import UserHomePage from 'views/user/homepage';
@@ -74,6 +75,13 @@ export const adminRoutes = [
     path: '/profile',
     icon: <Icon as={MdPerson} width="20px" height="20px" color="inherit" />,
     component: <Profile />,
+  },
+  {
+    name: 'Resident Complaints',
+    layout: '/admin',
+    path: '/complaint',
+    icon: <Icon as={MdFeedback} width="20px" height="20px" color="inherit" />,
+    component: <AdminComplaint />,
   },
   {
     name: 'Apartment Management',
