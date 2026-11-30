@@ -33,6 +33,8 @@ public class BillService {
     private ResidentRepository residentRepository;
     @Autowired
     private SepayQrService sepayQrService;
+    @Autowired
+    private ApartmentFeeUnitService apartmentFeeUnitService;
 
     public List<Bill> getAllBills() {
         return billRepository.findAll();
@@ -198,6 +200,52 @@ public class BillService {
         sendBillNotification(bill);
 
         Apartment apartment = apartmentRepository.findByApartmentNumber(billDTO.getApartmentNumber());
+        if (apartment != null) {
+            Set<Long> billIds = apartment.getBillIds();
+            if (billIds == null) {
+                billIds = new HashSet<>();
+            }
+            billIds.add(bill.getId());
+            apartment.setBillIds(billIds);
+            apartmentRepository.save(apartment);
+        }
+    }
+
+    public void saveParkingBill(ParkingRental rental) {
+        Bill bill = new Bill();
+        bill.setApartmentNumber(rental.getApartment().getApartmentNumber());
+        bill.setBillType(BillType.SERVICE_COST);
+        bill.setDueDate(rental.getEndDate());
+        bill.setDescription("Phí thuê bãi đỗ xe từ " + rental.getStartDate() + " đến " + rental.getEndDate());
+        bill.setStatus(BillStatus.UNPAID);
+
+        long days = ChronoUnit.DAYS.between(rental.getStartDate(), rental.getEndDate());
+
+        ApartmentFeeUnit apartmentFeeUnit = apartmentFeeUnitService.getFeeUnit();
+        long dailyRate = switch (rental.getParkingLot().getType()) {
+            case CAR -> apartmentFeeUnit.getCarParkingFeeByHour();
+            case MOTORBIKE -> apartmentFeeUnit.getMotorbikeParkingFeeByHour();
+            default -> throw new IllegalArgumentException("Loại phương tiện không hợp lệ");
+        };
+
+        double fee = dailyRate * days;
+        bill.setAmount(fee);
+
+        billRepository.save(bill);
+
+        bill.setPaymentReferenceCode(sepayQrService.generateReferenceCode(bill));
+        try {
+            String qrCodeUrl = sepayQrService.generateQrCodeUrl(bill, false);
+            bill.setQrCodeUrl(qrCodeUrl);
+            billRepository.save(bill);
+        } catch (Exception e) {
+            bill.setPaymentError("Lỗi tạo mã QR: " + e.getMessage());
+            billRepository.save(bill);
+        }
+
+        sendBillNotification(bill);
+
+        Apartment apartment = apartmentRepository.findByApartmentNumber(rental.getApartment().getApartmentNumber());
         if (apartment != null) {
             Set<Long> billIds = apartment.getBillIds();
             if (billIds == null) {

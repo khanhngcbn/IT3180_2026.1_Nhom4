@@ -334,6 +334,7 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
             ...formData,
             billIds: [],
             residentIds: [],
+            parkingRentals: []
           };
           setData((prevData) =>
             prevData.map((item) =>
