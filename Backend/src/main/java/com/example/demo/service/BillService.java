@@ -396,6 +396,10 @@ public class BillService {
         return billRepository.findAllById(billIds);
     }
 
+    public List<Bill> findByPaymentReferenceCode(String billReferenceCode) {
+        return billRepository.findByPaymentReferenceCode(billReferenceCode);
+    }
+
     public List<Bill> saveAll(List<Bill> bills) {
         return billRepository.saveAll(bills);
     }
