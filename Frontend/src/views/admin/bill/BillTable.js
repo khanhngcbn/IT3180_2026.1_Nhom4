@@ -39,7 +39,7 @@ import {
   import Menu from 'components/menu/TableMenu';
   import { IconButton } from '@chakra-ui/react';
   import { MdCancel, MdCheckCircle } from 'react-icons/md';
-  import { FiPlus, FiFilter, FiCheckSquare, FiXSquare, FiEdit } from 'react-icons/fi';
+  import { FiPlus, FiFilter, FiDownload, FiCheckSquare, FiXSquare, FiEdit } from 'react-icons/fi';
   import BillModal from './BillModal';
   import BillFilterModal from './FilterModal'; // Assumed to exist, similar to ApartmentFilterModal
   import columnsBillIcon from './IconButton';
@@ -239,6 +239,56 @@ import {
       setData(newData);
       setCurrentPage(1);
       setIsLoading(false);
+    };
+
+    const handleExport = async () => {
+      setIsLoading(true);
+      try {
+        const token = localStorage.getItem('token');
+        if (!token) {
+          throw new Error('Authentication failed: No token found!');
+        }
+
+        const response = await fetch(`${API_BASE_URL}/api/admin/export/bills`, {
+          method: 'GET',
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        if (!response.ok) {
+          throw new Error('Failed to export bills');
+        }
+
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'bills.xlsx';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.URL.revokeObjectURL(url);
+
+        toast({
+          title: 'Export Successful!',
+          description: 'The bill data has been exported to an Excel file.',
+          status: 'success',
+          duration: 2000,
+          isClosable: true,
+        });
+      } catch (error) {
+        console.error('Error exporting bills:', error);
+        toast({
+          title: 'Export Failed!',
+          description: 'An error occurred while exporting the bill data.',
+          status: 'error',
+          duration: 2000,
+          isClosable: true,
+        });
+      } finally {
+        setIsLoading(false);
+      }
     };
   
   
@@ -659,6 +709,19 @@ import {
               onClick={handleToggleSelectAll}
             >
               {isAllSelected ? 'Deselect All' : 'Select All'}
+            </Button>
+            <Button
+              leftIcon={<FiDownload />}
+              variant="darkBrand"
+              color="white"
+              fontSize="sm"
+              fontWeight="500"
+              borderRadius="10px"
+              px="15px"
+              py="5px"
+              onClick={handleExport}
+            >
+              Export
             </Button>
           </Flex>
           <Box w={{ base: '100%', md: '300px' }}>
