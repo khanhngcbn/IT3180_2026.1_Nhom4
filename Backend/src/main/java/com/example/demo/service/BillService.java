@@ -415,6 +415,31 @@ public class BillService {
         }
     }
 
+    public void sendPaymentConfirmation(Bill bill) {
+        Apartment apartment = apartmentRepository.findByApartmentNumber(bill.getApartmentNumber());
+        if (apartment == null || apartment.getResidentIds() == null || apartment.getResidentIds().isEmpty()) {
+            return;
+        }
+
+        List<Resident> residents = residentRepository.findAllById(apartment.getResidentIds());
+
+        String notificationMessage = String.format(
+                "Thanh toán thành công! Hóa đơn %s cho căn hộ %s đã được thanh toán. Số tiền: %,.0f VNĐ.",
+                bill.getBillType(),
+                bill.getApartmentNumber(),
+                bill.getAmount()
+        );
+
+        for (Resident resident : residents) {
+            notificationService.createNotification(
+                    resident.getId(),
+                    notificationMessage,
+                    "Bill: " + bill.getDescription(),
+                    "/user/apartment-detail"
+            );
+        }
+    }
+
     @Transactional
     public Bill confirmPayment(Long billId, String username, boolean isAdmin) {
         if (!isAdmin) {
