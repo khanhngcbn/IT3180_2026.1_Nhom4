@@ -49,4 +49,10 @@ public class Contribution {
     @Column(name = "status", nullable = false)
     @Enumerated(EnumType.STRING)
     private ContributionStatus status = ContributionStatus.ACTIVE;
+
+    @Column(name = "is_notified")
+    private Boolean isNotified = false;
+
+    @Column(name = "notification_sent_at")
+    private LocalDateTime notificationSentAt;
 } 

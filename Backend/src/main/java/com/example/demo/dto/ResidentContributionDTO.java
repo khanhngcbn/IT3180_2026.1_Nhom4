@@ -23,9 +23,11 @@ public class ResidentContributionDTO {
     private Long amount;
     
     private String note;
+    private String qrCode;
     private PaymentStatus paymentStatus = PaymentStatus.UNPAID;
     private LocalDateTime createdAt;
     private LocalDateTime paidAt;
+    private Long invoiceId;
     
     private String contributionTitle;
     private String residentName;

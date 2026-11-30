@@ -31,6 +31,10 @@ public class BillService {
     private NotificationService notificationService;
     @Autowired
     private ResidentRepository residentRepository;
+    @Autowired
+    private SepayQrService sepayQrService;
+    @Autowired
+    private ApartmentFeeUnitService apartmentFeeUnitService;
 
     public List<Bill> getAllBills() {
         return billRepository.findAll();
@@ -183,9 +187,65 @@ public class BillService {
         
         billRepository.save(bill);
 
+        bill.setPaymentReferenceCode(sepayQrService.generateReferenceCode(bill));
+        try {
+            String qrCodeUrl = sepayQrService.generateQrCodeUrl(bill, false);
+            bill.setQrCodeUrl(qrCodeUrl);
+            billRepository.save(bill);
+        } catch (Exception e) {
+            bill.setPaymentError("Lỗi tạo mã QR: " + e.getMessage());
+            billRepository.save(bill);
+        }
+
         sendBillNotification(bill);
 
         Apartment apartment = apartmentRepository.findByApartmentNumber(billDTO.getApartmentNumber());
+        if (apartment != null) {
+            Set<Long> billIds = apartment.getBillIds();
+            if (billIds == null) {
+                billIds = new HashSet<>();
+            }
+            billIds.add(bill.getId());
+            apartment.setBillIds(billIds);
+            apartmentRepository.save(apartment);
+        }
+    }
+
+    public void saveParkingBill(ParkingRental rental) {
+        Bill bill = new Bill();
+        bill.setApartmentNumber(rental.getApartment().getApartmentNumber());
+        bill.setBillType(BillType.SERVICE_COST);
+        bill.setDueDate(rental.getEndDate());
+        bill.setDescription("Phí thuê bãi đỗ xe từ " + rental.getStartDate() + " đến " + rental.getEndDate());
+        bill.setStatus(BillStatus.UNPAID);
+
+        long days = ChronoUnit.DAYS.between(rental.getStartDate(), rental.getEndDate());
+
+        ApartmentFeeUnit apartmentFeeUnit = apartmentFeeUnitService.getFeeUnit();
+        long dailyRate = switch (rental.getParkingLot().getType()) {
+            case CAR -> apartmentFeeUnit.getCarParkingFeeByHour();
+            case MOTORBIKE -> apartmentFeeUnit.getMotorbikeParkingFeeByHour();
+            default -> throw new IllegalArgumentException("Loại phương tiện không hợp lệ");
+        };
+
+        double fee = dailyRate * days;
+        bill.setAmount(fee);
+
+        billRepository.save(bill);
+
+        bill.setPaymentReferenceCode(sepayQrService.generateReferenceCode(bill));
+        try {
+            String qrCodeUrl = sepayQrService.generateQrCodeUrl(bill, false);
+            bill.setQrCodeUrl(qrCodeUrl);
+            billRepository.save(bill);
+        } catch (Exception e) {
+            bill.setPaymentError("Lỗi tạo mã QR: " + e.getMessage());
+            billRepository.save(bill);
+        }
+
+        sendBillNotification(bill);
+
+        Apartment apartment = apartmentRepository.findByApartmentNumber(rental.getApartment().getApartmentNumber());
         if (apartment != null) {
             Set<Long> billIds = apartment.getBillIds();
             if (billIds == null) {
@@ -211,6 +271,16 @@ public class BillService {
         bill.setStatus(BillStatus.UNPAID);
         bill.setAmount((double) apartment.getArea() * fee);
         billRepository.save(bill);
+
+        bill.setPaymentReferenceCode(sepayQrService.generateReferenceCode(bill));
+        try {
+            String qrCodeUrl = sepayQrService.generateQrCodeUrl(bill, false);
+            bill.setQrCodeUrl(qrCodeUrl);
+            billRepository.save(bill);
+        } catch (Exception e) {
+            bill.setPaymentError("Lỗi tạo mã QR: " + e.getMessage());
+            billRepository.save(bill);
+        }
 
         sendBillNotification(bill);
 
@@ -313,6 +383,64 @@ public class BillService {
     }
 
     @Transactional
+    public Bill regenerateQrCode(Long billId) {
+        Bill bill = billRepository.findById(billId)
+            .orElseThrow(() -> new RuntimeException("Không tìm thấy hóa đơn"));
+
+        if (bill.isPaid()) {
+            throw new RuntimeException("Hóa đơn đã được thanh toán, không thể tạo lại mã QR");
+        }
+
+        try {
+            bill.setPaymentReferenceCode(sepayQrService.generateReferenceCode(bill));
+            String qrCodeUrl = sepayQrService.generateQrCodeUrl(bill, false);
+            bill.setQrCodeUrl(qrCodeUrl);
+            bill.setPaymentError(null);
+            billRepository.save(bill);
+        } catch (Exception e) {
+            bill.setPaymentError("Lỗi tạo mã QR: " + e.getMessage());
+            billRepository.save(bill);
+            throw new RuntimeException("Không thể tạo mã QR: " + e.getMessage());
+        }
+
+        return bill;
+    }
+
+    public void regenerateAllQrCode() {
+        List<Bill> bills = billRepository.findAll();
+        for (Bill bill : bills) {
+            String qrCodeUrl = sepayQrService.generateQrCodeUrl(bill, false);
+            bill.setQrCodeUrl(qrCodeUrl);
+            billRepository.save(bill);
+        }
+    }
+
+    public void sendPaymentConfirmation(Bill bill) {
+        Apartment apartment = apartmentRepository.findByApartmentNumber(bill.getApartmentNumber());
+        if (apartment == null || apartment.getResidentIds() == null || apartment.getResidentIds().isEmpty()) {
+            return;
+        }
+
+        List<Resident> residents = residentRepository.findAllById(apartment.getResidentIds());
+
+        String notificationMessage = String.format(
+                "Thanh toán thành công! Hóa đơn %s cho căn hộ %s đã được thanh toán. Số tiền: %,.0f VNĐ.",
+                bill.getBillType(),
+                bill.getApartmentNumber(),
+                bill.getAmount()
+        );
+
+        for (Resident resident : residents) {
+            notificationService.createNotification(
+                    resident.getId(),
+                    notificationMessage,
+                    "Bill: " + bill.getDescription(),
+                    "/user/apartment-detail"
+            );
+        }
+    }
+
+    @Transactional
     public Bill confirmPayment(Long billId, String username, boolean isAdmin) {
         if (!isAdmin) {
             throw new RuntimeException("Chỉ admin mới có quyền xác nhận thanh toán thủ công");
@@ -339,6 +467,10 @@ public class BillService {
 
     public List<Bill> findAllById(List<Long> billIds) {
         return billRepository.findAllById(billIds);
+    }
+
+    public List<Bill> findByPaymentReferenceCode(String billReferenceCode) {
+        return billRepository.findByPaymentReferenceCode(billReferenceCode);
     }
 
     public List<Bill> saveAll(List<Bill> bills) {

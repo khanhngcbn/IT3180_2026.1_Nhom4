@@ -15,4 +15,5 @@ public interface ContributionRepository extends JpaRepository<Contribution, Long
     List<Contribution> findByStatusIn(Collection<ContributionStatus> statuses);
     List<Contribution> findByContributionTypeId(Long contributionTypeId);
     List<Contribution> findByStartDateLessThanEqualAndEndDateGreaterThanEqual(LocalDate date, LocalDate date2);
+    List<Contribution> findByIsNotified(Boolean isNotified);
 } 

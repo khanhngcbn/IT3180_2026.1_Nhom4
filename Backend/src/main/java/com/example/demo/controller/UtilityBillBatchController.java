@@ -32,6 +32,9 @@ public class UtilityBillBatchController {
     @Autowired
     private NotificationService notificationService;
 
+    @Autowired
+    private SepayQrService sepayQrService;
+
 
     @GetMapping
     public ResponseEntity<Map<String, Object>> getUtilityBillsData() {
@@ -119,6 +122,10 @@ public class UtilityBillBatchController {
             }
             
             newBills = billService.saveAll(newBills);
+            for (Bill bill : newBills) {
+                bill.setPaymentReferenceCode(sepayQrService.generateQrCodeUrl(bill, true));
+                billService.save(bill);
+            }
             for (Bill bill : newBills) {
                 Apartment apartment = apartmentService.findByApartmentNumber(bill.getApartmentNumber());
                 if (apartment != null) {

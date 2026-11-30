@@ -37,9 +37,14 @@ function UserContribution() {
   const [apartments, setApartments] = useState([]);
   const [selectedApartment, setSelectedApartment] = useState('');
   const [contributionFormData, setContributionFormData] = useState(null);
+  const [contributionInvoices, setContributionInvoices] = useState([]);
+  const [paymentQrCode, setPaymentQrCode] = useState(null);
+  const [invoiceDetail, setInvoiceDetail] = useState(null);
   
   const { isOpen: isDetailOpen, onOpen: onDetailOpen, onClose: onDetailClose } = useDisclosure();
   const { isOpen: isContributeOpen, onOpen: onContributeOpen, onClose: onContributeClose } = useDisclosure();
+  const { isOpen: isQrOpen, onOpen: onQrOpen, onClose: onQrClose } = useDisclosure();
+  const { isOpen: isInvoiceDetailOpen, onOpen: onInvoiceDetailOpen, onClose: onInvoiceDetailClose } = useDisclosure();
   
   const toast = useToast();
   const textColor = useColorModeValue('secondaryGray.900', 'white');
@@ -261,6 +266,7 @@ function UserContribution() {
     // Lưu contribution hiện tại để hiển thị ngay lập tức
     const currentContribution = {...contribution};
     setSelectedContribution(currentContribution);
+    setContributionInvoices([]); // Reset invoices 
     
     // Mở modal ngay lập tức với dữ liệu cơ bản
     onDetailOpen();
@@ -281,6 +287,23 @@ function UserContribution() {
           collectedAmount = response.data.residentContributions
             .filter(rc => rc.paymentStatus === 'PAID')
             .reduce((total, rc) => total + (rc.amount || 0), 0);
+            
+          // Lấy danh sách invoice IDs nếu có
+          const invoiceIds = response.data.residentContributions
+            .filter(rc => rc.invoiceId)
+            .map(rc => rc.invoiceId);
+            
+          if (invoiceIds.length > 0) {
+            try {
+              const invoicesPromises = invoiceIds.map(id => api.get(`/invoices/${id}`));
+              const invoicesResponses = await Promise.all(invoicesPromises);
+              const invoicesData = invoicesResponses.map(res => res.data);
+              setContributionInvoices(invoicesData);
+            } catch (error) {
+              console.error("Error fetching invoice details:", error);
+              // Bỏ qua lỗi, không hiển thị cho user
+            }
+          }
         }
         
         // Cập nhật thông tin contribution với số tiền đã thu thập
@@ -323,7 +346,7 @@ function UserContribution() {
 
     setIsLoading(true);
     try {
-      await api.post('/contributions/user/contribute', {
+      const response = await api.post('/contributions/user/contribute', {
         contributionId: selectedContribution.id,
         apartmentNumber: selectedApartment,
         amount: contributionAmount,
@@ -338,6 +361,15 @@ function UserContribution() {
         isClosable: true,
       });
       
+      // Nếu có invoice ID được trả về, mở modal thanh toán
+      if (response.data) {
+        const invoiceResponse = await api.get(`/invoices/${response.data}`);
+        if (invoiceResponse.data) {
+          // Hiển thị QR code thanh toán
+          showPaymentQr(invoiceResponse.data);
+        }
+      }
+      
       onContributeClose();
       fetchData();
     } catch (error) {
@@ -351,6 +383,102 @@ function UserContribution() {
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const showPaymentQr = async (invoice) => {
+    setIsLoading(true);
+    try {
+      let qrCodeUrl = invoice.qrCodeUrl;
+      
+      // Nếu không có QR code trong invoice, tạo QR code mới
+      if (!qrCodeUrl) {
+        const qrResponse = await api.get(`/qrcode/invoice/${invoice.id}`);
+        if (qrResponse.data && qrResponse.data.qrCodeUrl) {
+          qrCodeUrl = qrResponse.data.qrCodeUrl;
+        }
+      }
+      
+      setPaymentQrCode({
+        invoiceId: invoice.id,
+        invoiceNumber: invoice.invoiceNumber,
+        qrCode: qrCodeUrl,
+        amount: invoice.totalAmount
+      });
+      
+      onQrOpen();
+    } catch (error) {
+      toast({
+        title: 'Lỗi',
+        description: 'Không thể tải mã QR thanh toán',
+        status: 'error',
+        duration: 3000,
+        isClosable: true,
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const regenerateQrCode = async () => {
+    if (!paymentQrCode?.invoiceId) return;
+    
+    setIsLoading(true);
+    try {
+      const response = await api.get(`/qrcode/invoice/regenerate/${paymentQrCode.invoiceId}`);
+      
+      if (response.data && response.data.qrCodeUrl) {
+        setPaymentQrCode({
+          ...paymentQrCode,
+          qrCode: response.data.qrCodeUrl
+        });
+      }
+      
+      toast({
+        title: 'Thành công',
+        description: 'Đã tạo lại mã QR thành công',
+        status: 'success',
+        duration: 3000,
+        isClosable: true,
+      });
+    } catch (error) {
+      toast({
+        title: 'Lỗi',
+        description: 'Không thể tạo lại mã QR',
+        status: 'error',
+        duration: 3000,
+        isClosable: true,
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const downloadQrCode = () => {
+    if (!paymentQrCode?.qrCode) return;
+    
+    // Tải xuống ảnh từ URL
+    fetch(paymentQrCode.qrCode)
+      .then(response => response.blob())
+      .then(blob => {
+        const url = window.URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `invoice-qr-${paymentQrCode.invoiceNumber}.png`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => window.URL.revokeObjectURL(url), 100);
+      })
+      .catch(error => {
+        console.error('Lỗi tải xuống QR code:', error);
+        toast({
+          title: 'Lỗi',
+          description: 'Không thể tải xuống mã QR',
+          status: 'error',
+          duration: 3000,
+          isClosable: true,
+        });
+      });
   };
 
   const getStatusColor = (status) => {
@@ -372,6 +500,23 @@ function UserContribution() {
     }
   };
 
+  const viewInvoiceDetail = async (invoiceId) => {
+    try {
+      const response = await api.get(`/invoices/${invoiceId}`);
+      // Lưu chi tiết hóa đơn vào state và mở modal hoặc chuyển hướng
+      // Ví dụ: nếu bạn đã có state và modal
+      setInvoiceDetail(response.data);
+      onInvoiceDetailOpen(); // Cần thêm state và useDisclosure cho modal này
+    } catch (error) {
+      toast({
+        title: 'Error',
+        description: 'Failed to load invoice details',
+        status: 'error',
+        duration: 3000,
+        isClosable: true,
+      });
+    }
+  };
 
   return (
     <Box pt={{ base: '130px', md: '80px', xl: '80px' }}>
@@ -671,6 +816,62 @@ function UserContribution() {
                   </Box>
                 </SimpleGrid>
                 
+                <Divider my={4} />
+                
+                {/* Hiển thị danh sách hóa đơn liên quan đến đóng góp */}
+                <Box>
+                  <Heading size="sm" mb={3}>Your Contribution Invoices</Heading>
+                  
+                  {contributionInvoices && contributionInvoices.length > 0 ? (
+                    <Table variant="simple" size="sm">
+                      <Thead>
+                        <Tr>
+                          <Th>INVOICE NUMBER</Th>
+                          <Th>CREATED DATE</Th>
+                          <Th>AMOUNT</Th>
+                          <Th>STATUS</Th>
+                          <Th>ACTIONS</Th>
+                        </Tr>
+                      </Thead>
+                      <Tbody>
+                        {contributionInvoices.map((invoice) => (
+                          <Tr key={invoice.id || Math.random()}>
+                            <Td>{invoice.invoiceNumber || '-'}</Td>
+                            <Td>{formatDate(invoice.createdAt)}</Td>
+                            <Td>{formatCurrency(invoice.totalAmount || 0)}</Td>
+                            <Td>
+                              <Badge 
+                                colorScheme={getStatusColor(invoice.status)}
+                                px={2}
+                                py={1}
+                                borderRadius="full"
+                              >
+                                {getStatusText(invoice.status)}
+                              </Badge>
+                            </Td>
+                            <Td>
+                              {invoice.status === 'UNPAID' && (
+                                <Button 
+                                  colorScheme="green" 
+                                  size="xs"
+                                  leftIcon={<MdPayment />}
+                                  onClick={() => showPaymentQr(invoice)}
+                                >
+                                  Pay
+                                </Button>
+                              )}
+                            </Td>
+                          </Tr>
+                        ))}
+                      </Tbody>
+                    </Table>
+                  ) : (
+                    <Text color="gray.500">
+                      You don't have any invoices for this contribution yet. Create a contribution first.
+                    </Text>
+                  )}
+                </Box>
+
                 {selectedContribution.targetAmount && (
                   <Box mb={4}>
                     <Flex justifyContent="space-between" mb={1}>
@@ -769,6 +970,89 @@ function UserContribution() {
               Contribute
             </Button>
             <Button onClick={onContributeClose}>Cancel</Button>
+          </ModalFooter>
+        </ModalContent>
+      </Modal>
+
+      {/* Modal QR payment */}
+      <Modal isOpen={isQrOpen} onClose={onQrClose} size="md">
+        <ModalOverlay />
+        <ModalContent>
+          <ModalHeader>Payment QR Code</ModalHeader>
+          <ModalCloseButton />
+          <ModalBody>
+            {isLoading ? (
+              <Flex justify="center" align="center" py={10}>
+                <Spinner />
+              </Flex>
+            ) : paymentQrCode ? (
+              <VStack spacing={4} align="center">
+                <Text>Invoice: <strong>{paymentQrCode.invoiceNumber}</strong></Text>
+                <Text fontWeight="bold">Amount: {formatCurrency(paymentQrCode.amount)}</Text>
+                
+                <Box borderWidth="1px" borderRadius="lg" p={4} bg="white" width="100%" textAlign="center">
+                  <Image 
+                    src={paymentQrCode.qrCode}
+                    alt="Payment QR Code"
+                    maxW="250px"
+                    mx="auto"
+                  />
+                </Box>
+                
+                <Text fontSize="sm" textAlign="center">
+                  Scan this QR code with your banking app to complete payment
+                </Text>
+              </VStack>
+            ) : (
+              <Text textAlign="center">No QR code available</Text>
+            )}
+          </ModalBody>
+          <ModalFooter>
+            <Button
+              leftIcon={<MdRefresh />}
+              colorScheme="blue"
+              mr={3}
+              onClick={regenerateQrCode}
+              isDisabled={!paymentQrCode}
+            >
+              Regenerate QR
+            </Button>
+            <Button
+              leftIcon={<MdOutlineFileDownload />}
+              colorScheme="green"
+              mr={3}
+              onClick={downloadQrCode}
+              isDisabled={!paymentQrCode}
+            >
+              Download QR
+            </Button>
+            <Button onClick={onQrClose}>Close</Button>
+          </ModalFooter>
+        </ModalContent>
+      </Modal>
+      
+      {/* Invoice Detail Modal */}
+      <Modal isOpen={isInvoiceDetailOpen} onClose={onInvoiceDetailClose} size="xl">
+        <ModalOverlay />
+        <ModalContent>
+          <ModalHeader>Invoice Details</ModalHeader>
+          <ModalCloseButton />
+          <ModalBody>
+            {isLoading ? (
+              <Flex justify="center" align="center" py={10}>
+                <Spinner />
+              </Flex>
+            ) : invoiceDetail ? (
+              <Box>
+                {/* Display invoice information */}
+                {/* ... */}
+              </Box>
+            ) : (
+              <Text>Invoice information not found</Text>
+            )}
+          </ModalBody>
+          <ModalFooter>
+            <Button onClick={onInvoiceDetailClose}>Close</Button>
           </ModalFooter>
         </ModalContent>
       </Modal>

@@ -39,8 +39,10 @@ class ApartmentFeeUnitServiceTest {
         assertEquals(15000L, result.getServiceFeePerM2());
         assertEquals(15000L, result.getWaterFeePerM3());
         assertEquals(3500L, result.getElectricityFeePerKWh());
-        assertEquals(0L, result.getParkingFeePerMonth());
-        assertEquals(0L, result.getParkingFeePerHour());
+        assertEquals(100000L, result.getMotorbikeParkingFeeByMonth());
+        assertEquals(5000L, result.getMotorbikeParkingFeeByHour());
+        assertEquals(1500000L, result.getCarParkingFeeByMonth());
+        assertEquals(15000L, result.getCarParkingFeeByHour());
         verify(feeUnitRepository).save(any(ApartmentFeeUnit.class));
     }
 
@@ -49,8 +51,10 @@ class ApartmentFeeUnitServiceTest {
         ApartmentFeeUnit legacy = new ApartmentFeeUnit();
         legacy.setId(1L);
         legacy.setApartmentPricePerM2(250000L);
-        legacy.setParkingFeePerMonth(null);
-        legacy.setParkingFeePerHour(null);
+        legacy.setMotorbikeParkingFeeByMonth(null);
+        legacy.setMotorbikeParkingFeeByHour(null);
+        legacy.setCarParkingFeeByMonth(null);
+        legacy.setCarParkingFeeByHour(null);
 
         when(feeUnitRepository.findById(1L)).thenReturn(Optional.of(legacy));
         when(feeUnitRepository.save(any(ApartmentFeeUnit.class)))
@@ -58,8 +62,10 @@ class ApartmentFeeUnitServiceTest {
 
         ApartmentFeeUnit result = feeUnitService.getFeeUnit();
 
-        assertEquals(0L, result.getParkingFeePerMonth());
-        assertEquals(0L, result.getParkingFeePerHour());
+        assertEquals(0L, result.getMotorbikeParkingFeeByMonth());
+        assertEquals(0L, result.getMotorbikeParkingFeeByHour());
+        assertEquals(0L, result.getCarParkingFeeByMonth());
+        assertEquals(0L, result.getCarParkingFeeByHour());
         verify(feeUnitRepository).save(legacy);
     }
 
@@ -67,15 +73,19 @@ class ApartmentFeeUnitServiceTest {
     void getFeeUnit_returnsExistingRecordWithoutSavingWhenComplete() {
         ApartmentFeeUnit existing = new ApartmentFeeUnit();
         existing.setId(1L);
-        existing.setParkingFeePerMonth(100000L);
-        existing.setParkingFeePerHour(5000L);
+        existing.setMotorbikeParkingFeeByMonth(100000L);
+        existing.setMotorbikeParkingFeeByHour(5000L);
+        existing.setCarParkingFeeByMonth(1500000L);
+        existing.setCarParkingFeeByHour(15000L);
 
         when(feeUnitRepository.findById(1L)).thenReturn(Optional.of(existing));
 
         ApartmentFeeUnit result = feeUnitService.getFeeUnit();
 
-        assertEquals(100000L, result.getParkingFeePerMonth());
-        assertEquals(5000L, result.getParkingFeePerHour());
+        assertEquals(100000L, result.getMotorbikeParkingFeeByMonth());
+        assertEquals(5000L, result.getMotorbikeParkingFeeByHour());
+        assertEquals(1500000L, result.getCarParkingFeeByMonth());
+        assertEquals(15000L, result.getCarParkingFeeByHour());
         verify(feeUnitRepository, never()).save(any());
     }
 
@@ -83,16 +93,20 @@ class ApartmentFeeUnitServiceTest {
     void saveFeeUnit_defaultsNullParkingFeesBeforeSaving() {
         ApartmentFeeUnit unit = new ApartmentFeeUnit();
         unit.setId(1L);
-        unit.setParkingFeePerMonth(null);
-        unit.setParkingFeePerHour(null);
+        unit.setMotorbikeParkingFeeByMonth(null);
+        unit.setMotorbikeParkingFeeByHour(null);
+        unit.setCarParkingFeeByMonth(null);
+        unit.setCarParkingFeeByHour(null);
 
         when(feeUnitRepository.save(any(ApartmentFeeUnit.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
         ApartmentFeeUnit saved = feeUnitService.saveFeeUnit(unit);
 
-        assertEquals(0L, saved.getParkingFeePerMonth());
-        assertEquals(0L, saved.getParkingFeePerHour());
+        assertEquals(0L, saved.getMotorbikeParkingFeeByMonth());
+        assertEquals(0L, saved.getMotorbikeParkingFeeByHour());
+        assertEquals(0L, saved.getCarParkingFeeByMonth());
+        assertEquals(0L, saved.getCarParkingFeeByHour());
         verify(feeUnitRepository).save(unit);
     }
 }

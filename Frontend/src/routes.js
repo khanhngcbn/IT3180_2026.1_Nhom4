@@ -5,12 +5,15 @@ import {
   MdPerson,
   MdLock,
   MdOutlineShoppingCart,
+  MdFeedback,
   MdHome,
   MdPayment,
+  MdLocalParking,
   MdAttachMoney,
   MdReceiptLong,
   MdWaterDrop,
   MdElectricalServices,
+  MdLibraryBooks,
   MdSell,
   MdPeople,
   MdNotifications,
@@ -21,17 +24,22 @@ import {
 // Admin Imports
 import NFTMarketplace from 'views/admin/marketplace';
 import Profile from 'views/admin/profile';
+import Complaint from 'views/user/complaint';
 import UserProfile from 'views/user/profile';
 import Contributions from 'views/admin/contributions';
 import UserContribution from 'views/user/contribution';
+import InvoicesAdmin from "views/admin/invoices";
+import UserInvoice from "views/user/invoice";
 import FeeUnitList from "views/admin/feeUnit/FeeUnitList";
 import FeeUnitForm from "views/admin/feeUnit/FeeUnitForm";
 // import BatchBillCreation from "views/admin/utilities/BatchBillCreation";
 import UtilityBillsCreation from "views/admin/utilities/UtilityBillsCreation";
 import Notif from "views/admin/notif";
 import Bill from "views/admin/bill";
+import AdminCar from "views/admin/parking";
 
 // User Imports (if there are differences in the future)
+import UserCar from 'views/user/car';
 import UserPay from 'views/user/payment';
 // Auth Imports
 import SignInCentered from 'views/auth/signIn';
@@ -39,6 +47,7 @@ import SignUpCentered from 'views/auth/signUp';
 import VerifySignUpCentered from 'views/auth/verify';
 import ForgotSignUpCentered from 'views/auth/forgotPassword';
 import VerifyForgotSignUpCentered from 'views/auth/verifyForgot';
+import AdminComplaint from 'views/admin/complaint';
 import AdminApartment from 'views/admin/apartment';
 import UserTable from 'views/admin/user';
 import UserHomePage from 'views/user/homepage';
@@ -66,6 +75,13 @@ export const adminRoutes = [
     path: '/profile',
     icon: <Icon as={MdPerson} width="20px" height="20px" color="inherit" />,
     component: <Profile />,
+  },
+  {
+    name: 'Resident Complaints',
+    layout: '/admin',
+    path: '/complaint',
+    icon: <Icon as={MdFeedback} width="20px" height="20px" color="inherit" />,
+    component: <AdminComplaint />,
   },
   {
     name: 'Apartment Management',
@@ -96,6 +112,13 @@ export const adminRoutes = [
     component: <Contributions />,
   },
   {
+    name: 'Invoice Management',
+    layout: '/admin',
+    path: '/invoices',
+    icon: <Icon as={MdLibraryBooks} width="20px" height="20px" color="inherit" />,
+    component: <InvoicesAdmin />,
+  },
+  {
     name: 'Fee Unit Management',
     layout: '/admin',
     path: '/fee-units',
@@ -123,6 +146,13 @@ export const adminRoutes = [
     icon: <Icon as={MdNotifications} width="20px" height="20px" color="inherit" />,
     component: <Notif />,
   },
+  {
+    name: 'Parking Booking Service',
+    layout: '/admin',
+    path: '/car',
+    icon: <Icon as={MdLocalParking} width="20px" height="20px" color="inherit" />,
+    component: <AdminCar />,
+  },
 ];
 
 // User routes
@@ -142,6 +172,20 @@ export const userRoutes = [
     component: <UserHomePage />,
   },
   {
+    name: 'Resident Complaint Service',
+    layout: '/user',
+    path: '/complaint',
+    icon: <Icon as={MdFeedback} width="20px" height="20px" color="inherit" />,
+    component: <Complaint />,
+  },
+  {
+    name: 'Parking Booking Service',
+    layout: '/user',
+    path: '/car',
+    icon: <Icon as={MdLocalParking} width="20px" height="20px" color="inherit" />,
+    component: <UserCar />,
+  },
+  {
     name: 'Bill Payment Service',
     layout: '/user',
     path: '/payment',
@@ -154,6 +198,13 @@ export const userRoutes = [
     path: '/contribution',
     icon: <Icon as={MdAttachMoney} width="20px" height="20px" color="inherit" />,
     component: <UserContribution />,
+  },
+  {
+    name: 'Invoices',
+    layout: '/user',
+    path: '/invoice',
+    icon: <Icon as={MdReceiptLong} width="20px" height="20px" color="inherit" />,
+    component: <UserInvoice />,
   },
 ];
 

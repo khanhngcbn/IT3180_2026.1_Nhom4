@@ -133,7 +133,7 @@ public class ContributionExcelExportController {
         List<String> headers = Arrays.asList(
                 "ID", "Khoản đóng góp", "Cư dân", "Mã căn hộ", 
                 "Số tiền", "Ghi chú", "Trạng thái thanh toán", 
-                "Ngày thanh toán", "Ngày tạo"
+                "Ngày thanh toán", "Mã giao dịch", "Ngày tạo"
         );
 
         ExcelExportUtil.createHeaderRow(sheet, headers, 3);
@@ -152,6 +152,7 @@ public class ContributionExcelExportController {
             rowData.add(contribution.getNote());
             rowData.add(formatPaymentStatus(contribution.getPaymentStatus() != null ? contribution.getPaymentStatus().name() : ""));
             rowData.add(contribution.getPaidAt() != null ? contribution.getPaidAt().format(formatter) : "");
+            rowData.add(contribution.getTransactionId());
             rowData.add(contribution.getCreatedAt() != null ? contribution.getCreatedAt().format(formatter) : "");
 
             data.add(rowData);

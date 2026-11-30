@@ -42,7 +42,25 @@ public class Bill {
 
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
-    
+
+    @Column(name = "qr_code_url")
+    private String qrCodeUrl;
+
+    @Column(name = "transaction_id")
+    private String transactionId;
+
+    @Column(name = "last_check_time")
+    private LocalDateTime lastCheckTime;
+
+    @Column(name = "payment_error")
+    private String paymentError;
+
+    @Column(name = "payment_reference_code")
+    private String paymentReferenceCode;
+
+    @Column(name = "invoice_id")
+    private Long invoiceId;
+
     public boolean isPaid() {
         return this.status == BillStatus.PAID;
     }

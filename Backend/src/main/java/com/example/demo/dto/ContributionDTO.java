@@ -33,6 +33,8 @@ public class ContributionDTO {
     private LocalDateTime createdAt;
     private Long createdBy;
     private ContributionStatus status;
+    private Boolean isNotified;
+    private LocalDateTime notificationSentAt;
     
     private String contributionTypeName;
     private String createdByName;

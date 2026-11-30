@@ -19,16 +19,16 @@ public class ApartmentFeeUnit {
     private Long apartmentPricePerM2;
     @Column(name = "service_fee_per_m2", nullable = false)
     private Long serviceFeePerM2;
+    @Column(name = "motorbike_parking_fee_by_month", nullable = false)
+    private Long motorbikeParkingFeeByMonth;
+    @Column(name = "motorbike_parking_fee_by_hour", nullable = false)
+    private Long motorbikeParkingFeeByHour;
+    @Column(name = "car_parking_fee_by_month", nullable = false)
+    private Long carParkingFeeByMonth;
+    @Column(name = "car_parking_fee_by_hour", nullable = false)
+    private Long carParkingFeeByHour;
     @Column(name = "water_fee_per_m3", nullable = false)
     private Long waterFeePerM3;
     @Column(name = "electricity_fee_per_kwh", nullable = false)
     private Long electricityFeePerKWh;
-
-    // Đơn giá gửi xe (US05). Cho phép null để Hibernate thêm cột vào bảng đã có dữ liệu;
-    // ApartmentFeeUnitService đổi null thành 0.
-    @Column(name = "parking_fee_per_month")
-    private Long parkingFeePerMonth;
-
-    @Column(name = "parking_fee_per_hour")
-    private Long parkingFeePerHour;
 }

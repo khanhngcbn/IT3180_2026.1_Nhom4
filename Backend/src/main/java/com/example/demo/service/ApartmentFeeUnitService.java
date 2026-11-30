@@ -19,8 +19,10 @@ public class ApartmentFeeUnitService {
         
         if (feeUnitOpt.isPresent()) {
             ApartmentFeeUnit feeUnit = feeUnitOpt.get();
-            // Bảng giá tạo trước khi có đơn giá gửi xe: điền 0 cho các cột mới
-            if (feeUnit.getParkingFeePerMonth() == null || feeUnit.getParkingFeePerHour() == null) {
+            if (feeUnit.getMotorbikeParkingFeeByMonth() == null
+                    || feeUnit.getMotorbikeParkingFeeByHour() == null
+                    || feeUnit.getCarParkingFeeByMonth() == null
+                    || feeUnit.getCarParkingFeeByHour() == null) {
                 fillMissingParkingFees(feeUnit);
                 feeUnit = feeUnitRepository.save(feeUnit);
             }
@@ -32,9 +34,12 @@ public class ApartmentFeeUnitService {
         defaultUnit.setId(1L);
         defaultUnit.setApartmentPricePerM2(300000L);
         defaultUnit.setServiceFeePerM2(15000L);
+        defaultUnit.setMotorbikeParkingFeeByMonth(100000L);
+        defaultUnit.setMotorbikeParkingFeeByHour(5000L);
+        defaultUnit.setCarParkingFeeByMonth(1500000L);
+        defaultUnit.setCarParkingFeeByHour(15000L);
         defaultUnit.setWaterFeePerM3(15000L);
         defaultUnit.setElectricityFeePerKWh(3500L);
-        fillMissingParkingFees(defaultUnit); // BQL tự thiết lập đơn giá gửi xe
         feeUnitRepository.save(defaultUnit);
         
         return defaultUnit;
@@ -46,11 +51,17 @@ public class ApartmentFeeUnitService {
     }
 
     private static void fillMissingParkingFees(ApartmentFeeUnit feeUnit) {
-        if (feeUnit.getParkingFeePerMonth() == null) {
-            feeUnit.setParkingFeePerMonth(0L);
+        if (feeUnit.getMotorbikeParkingFeeByMonth() == null) {
+            feeUnit.setMotorbikeParkingFeeByMonth(0L);
         }
-        if (feeUnit.getParkingFeePerHour() == null) {
-            feeUnit.setParkingFeePerHour(0L);
+        if (feeUnit.getMotorbikeParkingFeeByHour() == null) {
+            feeUnit.setMotorbikeParkingFeeByHour(0L);
+        }
+        if (feeUnit.getCarParkingFeeByMonth() == null) {
+            feeUnit.setCarParkingFeeByMonth(0L);
+        }
+        if (feeUnit.getCarParkingFeeByHour() == null) {
+            feeUnit.setCarParkingFeeByHour(0L);
         }
     }
 

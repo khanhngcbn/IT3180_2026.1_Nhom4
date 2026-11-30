@@ -59,6 +59,9 @@ public class ContributionController {
 //    @Autowired
 //    private ApartmentRepository apartmentRepository;
 
+    @Autowired
+    private NotificationService notificationService;
+
     @GetMapping("/user")
     public ResponseEntity<?> userContributions() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
@@ -298,7 +301,7 @@ public class ContributionController {
             dto.setPaymentStatus(PaymentStatus.UNPAID);
 
             ResidentContributionDTO createdContribution = residentContributionService.createResidentContribution(dto);
-            return ResponseEntity.ok(createdContribution.getId());
+            return ResponseEntity.ok(createdContribution.getInvoiceId());
         } catch (Exception e) {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
@@ -378,6 +381,15 @@ public class ContributionController {
             dto.setTargetAmount(contributionDTO.getTargetAmount());
 
             Contribution createdContribution = contributionService.createContribution(dto, user.getId());
+
+            String notificationMessage = "Khoản đóng góp mới: " + createdContribution.getTitle() + 
+                " đã được tạo. Vui lòng xem chi tiết trong mục Đóng góp.";
+
+            List<Resident> allResidents = residentService.findAll();
+            for (Resident resident : allResidents) {
+                notificationService.createNotification(resident.getId(), notificationMessage,
+                        "Contribution: " + createdContribution.getTitle(), "/contributions/user/" + createdContribution.getId());
+            }
 
             return ResponseEntity.ok(createdContribution.getId());
         } catch (Exception e) {

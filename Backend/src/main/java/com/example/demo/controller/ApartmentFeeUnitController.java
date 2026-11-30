@@ -41,8 +41,10 @@ public class ApartmentFeeUnitController {
             isNegative(feeUnit.getServiceFeePerM2()) ||
             isNegative(feeUnit.getWaterFeePerM3()) ||
             isNegative(feeUnit.getElectricityFeePerKWh()) ||
-            isNegative(feeUnit.getParkingFeePerMonth()) ||
-            isNegative(feeUnit.getParkingFeePerHour())) {
+            isNegative(feeUnit.getMotorbikeParkingFeeByMonth()) ||
+            isNegative(feeUnit.getMotorbikeParkingFeeByHour()) ||
+            isNegative(feeUnit.getCarParkingFeeByMonth()) ||
+            isNegative(feeUnit.getCarParkingFeeByHour())) {
 
             Map<String, String> error = new HashMap<>();
             error.put("message", "Giá trị phí không thể là số âm!");
