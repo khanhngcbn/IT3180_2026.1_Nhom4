@@ -5,6 +5,7 @@ import {
   MdPerson,
   MdLock,
   MdOutlineShoppingCart,
+  MdFeedback,
   MdHome,
   MdPayment,
   MdLocalParking,
@@ -23,6 +24,7 @@ import {
 // Admin Imports
 import NFTMarketplace from 'views/admin/marketplace';
 import Profile from 'views/admin/profile';
+import Complaint from 'views/user/complaint';
 import UserProfile from 'views/user/profile';
 import Contributions from 'views/admin/contributions';
 import UserContribution from 'views/user/contribution';
@@ -160,6 +162,13 @@ export const userRoutes = [
     path: '/profile',
     icon: <Icon as={MdPerson} width="20px" height="20px" color="inherit" />,
     component: <UserHomePage />,
+  },
+  {
+    name: 'Resident Complaint Service',
+    layout: '/user',
+    path: '/complaint',
+    icon: <Icon as={MdFeedback} width="20px" height="20px" color="inherit" />,
+    component: <Complaint />,
   },
   {
     name: 'Parking Booking Service',
