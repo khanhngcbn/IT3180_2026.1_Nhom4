@@ -49,6 +49,10 @@ export default function HeaderLinks(props) {
     '14px 17px 40px 4px rgba(112, 144, 176, 0.06)',
   );
   const borderButton = useColorModeValue('secondaryGray.500', 'whiteAlpha.200');
+  const unreadNotifBg = useColorModeValue('gray.100', 'navy.700');
+  const notifHoverBg = useColorModeValue('gray.50', 'whiteAlpha.200');
+  const readNotifTextColor = useColorModeValue('gray.600', 'gray.300');
+  const notifDateColor = useColorModeValue('gray.500', 'gray.400');
 
   // Notification state
   const [notifications, setNotifications] = useState({
@@ -415,21 +419,21 @@ export default function HeaderLinks(props) {
             {notifications.unreadNotifications.map((notification) => (
               <MenuItem
                 key={notification.id}
-                _hover={{ bg: 'gray.50' }}
-                _focus={{ bg: 'gray.50' }}
+                _hover={{ bg: notifHoverBg }}
+                _focus={{ bg: notifHoverBg }}
                 px="14px"
                 py="8px"
                 borderRadius="8px"
                 mb="5px"
-                bg="gray.100"
+                bg={unreadNotifBg}
                 position="relative"
                 onClick={(e) => handleNotificationClick(notification, e)}
               >
-                <Flex direction="column">
+                <Flex direction="column" pr="24px">
                   <Text fontSize="sm" fontWeight="600" color={textColor}>
                     {notification.message}
                   </Text>
-                  <Text fontSize="xs" color="gray.500">
+                  <Text fontSize="xs" color={notifDateColor}>
                     {new Date(notification.createdAt).toLocaleString()}
                   </Text>
                 </Flex>
@@ -465,8 +469,9 @@ export default function HeaderLinks(props) {
             {notifications.readNotifications.map((notification) => (
               <MenuItem
                 key={notification.id}
-                _hover={{ bg: 'gray.50' }}
-                _focus={{ bg: 'gray.50' }}
+                _hover={{ bg: notifHoverBg }}
+                _focus={{ bg: notifHoverBg }}
+                bg="transparent"
                 px="14px"
                 py="8px"
                 borderRadius="8px"
@@ -474,11 +479,11 @@ export default function HeaderLinks(props) {
                 position="relative"
                 onClick={(e) => handleNotificationClick(notification, e)}
               >
-                <Flex direction="column">
-                  <Text fontSize="sm" color="gray.600">
+                <Flex direction="column" pr="24px">
+                  <Text fontSize="sm" color={readNotifTextColor}>
                     {notification.message}
                   </Text>
-                  <Text fontSize="xs" color="gray.400">
+                  <Text fontSize="xs" color={notifDateColor}>
                     {new Date(notification.createdAt).toLocaleString()}
                   </Text>
                 </Flex>

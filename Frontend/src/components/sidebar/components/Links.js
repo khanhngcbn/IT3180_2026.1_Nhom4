@@ -20,7 +20,12 @@ export function SidebarLinks(props) {
 
   // verifies if routeName is the one active (in browser input)
   const activeRoute = (routeName) => {
-    return location.pathname.includes(routeName);
+    const currentPath = location.pathname.toLowerCase();
+    return (
+      currentPath === routeName ||
+      currentPath.endsWith(routeName) ||
+      currentPath.includes(routeName + "/")
+    );
   };
 
   // this function creates the links from the secondary accordions (for example auth -> sign-in -> default)

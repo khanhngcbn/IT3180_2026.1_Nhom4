@@ -222,11 +222,12 @@ public class BillService {
         long days = ChronoUnit.DAYS.between(rental.getStartDate(), rental.getEndDate());
 
         ApartmentFeeUnit apartmentFeeUnit = apartmentFeeUnitService.getFeeUnit();
-        long dailyRate = switch (rental.getParkingLot().getType()) {
+        Long rateObj = switch (rental.getParkingLot().getType()) {
             case CAR -> apartmentFeeUnit.getCarParkingFeeByHour();
             case MOTORBIKE -> apartmentFeeUnit.getMotorbikeParkingFeeByHour();
             default -> throw new IllegalArgumentException("Loại phương tiện không hợp lệ");
         };
+        long dailyRate = rateObj != null ? rateObj : 0L;
 
         double fee = dailyRate * days;
         bill.setAmount(fee);

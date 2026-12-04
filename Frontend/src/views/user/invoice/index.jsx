@@ -1023,17 +1023,19 @@ const UserInvoice = () => {
                 
                 {/* Hiển thị QR Code nếu hóa đơn chưa thanh toán */}
                 {invoiceDetail.status === 'UNPAID' && invoiceDetail.qrCode && (
-                  <Box mb={4} p={4} borderWidth="1px" borderRadius="lg" bg="white">
+                  <Box mb={4} p={4} borderWidth="1px" borderRadius="lg" borderColor={borderColor}>
                     <Flex direction="column" align="center">
-                      <Text fontSize="lg" fontWeight="bold" mb={2}>
+                      <Text fontSize="lg" fontWeight="bold" mb={2} color={textColor}>
                         Payment QR Code
                       </Text>
-                      <img 
-                        src={invoiceDetail.qrCode}
-                        alt="Payment QR Code" 
-                        style={{ maxWidth: "200px", marginBottom: "12px" }}
-                      />
-                      <Text fontSize="sm" mb={3}>
+                      <Box bg="white" p={3} borderRadius="md" mb={3}>
+                        <img 
+                          src={invoiceDetail.qrCode}
+                          alt="Payment QR Code" 
+                          style={{ maxWidth: "200px" }}
+                        />
+                      </Box>
+                      <Text fontSize="sm" mb={3} color={textColor}>
                         Scan the QR code to pay via banking app
                       </Text>
                     </Flex>

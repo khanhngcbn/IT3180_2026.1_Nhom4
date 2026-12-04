@@ -42,9 +42,13 @@ export default function GeneralInformation(props) {
             "Content-Type": "application/json"
           }
         });
+        if (!response.ok) {
+          console.error("Failed to fetch user data:", response.status);
+          return;
+        }
         const rawData = await response.json();
         console.log('rawData = ', rawData);
-        setUser(rawData.resident);
+        setUser(rawData?.resident || rawData?.user || {});
       } catch (error) {
         console.error("Error fetching user data:", error);
       }
@@ -142,10 +146,10 @@ export default function GeneralInformation(props) {
         From SE04 Team
       </Text>
       <SimpleGrid columns='2' gap='20px'>
-          <Information boxShadow={cardShadow} title='Full Name' value={user.fullName} />
-          <Information boxShadow={cardShadow} title='Email' value={user.email} />
-          <Information boxShadow={cardShadow} title='Phone' value={user.phone} />
-          <Information boxShadow={cardShadow} title='Age' value={user.age} />
+          <Information boxShadow={cardShadow} title='Full Name' value={user?.fullName || 'N/A'} />
+          <Information boxShadow={cardShadow} title='Email' value={user?.email || 'N/A'} />
+          <Information boxShadow={cardShadow} title='Phone' value={user?.phone || 'N/A'} />
+          <Information boxShadow={cardShadow} title='Age' value={user?.age || 'N/A'} />
           <Button
                   variant="darkBrand"
                   color="white"

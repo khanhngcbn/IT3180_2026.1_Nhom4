@@ -16,6 +16,7 @@ import {
   useToast,
   Spinner,
   Progress,
+  useColorModeValue,
 } from '@chakra-ui/react';
 
 import { getUserContributionById } from 'views/admin/contributions/services/contributionService';
@@ -24,6 +25,7 @@ const ContributionDetailsModal = ({ isOpen, onClose, contribution }) => {
   const [details, setDetails] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const toast = useToast();
+  const subTextColor = useColorModeValue('gray.600', 'gray.300');
 
   useEffect(() => {
     if (isOpen && contribution) {
@@ -96,7 +98,7 @@ const ContributionDetailsModal = ({ isOpen, onClose, contribution }) => {
                 </Badge>
               </Flex>
 
-              <Text color="gray.600" mb={4}>{details.description}</Text>
+              <Text color={subTextColor} mb={4}>{details.description}</Text>
 
               <Divider my={4} />
 

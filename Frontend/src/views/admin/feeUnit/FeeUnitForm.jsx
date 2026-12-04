@@ -24,6 +24,7 @@ import { MdSave, MdRefresh } from 'react-icons/md';
 const FeeUnitForm = () => {
   const textColor = useColorModeValue('secondaryGray.900', 'white');
   const borderColor = useColorModeValue('gray.200', 'whiteAlpha.100');
+  const sectionHeaderBg = useColorModeValue('blue.50', 'navy.700');
   const toast = useToast();
 
   const [isLoading, setIsLoading] = useState(false);
@@ -143,7 +144,7 @@ const FeeUnitForm = () => {
       ) : (
         <Card>
           <Box p={5}>
-            <Text color={textColor} fontSize='xl' fontWeight='600' mb={4} bg="blue.50" p={2} borderRadius="md">
+            <Text color={textColor} fontSize='xl' fontWeight='600' mb={4} bg={sectionHeaderBg} p={2} borderRadius="md">
               Apartment Fee Settings
             </Text>
 
@@ -187,7 +188,7 @@ const FeeUnitForm = () => {
               </FormControl>
             </SimpleGrid>
 
-            <Text color={textColor} fontSize='xl' fontWeight='600' mb={4} bg="blue.50" p={2} borderRadius="md">
+            <Text color={textColor} fontSize='xl' fontWeight='600' mb={4} bg={sectionHeaderBg} p={2} borderRadius="md">
               Parking Fee Settings
             </Text>
             
@@ -249,7 +250,7 @@ const FeeUnitForm = () => {
               </FormControl>
             </SimpleGrid>
 
-            <Text color={textColor} fontSize='xl' fontWeight='600' mb={4} bg="blue.50" p={2} borderRadius="md">
+            <Text color={textColor} fontSize='xl' fontWeight='600' mb={4} bg={sectionHeaderBg} p={2} borderRadius="md">
               Utility Fee Settings
             </Text>
             

@@ -14,6 +14,7 @@ import com.example.demo.repository.ApartmentRepository;
 import com.example.demo.repository.BillRepository;
 import com.example.demo.repository.ResidentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
@@ -36,7 +37,7 @@ public class ApartmentService {
 
     // Lấy danh sách tất cả các căn hộ
     public List<Apartment> getAllApartments() {
-        return apartmentRepository.findAll();
+        return apartmentRepository.findAll(Sort.by(Sort.Direction.ASC, "id"));
     }
 
     public Apartment findById(Long id) {
@@ -58,7 +59,7 @@ public class ApartmentService {
     }
     
     public List<String> getApartmentNumbers() {
-        List<Apartment> apartments = apartmentRepository.findAll();
+        List<Apartment> apartments = apartmentRepository.findAll(Sort.by(Sort.Direction.ASC, "id"));
         List<String> apartmentNumbers = new ArrayList<>();
         for (Apartment apartment : apartments) {
             apartmentNumbers.add(apartment.getApartmentNumber());
@@ -261,7 +262,9 @@ public class ApartmentService {
                 results.addAll(apartmentRepository.findByTypeIn(types));
             }
             
-            return new ArrayList<>(results);
+            return results.stream()
+                    .sorted(Comparator.comparing(Apartment::getId))
+                    .collect(Collectors.toList());
         } else {
             Specification<Apartment> spec = null;
             
@@ -304,7 +307,8 @@ public class ApartmentService {
                 spec = spec == null ? typeSpec : spec.and(typeSpec);
             }
             
-            return spec == null ? apartmentRepository.findAll() : apartmentRepository.findAll(spec);
+            Sort sortById = Sort.by(Sort.Direction.ASC, "id");
+            return spec == null ? apartmentRepository.findAll(sortById) : apartmentRepository.findAll(spec, sortById);
         }
     }
 

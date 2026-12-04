@@ -87,7 +87,34 @@ export const globalStyles = {
         letterSpacing: "-0.5px",
       },
       input: {
-        color: "gray.700",
+        color: mode("gray.700", "white")(props),
+      },
+      'input[type="date"]': {
+        colorScheme: mode("light", "dark")(props),
+      },
+      option: {
+        bg: mode("white", "navy.800")(props),
+        color: mode("gray.700", "white")(props),
+      },
+      ".react-calendar": {
+        bg: mode("white", "navy.800")(props) + " !important",
+        color: mode("gray.800", "white")(props) + " !important",
+        borderColor: mode("gray.200", "whiteAlpha.200")(props) + " !important",
+      },
+      ".react-calendar__navigation button": {
+        color: mode("gray.800", "white")(props),
+      },
+      ".react-calendar__navigation button:enabled:hover, .react-calendar__navigation button:enabled:focus": {
+        bg: mode("gray.100", "navy.700")(props) + " !important",
+      },
+      ".react-calendar__tile": {
+        color: mode("gray.800", "white")(props),
+      },
+      ".react-calendar__tile:enabled:hover, .react-calendar__tile:enabled:focus": {
+        bg: mode("gray.100", "navy.700")(props) + " !important",
+      },
+      ".react-calendar__month-view__days__day--neighboringMonth": {
+        color: mode("gray.400", "gray.500")(props) + " !important",
       },
       html: {
         fontFamily: "'Be Vietnam Pro', sans-serif",  // ✅ Đổi dòng này

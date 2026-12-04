@@ -70,6 +70,7 @@ function Contributions() {
   const textColor = useColorModeValue('secondaryGray.900', 'white');
   const brandColor = useColorModeValue('brand.500', 'brand.400');
   const boxBg = useColorModeValue('secondaryGray.300', 'whiteAlpha.100');
+  const stickyTheadBg = useColorModeValue('white', 'navy.800');
   const { isOpen: isOpenAddType, onOpen: onOpenAddType, onClose: onCloseAddType } = useDisclosure();
   const { isOpen: isOpenAddContribution, onOpen: onOpenAddContribution, onClose: onCloseAddContribution } = useDisclosure();
   const { isOpen: isDetailOpen, onOpen: onDetailOpen, onClose: onDetailClose } = useDisclosure();
@@ -1335,7 +1336,7 @@ function Contributions() {
                     <Text fontWeight="bold" mb={3}>Resident Contributions</Text>
                     <Box overflowX="auto" maxHeight="300px" overflowY="auto">
                       <Table variant="simple" size="sm">
-                        <Thead position="sticky" top={0} bg="white" zIndex={1}>
+                        <Thead position="sticky" top={0} bg={stickyTheadBg} zIndex={1}>
                           <Tr>
                             <Th>Resident</Th>
                             <Th>Apartment</Th>

@@ -6,6 +6,10 @@ import Menu from "components/menu/MainMenu";
 export default function Notifications(props) {
   const { ...rest } = props;
   const textColorPrimary = useColorModeValue("secondaryGray.900", "white");
+  const unreadBg = useColorModeValue("gray.100", "navy.700");
+  const readBg = useColorModeValue("white", "navy.800");
+  const readBorderColor = useColorModeValue("gray.200", "whiteAlpha.200");
+  const readTextColor = useColorModeValue("gray.600", "gray.300");
   const [notifications, setNotifications] = useState({
     unreadNotifications: [],
     readNotifications: [],
@@ -72,7 +76,7 @@ export default function Notifications(props) {
               key={notification.id}
               p="10px"
               mb="5px"
-              bg="gray.100"
+              bg={unreadBg}
               borderRadius="md"
             >
               <Text fontSize="sm" color={textColorPrimary}>
@@ -102,12 +106,12 @@ export default function Notifications(props) {
               key={notification.id}
               p="10px"
               mb="5px"
-              bg="white"
+              bg={readBg}
               borderRadius="md"
               border="1px solid"
-              borderColor="gray.200"
+              borderColor={readBorderColor}
             >
-              <Text fontSize="sm" color="gray.600">
+              <Text fontSize="sm" color={readTextColor}>
                 {notification.message}
               </Text>
               <Text fontSize="xs" color="gray.400">

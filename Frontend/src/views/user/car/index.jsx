@@ -20,7 +20,7 @@ import {
   Input,
   Spinner,
 } from '@chakra-ui/react';
-import axios from 'axios';
+import api from 'services/apiConfig';
 import { FaCar, FaBuilding, FaDoorOpen, FaArrowUp, FaMotorcycle, FaSwimmingPool, FaCheck } from 'react-icons/fa';
 const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
 
@@ -40,6 +40,10 @@ export default function ParkingBookingPage() {
   const spotAvailableColor = useColorModeValue('green.100', 'green.700');
   const spotBookedColor = useColorModeValue('gray.300', 'gray.600');
   const spotSelectedColor = useColorModeValue('blue.200', 'blue.500');
+  const badgeBg = useColorModeValue('gray.100', 'navy.700');
+  const modalBg = useColorModeValue('white', 'navy.800');
+  const inputBg = useColorModeValue('white', 'navy.900');
+  const inputBorderColor = useColorModeValue('gray.200', 'whiteAlpha.200');
 
   // State for selected building and parking spots
   const [selectedBuilding, setSelectedBuilding] = useState('A');
@@ -78,7 +82,7 @@ export default function ParkingBookingPage() {
   useEffect(() => {
     const fetchAvailableLots = async () => {
       try {
-        const response = await axios.get(`${API_BASE_URL}/api/parking-rentals/available-parking-lots`);
+        const response = await api.get('/parking-rentals/available-parking-lots');
         const availableLots = response.data;
 
         // Update parking spots state based on API response
@@ -204,8 +208,8 @@ export default function ParkingBookingPage() {
   
       console.log("Sending body JSON to server:", JSON.stringify(requestBody, null, 2));
   
-      await axios.post(
-        `${API_BASE_URL}/api/parking-rentals/new?apartmentNumber=${encodeURIComponent(apartmentNumber)}`,
+      await api.post(
+        `/parking-rentals/new?apartmentNumber=${encodeURIComponent(apartmentNumber)}`,
         requestBody
       );
   
@@ -238,9 +242,13 @@ export default function ParkingBookingPage() {
       }, 1000);
     } catch (error) {
       setSubmitStatus('idle');
+      const errorMessage =
+        typeof error.response?.data === 'string'
+          ? error.response.data
+          : error.response?.data?.message || error.message || 'An error occurred';
       toast({
         title: 'Booking failed',
-        description: error.response?.data?.message || 'An error occurred',
+        description: errorMessage,
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -301,13 +309,13 @@ export default function ParkingBookingPage() {
       {/* Entrances/Exits */}
       <Flex justify="space-between" mb="30px" px="50px">
         <Flex align="center" gap="20px">
-          <Flex align="center" bg="gray.100" p="10px" borderRadius="10px">
+          <Flex align="center" bg={badgeBg} p="10px" borderRadius="10px">
             <FaDoorOpen size="20px" color={textColorBrand} />
             <Text fontSize="md" fontWeight="600" color={textColorBrand} ml="5px">
               Entrance 1{selectedBuilding}
             </Text>
           </Flex>
-          <Flex align="center" bg="gray.100" p="10px" borderRadius="10px">
+          <Flex align="center" bg={badgeBg} p="10px" borderRadius="10px">
             <FaSwimmingPool size="20px" color={textColorBrand} />
             <Text fontSize="md" fontWeight="600" color={textColorBrand} ml="5px">
               Swimming Pool
@@ -315,13 +323,13 @@ export default function ParkingBookingPage() {
           </Flex>
         </Flex>
         <Flex align="center" gap="20px">
-          <Flex align="center" bg="gray.100" p="10px" borderRadius="10px">
+          <Flex align="center" bg={badgeBg} p="10px" borderRadius="10px">
             <FaDoorOpen size="20px" color={textColorBrand} />
             <Text fontSize="md" fontWeight="600" color={textColorBrand} ml="5px">
               Entrance 2{selectedBuilding}
             </Text>
           </Flex>
-          <Flex align="center" bg="gray.100" p="10px" borderRadius="10px">
+          <Flex align="center" bg={badgeBg} p="10px" borderRadius="10px">
             <FaBuilding size="20px" color={textColorBrand} />
             <Text fontSize="md" fontWeight="600" color={textColorBrand} ml="5px">
               Shopping Center
@@ -403,19 +411,19 @@ export default function ParkingBookingPage() {
 
       {/* Exits and Elevators */}
       <Flex justify="space-between" mt="30px" px="50px">
-        <Flex align="center" bg="gray.100" p="10px" borderRadius="10px">
+        <Flex align="center" bg={badgeBg} p="10px" borderRadius="10px">
           <FaDoorOpen size="20px" color={textColorBrand} />
           <Text fontSize="md" fontWeight="600" color={textColorBrand} ml="5px">
             Exit 1{selectedBuilding}
           </Text>
         </Flex>
-        <Flex align="center" bg="gray.100" p="10px" borderRadius="10px">
+        <Flex align="center" bg={badgeBg} p="10px" borderRadius="10px">
           <FaArrowUp size="20px" color={textColorBrand} />
           <Text fontSize="md" fontWeight="600" color={textColorBrand} ml="5px">
             Residential Area
           </Text>
         </Flex>
-        <Flex align="center" bg="gray.100" p="10px" borderRadius="10px">
+        <Flex align="center" bg={badgeBg} p="10px" borderRadius="10px">
           <FaDoorOpen size="20px" color={textColorBrand} />
           <Text fontSize="md" fontWeight="600" color={textColorBrand} ml="5px">
             Exit 2{selectedBuilding}
@@ -441,18 +449,21 @@ export default function ParkingBookingPage() {
       {/* Booking Modal */}
       <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
   <ModalOverlay />
-  <ModalContent>
-    <ModalHeader>Book Parking Spot</ModalHeader>
+  <ModalContent bg={modalBg} color={textColor}>
+    <ModalHeader color={textColor}>Book Parking Spot</ModalHeader>
     <ModalCloseButton />
     <ModalBody>
       <FormControl mb="4">
-        <FormLabel>Apartment Number</FormLabel>
+        <FormLabel color={textColor}>Apartment Number</FormLabel>
         <Select
           name="apartmentNumber"
           value={formData.apartmentNumber}
           onChange={handleInputChange}
           placeholder={apartmentNumbers.length === 0 ? "No apartments available" : "Select apartment"}
           isDisabled={apartmentNumbers.length === 0}
+          bg={inputBg}
+          color={textColor}
+          borderColor={inputBorderColor}
         >
           {apartmentNumbers.map((number) => (
             <option key={number} value={number}>
@@ -462,29 +473,39 @@ export default function ParkingBookingPage() {
         </Select>
       </FormControl>
       <FormControl mb="4">
-        <FormLabel>Parking Lot Code</FormLabel>
+        <FormLabel color={textColor}>Parking Lot Code</FormLabel>
         <Input
           name="parkingLotCode"
           value={formData.parkingLotCode}
           isReadOnly
+          bg={inputBg}
+          color={textColor}
+          borderColor={inputBorderColor}
         />
       </FormControl>
       <FormControl mb="4">
-        <FormLabel>End Date</FormLabel>
+        <FormLabel color={textColor}>End Date</FormLabel>
         <Input
           name="endDate"
           type="date"
           value={formData.endDate}
           onChange={handleInputChange}
+          bg={inputBg}
+          color={textColor}
+          borderColor={inputBorderColor}
+          sx={{ colorScheme: colorMode }}
         />
       </FormControl>
       <FormControl mb="4">
-        <FormLabel>Plate Number</FormLabel>
+        <FormLabel color={textColor}>Plate Number</FormLabel>
         <Input
           name="plate"
           value={formData.plate}
           onChange={handleInputChange}
           placeholder="Enter plate number"
+          bg={inputBg}
+          color={textColor}
+          borderColor={inputBorderColor}
         />
       </FormControl>
     </ModalBody>

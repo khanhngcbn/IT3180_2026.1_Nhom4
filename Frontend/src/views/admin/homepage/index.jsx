@@ -32,9 +32,12 @@ import {
 
 const HomePage = () => {
   const textColor = useColorModeValue('gray.800', 'white');
+  const subTextColor = useColorModeValue('gray.600', 'gray.200');
+  const pageBg = useColorModeValue('gray.100', 'navy.900');
+  const cardBg = useColorModeValue('white', 'navy.800');
   const tableHeaderBg = useColorModeValue('blue.600', 'blue.800');
   const tableHeaderColor = useColorModeValue('white', 'gray.200');
-  const hoverBg = useColorModeValue('gray.100', 'gray.700');
+  const hoverBg = useColorModeValue('gray.100', 'navy.700');
   const [events, setEvents] = useState([]);
   const [eventLimit, setEventLimit] = useState(EVENT_PAGE_SIZE);
   const [eventsLoading, setEventsLoading] = useState(false);
@@ -62,10 +65,10 @@ const HomePage = () => {
   }, [eventLimit]);
 
   return (
-    <Box minH="100vh" bg="gray.100" py={8} px={4} mt={16}>
+    <Box minH="100vh" bg={pageBg} py={8} px={4} mt={16}>
       <SimpleGrid columns={{ base: 1, md: 2 }} templateColumns={{ base: '1fr', md: '3fr 1fr' }} spacing={6} maxW="1200px" mx="auto">
         {/* Introduction Section with Images */}
-        <Box gridColumn={{ base: '1 / -1', md: '1 / -1' }} bg="white" borderRadius="2xl" shadow="lg" p={6}>
+        <Box gridColumn={{ base: '1 / -1', md: '1 / -1' }} bg={cardBg} borderRadius="2xl" shadow="lg" p={6}>
           <FormLabel
             display="flex"
             ms="4px"
@@ -81,7 +84,7 @@ const HomePage = () => {
               Giới thiệu về BlueMoon
             </Text>
           </FormLabel>
-          <Text color="gray.600" lineHeight="relaxed" mb={4}>
+          <Text color={subTextColor} lineHeight="relaxed" mb={4}>
             Chung cư <strong>BlueMoon</strong> là một khu dân cư hiện đại tọa lạc tại trung tâm thành phố, được thiết kế để mang lại cuộc sống tiện nghi và đẳng cấp cho cư dân. Được thành lập vào năm 2015, BlueMoon đã trở thành biểu tượng của sự sang trọng và thân thiện với môi trường.
             <br /><br />
             <strong>Tính năng nổi bật:</strong>
@@ -158,7 +161,7 @@ const HomePage = () => {
         </Box>
 
         {/* Events Section */}
-        <Box bg="white" borderRadius="2xl" shadow="lg" p={6} gridColumn={{ md: '1 / 2', base: '1 / -1' }}>
+        <Box bg={cardBg} borderRadius="2xl" shadow="lg" p={6} gridColumn={{ md: '1 / 2', base: '1 / -1' }}>
           <FormLabel
             display="flex"
             ms="4px"
@@ -232,7 +235,7 @@ const HomePage = () => {
         </Box>
 
         {/* Calendar Section */}
-        <Box bg="white" borderRadius="2xl" shadow="lg" p={6} gridColumn={{ md: '2 / 3', base: '1 / -1' }}>
+        <Box bg={cardBg} borderRadius="2xl" shadow="lg" p={6} gridColumn={{ md: '2 / 3', base: '1 / -1' }}>
           <FormLabel
             display="flex"
             ms="4px"

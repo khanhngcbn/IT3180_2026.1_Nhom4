@@ -12,6 +12,7 @@ import com.example.demo.repository.ResidentRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -43,6 +44,7 @@ public class ParkingService {
 
         // Lấy danh sách các ParkingLot đã được thuê và chưa hết hạn
         Set<Long> rentedLotIds = activeRentals.stream()
+                .filter(rental -> rental.getParkingLot() != null)
                 .map(rental -> rental.getParkingLot().getId())
                 .collect(Collectors.toSet());
 
@@ -79,7 +81,11 @@ public class ParkingService {
         return parkingRentalRepository.findByParkingLotId(Id);
     }
 
+    @Transactional
     public void save(ParkingRental rental) {
+        if (rental.getParkingLot() != null) {
+            parkingLotRepository.save(rental.getParkingLot());
+        }
         parkingRentalRepository.save(rental);
 
         billService.saveParkingBill(rental);

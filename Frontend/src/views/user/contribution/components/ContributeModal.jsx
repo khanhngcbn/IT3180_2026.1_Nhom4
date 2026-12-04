@@ -21,6 +21,7 @@ import {
   Alert,
   AlertIcon,
   Select,
+  useColorModeValue,
 } from '@chakra-ui/react';
 
 import {
@@ -39,6 +40,7 @@ const ContributeModal = ({ isOpen, onClose, contribution, onRefresh }) => {
     apartmentNumber: '',
   });
   const toast = useToast();
+  const infoBg = useColorModeValue('gray.50', 'navy.700');
 
   useEffect(() => {
     if (isOpen && contribution) {
@@ -226,7 +228,7 @@ const ContributeModal = ({ isOpen, onClose, contribution, onRefresh }) => {
                 <Divider my={2} />
 
                 <Text fontWeight="bold" mb={2}>Payment Information:</Text>
-                <Box bg="gray.50" p={3} borderRadius="md">
+                <Box bg={infoBg} p={3} borderRadius="md">
                   <Text>Bank: {invoice.bankInfo?.bankName || 'Vietcombank'}</Text>
                   <Text>Account Number: {invoice.bankInfo?.accountNumber || '1234567890'}</Text>
                   <Text>Account Name: {invoice.bankInfo?.accountName || 'BLUEMOON APARTMENT'}</Text>

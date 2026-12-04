@@ -52,6 +52,7 @@ function UserContribution() {
   const cardShadow = useColorModeValue('0px 18px 40px rgba(112, 144, 176, 0.12)', 'none');
   const brandColor = useColorModeValue('brand.500', 'brand.400');
   const borderColor = useColorModeValue('gray.200', 'whiteAlpha.100');
+  const subtleBg = useColorModeValue('gray.50', 'navy.700');
 
   useEffect(() => {
     fetchData();
@@ -951,7 +952,7 @@ function UserContribution() {
                 </FormControl>
                 
                 {selectedContribution.description && (
-                  <Box p={3} bg="gray.50" borderRadius="md">
+                  <Box p={3} bg={subtleBg} borderRadius="md">
                     <Text fontSize="sm" fontStyle="italic">{selectedContribution.description}</Text>
                   </Box>
                 )}

@@ -52,6 +52,7 @@ const ContributionTable = ({ contributions = [], onRefresh, isLoading = false })
   const borderColor = useColorModeValue('gray.200', 'whiteAlpha.100');
   const bgTable = useColorModeValue('white', 'navy.700');
   const bgTableHeader = useColorModeValue('gray.50', 'whiteAlpha.100');
+  const subtleBg = useColorModeValue('gray.50', 'navy.700');
   const toast = useToast();
   
   const { isOpen: isEditOpen, onOpen: onEditOpen, onClose: onEditClose } = useDisclosure();
@@ -421,7 +422,7 @@ const ContributionTable = ({ contributions = [], onRefresh, isLoading = false })
                 <Text fontSize="lg" fontWeight="bold" mb={4}>{contributionDetail.title}</Text>
                 <Text mb={4}>{contributionDetail.description}</Text>
                 
-                <StatGroup mb={6} bg="gray.50" p={4} borderRadius="md">
+                <StatGroup mb={6} bg={subtleBg} p={4} borderRadius="md">
                   <Stat>
                     <StatLabel>Participants</StatLabel>
                     <StatNumber>{contributionDetail.participants || 0}</StatNumber>
@@ -457,7 +458,7 @@ const ContributionTable = ({ contributions = [], onRefresh, isLoading = false })
                 
                 <Box>
                   <Text fontWeight="medium" mb={2}>Time Frame</Text>
-                  <Flex justify="space-between" bg="gray.50" p={3} borderRadius="md">
+                  <Flex justify="space-between" bg={subtleBg} p={3} borderRadius="md">
                     <Box>
                       <Text fontSize="sm" color="gray.500">Start Date</Text>
                       <Text>{formatDate(contributionDetail.startDate)}</Text>

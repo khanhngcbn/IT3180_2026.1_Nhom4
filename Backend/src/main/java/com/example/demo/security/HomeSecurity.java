@@ -28,7 +28,7 @@ public class HomeSecurity {
             .csrf(csrf -> csrf.disable())
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/auth/**", "/user/**").permitAll()
+                .requestMatchers("/api/auth/**", "/user/**", "/error").permitAll()
                 .requestMatchers("/api/webhook/sepay").permitAll()
                 .requestMatchers("/api/admin/**").hasAuthority("ROLE_ADMIN")
                 .anyRequest().authenticated()

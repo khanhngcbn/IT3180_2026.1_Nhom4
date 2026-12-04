@@ -57,6 +57,10 @@ public class ParkingRentalController {
         }
 
         Apartment apartment = apartmentService.getApartmentByNumber(apartmentNumber);
+        if (apartment == null) {
+            return ResponseEntity.badRequest().body("Không tìm thấy căn hộ: " + apartmentNumber);
+        }
+
         ParkingLot selectedLot = parkingService.getParkingLotByLotCode(form.getParkingLotCode());
 
         if (selectedLot == null || selectedLot.getStatus() != ParkingLotStatus.AVAILABLE) {
