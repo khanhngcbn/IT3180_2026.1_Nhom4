@@ -65,8 +65,10 @@ import { viewInvoice, markInvoiceAsPaid } from './services/invoiceService';
 
 // Custom components
 import Card from 'components/card/Card';
+import { useLanguage } from 'contexts/LanguageContext';
 
 function Contributions() {
+  const { tr, language } = useLanguage();
   const textColor = useColorModeValue('secondaryGray.900', 'white');
   const brandColor = useColorModeValue('brand.500', 'brand.400');
   const boxBg = useColorModeValue('secondaryGray.300', 'whiteAlpha.100');
@@ -152,8 +154,8 @@ function Contributions() {
       setContributionTypes(typesData);
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Could not load data, please try again later.',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể tải dữ liệu, vui lòng thử lại sau.', 'Could not load data, please try again later.'),
         status: 'error',
         duration: 5000,
         isClosable: true,
@@ -168,16 +170,16 @@ function Contributions() {
     try {
       await exportContributionsToExcel(filters);
       toast({
-        title: 'Success',
-        description: 'Data exported to Excel',
+        title: tr('Thành công', 'Success'),
+        description: tr('Đã xuất dữ liệu ra file Excel', 'Data exported to Excel'),
         status: 'success',
         duration: 3000,
         isClosable: true,
       });
     } catch (error) {
       toast({
-        title: 'Export error',
-        description: 'Could not export data, please try again later.',
+        title: tr('Lỗi xuất file', 'Export error'),
+        description: tr('Không thể xuất dữ liệu, vui lòng thử lại sau.', 'Could not export data, please try again later.'),
         status: 'error',
         duration: 5000,
         isClosable: true,
@@ -234,16 +236,16 @@ function Contributions() {
       document.body.removeChild(link);
       
       toast({
-        title: 'Success',
-        description: 'Resident contributions exported to Excel successfully',
+        title: tr('Thành công', 'Success'),
+        description: tr('Đã xuất danh sách đóng góp của cư dân ra Excel thành công', 'Resident contributions exported to Excel successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
       });
     } catch (error) {
       toast({
-        title: 'Export error',
-        description: 'Could not export resident contributions, please try again later.',
+        title: tr('Lỗi xuất file', 'Export error'),
+        description: tr('Không thể xuất danh sách đóng góp của cư dân, vui lòng thử lại sau.', 'Could not export resident contributions, please try again later.'),
         status: 'error',
         duration: 5000,
         isClosable: true,
@@ -270,8 +272,8 @@ function Contributions() {
       onDetailOpen();
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Failed to load contribution details',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể tải chi tiết khoản đóng góp', 'Failed to load contribution details'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -294,8 +296,11 @@ function Contributions() {
     
     // Notification for user
     toast({
-      title: 'Edit Contribution',
-      description: `Editing: ${contribution.title || contribution.name}`,
+      title: tr('Chỉnh sửa khoản đóng góp', 'Edit Contribution'),
+      description: tr(
+        `Đang chỉnh sửa: ${contribution.title || contribution.name}`,
+        `Editing: ${contribution.title || contribution.name}`
+      ),
       status: 'info',
       duration: 3000,
       isClosable: true,
@@ -310,8 +315,8 @@ function Contributions() {
       await updateContribution(selectedContribution.id, editedData);
       
       toast({
-        title: 'Success',
-        description: 'Contribution updated successfully',
+        title: tr('Thành công', 'Success'),
+        description: tr('Cập nhật khoản đóng góp thành công', 'Contribution updated successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
@@ -322,8 +327,8 @@ function Contributions() {
       fetchData();
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Unable to update contribution. Please try again later.',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể cập nhật khoản đóng góp. Vui lòng thử lại sau.', 'Unable to update contribution. Please try again later.'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -340,8 +345,8 @@ function Contributions() {
       await api.post(`/contributions/admin/${contributionId}/close`);
       
       toast({
-        title: 'Success',
-        description: 'Contribution closed successfully',
+        title: tr('Thành công', 'Success'),
+        description: tr('Đã đóng khoản đóng góp thành công', 'Contribution closed successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
@@ -350,8 +355,8 @@ function Contributions() {
       fetchData();
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Failed to close contribution',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể đóng khoản đóng góp', 'Failed to close contribution'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -368,8 +373,8 @@ function Contributions() {
       await api.post(`/contributions/admin/${contributionId}/reactivate`);
       
       toast({
-        title: 'Success',
-        description: 'Contribution reactivated successfully',
+        title: tr('Thành công', 'Success'),
+        description: tr('Đã mở lại khoản đóng góp thành công', 'Contribution reactivated successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
@@ -378,8 +383,8 @@ function Contributions() {
       fetchData();
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Failed to reactivate contribution',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể mở lại khoản đóng góp', 'Failed to reactivate contribution'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -441,16 +446,16 @@ function Contributions() {
       const filteredData = await filterContributions(filters);
       setContributions(filteredData);
       toast({
-        title: 'Success',
-        description: 'Filters applied successfully',
+        title: tr('Thành công', 'Success'),
+        description: tr('Áp dụng bộ lọc thành công', 'Filters applied successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
       });
     } catch (error) {
       toast({
-        title: 'Filter error',
-        description: 'Could not apply filters, please try again later.',
+        title: tr('Lỗi lọc dữ liệu', 'Filter error'),
+        description: tr('Không thể áp dụng bộ lọc, vui lòng thử lại sau.', 'Could not apply filters, please try again later.'),
         status: 'error',
         duration: 5000,
         isClosable: true,
@@ -479,16 +484,16 @@ function Contributions() {
       // Implement logic to filter resident contributions
       // For now, just showing success message
       toast({
-        title: 'Success',
-        description: 'Resident filters applied successfully',
+        title: tr('Thành công', 'Success'),
+        description: tr('Áp dụng bộ lọc cư dân thành công', 'Resident filters applied successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
       });
     } catch (error) {
       toast({
-        title: 'Filter error',
-        description: 'Could not apply filters, please try again later.',
+        title: tr('Lỗi lọc dữ liệu', 'Filter error'),
+        description: tr('Không thể áp dụng bộ lọc, vui lòng thử lại sau.', 'Could not apply filters, please try again later.'),
         status: 'error',
         duration: 5000,
         isClosable: true,
@@ -518,7 +523,37 @@ function Contributions() {
   const formatDate = (dateString) => {
     if (!dateString) return '';
     const date = new Date(dateString);
-    return date.toLocaleDateString('en-US');
+    return date.toLocaleDateString(language === 'vi' ? 'vi-VN' : 'en-US');
+  };
+
+  const getContributionStatusLabel = (status) => {
+    switch (status?.toUpperCase()) {
+      case 'ACTIVE':
+        return tr('Đang mở', 'Active');
+      case 'CLOSED':
+        return tr('Đã đóng', 'Closed');
+      case 'CANCELED':
+        return tr('Đã hủy', 'Canceled');
+      default:
+        return status;
+    }
+  };
+
+  const getPaymentStatusLabel = (status) => {
+    switch (status?.toUpperCase()) {
+      case 'PAID':
+        return tr('Đã thanh toán', 'Paid');
+      case 'UNPAID':
+        return tr('Chưa thanh toán', 'Unpaid');
+      case 'PROCESSING':
+        return tr('Đang xử lý', 'Processing');
+      case 'FAILED':
+        return tr('Thất bại', 'Failed');
+      case 'OVERDUE':
+        return tr('Quá hạn', 'Overdue');
+      default:
+        return status;
+    }
   };
 
   // Sửa hàm xử lý khi chuyển tab để đóng tất cả modal
@@ -534,8 +569,8 @@ function Contributions() {
     if (e) e.stopPropagation();
     if (!invoiceId) {
       toast({
-        title: 'Thông báo',
-        description: 'Không tìm thấy hóa đơn cho khoản đóng góp này',
+        title: tr('Thông báo', 'Notice'),
+        description: tr('Không tìm thấy hóa đơn cho khoản đóng góp này', 'No invoice found for this contribution'),
         status: 'warning',
         duration: 3000,
         isClosable: true,
@@ -552,8 +587,8 @@ function Contributions() {
       }
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Failed to load invoice details',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể tải chi tiết hóa đơn', 'Failed to load invoice details'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -568,8 +603,8 @@ function Contributions() {
     if (e) e.stopPropagation();
     if (!invoiceId) {
       toast({
-        title: 'Thông báo',
-        description: 'Không tìm thấy hóa đơn cho khoản đóng góp này',
+        title: tr('Thông báo', 'Notice'),
+        description: tr('Không tìm thấy hóa đơn cho khoản đóng góp này', 'No invoice found for this contribution'),
         status: 'warning',
         duration: 3000,
         isClosable: true,
@@ -582,8 +617,8 @@ function Contributions() {
       await api.post(`/invoices/${invoiceId}/mark-paid`);
       
       toast({
-        title: 'Success',
-        description: 'Invoice marked as paid successfully',
+        title: tr('Thành công', 'Success'),
+        description: tr('Đã đánh dấu hóa đơn đã thanh toán', 'Invoice marked as paid successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
@@ -592,8 +627,8 @@ function Contributions() {
       fetchData(); // Refresh data
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Failed to mark invoice as paid',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể đánh dấu hóa đơn đã thanh toán', 'Failed to mark invoice as paid'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -612,14 +647,14 @@ function Contributions() {
         lineHeight='100%'
         mb='20px'
       >
-        Contributions Management
+        {tr('Quản lý đóng góp', 'Contributions Management')}
       </Text>
 
       <Tabs variant='soft-rounded' colorScheme='brand' index={activeTabIndex} onChange={handleTabChange}>
         <TabList mb='20px'>
-          <Tab>Contributions</Tab>
-          <Tab>User Contributions</Tab>
-          <Tab>Contribution Types</Tab>
+          <Tab>{tr('Khoản đóng góp', 'Contributions')}</Tab>
+          <Tab>{tr('Đóng góp của cư dân', 'User Contributions')}</Tab>
+          <Tab>{tr('Loại đóng góp', 'Contribution Types')}</Tab>
         </TabList>
         
         <TabPanels>
@@ -638,7 +673,7 @@ function Contributions() {
                   leftIcon={<MdAdd />}
                   onClick={onOpenAddContribution}
                 >
-                  Create
+                  {tr('Tạo mới', 'Create')}
                 </Button>
                 <Button
                   variant='outline'
@@ -651,7 +686,7 @@ function Contributions() {
                   leftIcon={<MdAdd />}
                   onClick={onOpenAddType}
                 >
-                  Add Type
+                  {tr('Thêm loại', 'Add Type')}
                 </Button>
                 <Button
                   variant='outline'
@@ -664,7 +699,7 @@ function Contributions() {
                   leftIcon={<MdFileDownload />}
                   onClick={handleExport}
                 >
-                  Export All
+                  {tr('Xuất tất cả', 'Export All')}
                 </Button>
                 <Button
                   variant='outline'
@@ -677,7 +712,7 @@ function Contributions() {
                   leftIcon={<MdFilterList />}
                   onClick={toggleFilters}
                 >
-                  Filters
+                  {tr('Bộ lọc', 'Filters')}
                 </Button>
               </Flex>
               
@@ -687,7 +722,7 @@ function Contributions() {
                 </InputLeftElement>
                 <Input
                   fontSize='sm'
-                  placeholder='Search contributions...'
+                  placeholder={tr('Tìm kiếm khoản đóng góp...', 'Search contributions...')}
                   value={searchTerm}
                   onChange={handleSearch}
                   borderRadius='30px'
@@ -699,7 +734,7 @@ function Contributions() {
               <Box px="20px" pb="20px">
                 <Flex gap={4} flexWrap="wrap">
                   <FormControl w={{ base: '100%', md: '200px' }}>
-                    <FormLabel fontSize="sm">Start Date</FormLabel>
+                    <FormLabel fontSize="sm">{tr('Ngày bắt đầu', 'Start Date')}</FormLabel>
                     <Input
                       type="date"
                       value={filters.startDate}
@@ -707,7 +742,7 @@ function Contributions() {
                     />
                   </FormControl>
                   <FormControl w={{ base: '100%', md: '200px' }}>
-                    <FormLabel fontSize="sm">End Date</FormLabel>
+                    <FormLabel fontSize="sm">{tr('Ngày kết thúc', 'End Date')}</FormLabel>
                     <Input
                       type="date"
                       value={filters.endDate}
@@ -715,24 +750,24 @@ function Contributions() {
                     />
                   </FormControl>
                   <FormControl w={{ base: '100%', md: '200px' }}>
-                    <FormLabel fontSize="sm">Status</FormLabel>
+                    <FormLabel fontSize="sm">{tr('Trạng thái', 'Status')}</FormLabel>
                     <Select
                       value={filters.status}
                       onChange={(e) => setFilters({...filters, status: e.target.value})}
                     >
-                      <option value="all">All</option>
-                      <option value="ACTIVE">Active</option>
-                      <option value="CLOSED">Closed</option>
-                      <option value="CANCELED">Canceled</option>
+                      <option value="all">{tr('Tất cả', 'All')}</option>
+                      <option value="ACTIVE">{tr('Đang mở', 'Active')}</option>
+                      <option value="CLOSED">{tr('Đã đóng', 'Closed')}</option>
+                      <option value="CANCELED">{tr('Đã hủy', 'Canceled')}</option>
                     </Select>
                   </FormControl>
                   <FormControl w={{ base: '100%', md: '200px' }}>
-                    <FormLabel fontSize="sm">Type</FormLabel>
+                    <FormLabel fontSize="sm">{tr('Loại đóng góp', 'Type')}</FormLabel>
                     <Select
                       value={filters.type}
                       onChange={(e) => setFilters({...filters, type: e.target.value})}
                     >
-                      <option value="all">All Types</option>
+                      <option value="all">{tr('Tất cả các loại', 'All Types')}</option>
                       {contributionTypes.map(type => (
                         <option key={type.id} value={type.id}>
                           {type.name}
@@ -741,29 +776,29 @@ function Contributions() {
                     </Select>
                   </FormControl>
                   <FormControl w={{ base: '100%', md: '150px' }}>
-                    <FormLabel fontSize="sm">Min Amount</FormLabel>
+                    <FormLabel fontSize="sm">{tr('Số tiền tối thiểu', 'Min Amount')}</FormLabel>
                     <Input
                       type="number"
                       value={filters.minAmount}
                       onChange={(e) => setFilters({...filters, minAmount: e.target.value})}
-                      placeholder="Min"
+                      placeholder={tr('Tối thiểu', 'Min')}
                     />
                   </FormControl>
                   <FormControl w={{ base: '100%', md: '150px' }}>
-                    <FormLabel fontSize="sm">Max Amount</FormLabel>
+                    <FormLabel fontSize="sm">{tr('Số tiền tối đa', 'Max Amount')}</FormLabel>
                     <Input
                       type="number"
                       value={filters.maxAmount}
                       onChange={(e) => setFilters({...filters, maxAmount: e.target.value})}
-                      placeholder="Max"
+                      placeholder={tr('Tối đa', 'Max')}
                     />
                   </FormControl>
                   <Flex alignItems="flex-end" gap={2}>
                     <Button colorScheme="brand" onClick={applyFilters}>
-                      Apply
+                      {tr('Áp dụng', 'Apply')}
                     </Button>
                     <Button variant="ghost" onClick={resetFilters}>
-                      Reset
+                      {tr('Đặt lại', 'Reset')}
                     </Button>
                   </Flex>
                 </Flex>
@@ -776,16 +811,16 @@ function Contributions() {
                   <Spinner size="xl" color="blue.500" />
                 </Flex>
               ) : sortedContributions.length === 0 ? (
-                <Text textAlign="center" py={5}>No contributions found</Text>
+                <Text textAlign="center" py={5}>{tr('Không tìm thấy khoản đóng góp nào', 'No contributions found')}</Text>
               ) : (
                 <Box>
                   <Flex mb={4} justify="space-between">
                     <Text fontWeight="bold" fontSize="lg">
-                      All Contributions ({sortedContributions.length})
+                      {tr('Tất cả khoản đóng góp', 'All Contributions')} ({sortedContributions.length})
                     </Text>
                     <Text>
-                      <Badge colorScheme="green" mr={2}>Active: {openContributions.length}</Badge>
-                      <Badge colorScheme="orange">Closed: {closedContributions.length}</Badge>
+                      <Badge colorScheme="green" mr={2}>{tr('Đang mở', 'Active')}: {openContributions.length}</Badge>
+                      <Badge colorScheme="orange">{tr('Đã đóng', 'Closed')}: {closedContributions.length}</Badge>
                     </Text>
                   </Flex>
                   <SimpleGrid columns={{ base: 1, md: 2, xl: 3 }} spacing="20px">
@@ -812,12 +847,12 @@ function Contributions() {
                                   : 'gray'
                             }
                           >
-                            {contribution.status}
+                            {getContributionStatusLabel(contribution.status)}
                           </Badge>
                         </Flex>
                         
                         <Text color="gray.500" fontSize="sm" mb={3}>
-                          {contribution.contributionTypeName || (contribution.type && contribution.type.name) || 'General'}
+                          {contribution.contributionTypeName || (contribution.type && contribution.type.name) || tr('Chung', 'General')}
                         </Text>
                         
                         <Text fontSize="sm" noOfLines={2} mb={4}>
@@ -825,13 +860,13 @@ function Contributions() {
                         </Text>
                         
                         <Flex justifyContent="space-between" fontSize="sm" mb={2}>
-                          <Text color="gray.500">Start Date:</Text>
+                          <Text color="gray.500">{tr('Ngày bắt đầu:', 'Start Date:')}</Text>
                           <Text>{formatDate(contribution.startDate)}</Text>
                         </Flex>
                         
                         <Flex justifyContent="space-between" fontSize="sm" mb={3}>
-                          <Text color="gray.500">End Date:</Text>
-                          <Text>{formatDate(contribution.endDate) || 'No limit'}</Text>
+                          <Text color="gray.500">{tr('Ngày kết thúc:', 'End Date:')}</Text>
+                          <Text>{formatDate(contribution.endDate) || tr('Không giới hạn', 'No limit')}</Text>
                         </Flex>
 
                         {contribution.targetAmount && (
@@ -848,7 +883,7 @@ function Contributions() {
                             <Flex justifyContent="space-between" fontSize="sm">
                               <Text fontWeight="medium">{formatCurrency(contribution.totalPaidAmount || contribution.currentAmount || contribution.collectedAmount || 0)}</Text>
                               <Text color="gray.500">
-                                Target: {formatCurrency(contribution.targetAmount)}
+                                {tr('Mục tiêu:', 'Target:')} {formatCurrency(contribution.targetAmount)}
                                 {contribution.targetAmount > 0 && ` (${Math.min(Math.round(((contribution.totalPaidAmount || contribution.currentAmount || contribution.collectedAmount || 0) / contribution.targetAmount) * 10000) / 100, 100)}%)`}
                               </Text>
                             </Flex>
@@ -868,7 +903,7 @@ function Contributions() {
                                   handleEditClick(contribution, e);
                                 }}
                               >
-                                Edit
+                                {tr('Chỉnh sửa', 'Edit')}
                               </Button>
                               <Button 
                                 colorScheme="orange" 
@@ -880,7 +915,7 @@ function Contributions() {
                                   handleCloseContribution(contribution.id);
                                 }}
                               >
-                                Close
+                                {tr('Đóng', 'Close')}
                               </Button>
                             </>
                           ) : (
@@ -894,7 +929,7 @@ function Contributions() {
                                 handleReactivateContribution(contribution.id);
                               }}
                             >
-                              Reactivate
+                              {tr('Mở lại', 'Reactivate')}
                             </Button>
                           )}
                         </Flex>
@@ -921,7 +956,7 @@ function Contributions() {
                   leftIcon={<MdFileDownload />}
                   onClick={handleExportResidentContributions}
                 >
-                  Export All
+                  {tr('Xuất tất cả', 'Export All')}
                 </Button>
                 <Button
                   variant='outline'
@@ -934,7 +969,7 @@ function Contributions() {
                   leftIcon={<MdFilterList />}
                   onClick={toggleResidentFilters}
                 >
-                  Filters
+                  {tr('Bộ lọc', 'Filters')}
                 </Button>
                 <Button
                   variant='outline'
@@ -947,7 +982,7 @@ function Contributions() {
                   leftIcon={<MdRefresh />}
                   onClick={handleRefresh}
                 >
-                  Refresh
+                  {tr('Làm mới', 'Refresh')}
                 </Button>
               </Flex>
               
@@ -957,7 +992,7 @@ function Contributions() {
                 </InputLeftElement>
                 <Input
                   fontSize='sm'
-                  placeholder='Search user contributions...'
+                  placeholder={tr('Tìm kiếm đóng góp của cư dân...', 'Search user contributions...')}
                   value={searchTerm}
                   onChange={handleSearch}
                   borderRadius='30px'
@@ -969,36 +1004,36 @@ function Contributions() {
               <Box px="20px" pb="20px">
                 <Flex gap={4} flexWrap="wrap">
                   <FormControl w={{ base: '100%', md: '200px' }}>
-                    <FormLabel fontSize="sm">Apartment</FormLabel>
+                    <FormLabel fontSize="sm">{tr('Căn hộ', 'Apartment')}</FormLabel>
                     <Input
-                      placeholder="Apartment Number"
+                      placeholder={tr('Số căn hộ', 'Apartment Number')}
                       value={residentFilters.apartment}
                       onChange={(e) => setResidentFilters({...residentFilters, apartment: e.target.value})}
                     />
                   </FormControl>
                   <FormControl w={{ base: '100%', md: '200px' }}>
-                    <FormLabel fontSize="sm">Resident</FormLabel>
+                    <FormLabel fontSize="sm">{tr('Cư dân', 'Resident')}</FormLabel>
                     <Input
-                      placeholder="Resident Name"
+                      placeholder={tr('Tên cư dân', 'Resident Name')}
                       value={residentFilters.resident}
                       onChange={(e) => setResidentFilters({...residentFilters, resident: e.target.value})}
                     />
                   </FormControl>
                   <FormControl w={{ base: '100%', md: '200px' }}>
-                    <FormLabel fontSize="sm">Payment Status</FormLabel>
+                    <FormLabel fontSize="sm">{tr('Trạng thái thanh toán', 'Payment Status')}</FormLabel>
                     <Select
                       value={residentFilters.status}
                       onChange={(e) => setResidentFilters({...residentFilters, status: e.target.value})}
                     >
-                      <option value="all">All</option>
-                      <option value="PAID">Paid</option>
-                      <option value="UNPAID">Unpaid</option>
-                      <option value="PROCESSING">Processing</option>
-                      <option value="FAILED">Failed</option>
+                      <option value="all">{tr('Tất cả', 'All')}</option>
+                      <option value="PAID">{tr('Đã thanh toán', 'Paid')}</option>
+                      <option value="UNPAID">{tr('Chưa thanh toán', 'Unpaid')}</option>
+                      <option value="PROCESSING">{tr('Đang xử lý', 'Processing')}</option>
+                      <option value="FAILED">{tr('Thất bại', 'Failed')}</option>
                     </Select>
                   </FormControl>
                   <FormControl w={{ base: '100%', md: '200px' }}>
-                    <FormLabel fontSize="sm">Start Date</FormLabel>
+                    <FormLabel fontSize="sm">{tr('Ngày bắt đầu', 'Start Date')}</FormLabel>
                     <Input
                       type="date"
                       value={residentFilters.startDate}
@@ -1006,7 +1041,7 @@ function Contributions() {
                     />
                   </FormControl>
                   <FormControl w={{ base: '100%', md: '200px' }}>
-                    <FormLabel fontSize="sm">End Date</FormLabel>
+                    <FormLabel fontSize="sm">{tr('Ngày kết thúc', 'End Date')}</FormLabel>
                     <Input
                       type="date"
                       value={residentFilters.endDate}
@@ -1015,10 +1050,10 @@ function Contributions() {
                   </FormControl>
                   <Flex alignItems="flex-end" gap={2}>
                     <Button colorScheme="brand" onClick={applyResidentFilters}>
-                      Apply
+                      {tr('Áp dụng', 'Apply')}
                     </Button>
                     <Button variant="ghost" onClick={resetResidentFilters}>
-                      Reset
+                      {tr('Đặt lại', 'Reset')}
                     </Button>
                   </Flex>
                 </Flex>
@@ -1032,19 +1067,19 @@ function Contributions() {
                     <Spinner size="xl" color="blue.500" />
                   </Flex>
                 ) : filteredResidentContributions.length === 0 ? (
-                  <Text textAlign="center" p={5}>No resident contributions found</Text>
+                  <Text textAlign="center" p={5}>{tr('Không tìm thấy đóng góp nào của cư dân', 'No resident contributions found')}</Text>
                 ) : (
                   <Table variant="simple">
                     <Thead>
                       <Tr>
                         <Th>ID</Th>
-                        <Th>Resident</Th>
-                        <Th>Apartment</Th>
-                        <Th>Type</Th>
-                        <Th>Amount</Th>
-                        <Th>Payment Status</Th>
-                        <Th>Created Date</Th>
-                        <Th>Actions</Th>
+                        <Th>{tr('Cư dân', 'Resident')}</Th>
+                        <Th>{tr('Căn hộ', 'Apartment')}</Th>
+                        <Th>{tr('Loại', 'Type')}</Th>
+                        <Th>{tr('Số tiền', 'Amount')}</Th>
+                        <Th>{tr('Trạng thái thanh toán', 'Payment Status')}</Th>
+                        <Th>{tr('Ngày tạo', 'Created Date')}</Th>
+                        <Th>{tr('Thao tác', 'Actions')}</Th>
                       </Tr>
                     </Thead>
                     <Tbody>
@@ -1063,13 +1098,13 @@ function Contributions() {
                                 contribution.paymentStatus === 'PROCESSING' ? 'blue' : 'red'
                               }
                             >
-                              {contribution.paymentStatus}
+                              {getPaymentStatusLabel(contribution.paymentStatus)}
                             </Badge>
                           </Td>
                           <Td>{formatDate(contribution.createdAt)}</Td>
                           <Td>
                             <Flex gap={2}>
-                              <Tooltip label="View invoice details">
+                              <Tooltip label={tr('Xem chi tiết hóa đơn', 'View invoice details')}>
                                 <IconButton
                                   icon={<MdInfo />}
                                   variant="ghost"
@@ -1080,7 +1115,7 @@ function Contributions() {
                               </Tooltip>
                               {(contribution.paymentStatus === 'UNPAID' || contribution.paymentStatus === 'PROCESSING') && 
                                 contribution.invoiceId && (
-                                <Tooltip label="Mark as paid">
+                                <Tooltip label={tr('Đánh dấu đã thanh toán', 'Mark as paid')}>
                                   <IconButton
                                     icon={<MdPayment />}
                                     colorScheme="green"
@@ -1114,7 +1149,7 @@ function Contributions() {
                 leftIcon={<MdAdd />}
                 onClick={onOpenAddType}
               >
-                Add Contribution Type
+                {tr('Thêm loại đóng góp', 'Add Contribution Type')}
               </Button>
               
               <InputGroup width='300px'>
@@ -1123,7 +1158,7 @@ function Contributions() {
                 </InputLeftElement>
                 <Input
                   fontSize='sm'
-                  placeholder='Search contribution types...'
+                  placeholder={tr('Tìm kiếm loại đóng góp...', 'Search contribution types...')}
                   value={searchTerm}
                   onChange={handleSearch}
                   borderRadius='30px'
@@ -1138,17 +1173,17 @@ function Contributions() {
                     <Spinner size="xl" color="blue.500" />
                   </Flex>
                 ) : contributionTypes.length === 0 ? (
-                  <Text textAlign="center" p={5}>No contribution types found</Text>
+                  <Text textAlign="center" p={5}>{tr('Không tìm thấy loại đóng góp nào', 'No contribution types found')}</Text>
                 ) : (
                   <Table variant="simple">
                     <Thead>
                       <Tr>
                         <Th>ID</Th>
-                        <Th>Name</Th>
-                        <Th>Description</Th>
-                        <Th>Status</Th>
-                        <Th>Created Date</Th>
-                        <Th>Actions</Th>
+                        <Th>{tr('Tên loại', 'Name')}</Th>
+                        <Th>{tr('Mô tả', 'Description')}</Th>
+                        <Th>{tr('Trạng thái', 'Status')}</Th>
+                        <Th>{tr('Ngày tạo', 'Created Date')}</Th>
+                        <Th>{tr('Thao tác', 'Actions')}</Th>
                       </Tr>
                     </Thead>
                     <Tbody>
@@ -1165,13 +1200,13 @@ function Contributions() {
                           <Td>{type.description}</Td>
                           <Td>
                             <Badge colorScheme="green">
-                              Active
+                              {tr('Đang hoạt động', 'Active')}
                             </Badge>
                           </Td>
                           <Td>{formatDate(type.createdAt)}</Td>
                           <Td>
                             <Flex gap={2}>
-                              <Tooltip label="Edit">
+                              <Tooltip label={tr('Chỉnh sửa', 'Edit')}>
                                 <IconButton
                                   icon={<MdEdit />}
                                   variant="ghost"
@@ -1209,7 +1244,7 @@ function Contributions() {
       <Modal isOpen={isDetailOpen} onClose={onDetailClose} size="xl">
         <ModalOverlay />
         <ModalContent>
-          <ModalHeader>{selectedContribution ? 'Edit Contribution' : 'Contribution Details'}</ModalHeader>
+          <ModalHeader>{selectedContribution ? tr('Chỉnh sửa khoản đóng góp', 'Edit Contribution') : tr('Chi tiết khoản đóng góp', 'Contribution Details')}</ModalHeader>
           <ModalCloseButton />
           <ModalBody>
             {isLoading ? (
@@ -1220,7 +1255,7 @@ function Contributions() {
               <Box>
                 <SimpleGrid columns={2} spacing={4} mb={4}>
                   <FormControl>
-                    <FormLabel fontWeight="medium">Title</FormLabel>
+                    <FormLabel fontWeight="medium">{tr('Tiêu đề', 'Title')}</FormLabel>
                     <Input 
                       value={selectedContribution.title || selectedContribution.name || ''}
                       onChange={(e) => setSelectedContribution({
@@ -1231,7 +1266,7 @@ function Contributions() {
                   </FormControl>
                   
                   <FormControl>
-                    <FormLabel fontWeight="medium">Status</FormLabel>
+                    <FormLabel fontWeight="medium">{tr('Trạng thái', 'Status')}</FormLabel>
                     <Badge 
                       colorScheme={
                         selectedContribution.status === 'ACTIVE' ? 'green' : 
@@ -1240,12 +1275,12 @@ function Contributions() {
                       p={2}
                       fontSize="sm"
                     >
-                      {selectedContribution.status}
+                      {getContributionStatusLabel(selectedContribution.status)}
                     </Badge>
                   </FormControl>
                   
                   <FormControl>
-                    <FormLabel fontWeight="medium">Contribution Type</FormLabel>
+                    <FormLabel fontWeight="medium">{tr('Loại đóng góp', 'Contribution Type')}</FormLabel>
                     <Select
                       value={selectedContribution.contributionTypeId || ''}
                       onChange={(e) => setSelectedContribution({
@@ -1260,7 +1295,7 @@ function Contributions() {
                   </FormControl>
                   
                   <FormControl>
-                    <FormLabel fontWeight="medium">Target Amount</FormLabel>
+                    <FormLabel fontWeight="medium">{tr('Số tiền mục tiêu', 'Target Amount')}</FormLabel>
                     <Input 
                       type="number"
                       value={selectedContribution.targetAmount || ''}
@@ -1272,7 +1307,7 @@ function Contributions() {
                   </FormControl>
                   
                   <FormControl>
-                    <FormLabel fontWeight="medium">Start Date</FormLabel>
+                    <FormLabel fontWeight="medium">{tr('Ngày bắt đầu', 'Start Date')}</FormLabel>
                     <Input 
                       type="date"
                       value={selectedContribution.startDate ? selectedContribution.startDate.substring(0, 10) : ''}
@@ -1284,7 +1319,7 @@ function Contributions() {
                   </FormControl>
                   
                   <FormControl>
-                    <FormLabel fontWeight="medium">End Date</FormLabel>
+                    <FormLabel fontWeight="medium">{tr('Ngày kết thúc', 'End Date')}</FormLabel>
                     <Input 
                       type="date"
                       value={selectedContribution.endDate ? selectedContribution.endDate.substring(0, 10) : ''}
@@ -1297,7 +1332,7 @@ function Contributions() {
                 </SimpleGrid>
                 
                 <FormControl mb={4}>
-                  <FormLabel fontWeight="medium">Description</FormLabel>
+                  <FormLabel fontWeight="medium">{tr('Mô tả', 'Description')}</FormLabel>
                   <Textarea
                     value={selectedContribution.description || ''}
                     onChange={(e) => setSelectedContribution({
@@ -1311,7 +1346,7 @@ function Contributions() {
                 {selectedContribution.targetAmount && (
                   <Box mb={4}>
                     <Flex justifyContent="space-between" mb={1}>
-                      <Text fontWeight="medium">Progress</Text>
+                      <Text fontWeight="medium">{tr('Tiến độ', 'Progress')}</Text>
                       <Text>{Math.min(Math.round(((selectedContribution.totalPaidAmount || selectedContribution.currentAmount || selectedContribution.collectedAmount || 0) / selectedContribution.targetAmount) * 10000) / 100, 100)}%</Text>
                     </Flex>
                     <Progress 
@@ -1325,7 +1360,7 @@ function Contributions() {
                     />
                     <Flex justifyContent="space-between" fontSize="sm">
                       <Text>{formatCurrency(selectedContribution.totalPaidAmount || selectedContribution.currentAmount || selectedContribution.collectedAmount || 0)}</Text>
-                      <Text color="gray.500">Target: {formatCurrency(selectedContribution.targetAmount)}</Text>
+                      <Text color="gray.500">{tr('Mục tiêu:', 'Target:')} {formatCurrency(selectedContribution.targetAmount)}</Text>
                     </Flex>
                   </Box>
                 )}
@@ -1333,22 +1368,22 @@ function Contributions() {
                 {/* Resident Contributions */}
                 {selectedContribution.residentContributions && selectedContribution.residentContributions.length > 0 && (
                   <Box>
-                    <Text fontWeight="bold" mb={3}>Resident Contributions</Text>
+                    <Text fontWeight="bold" mb={3}>{tr('Đóng góp của cư dân', 'Resident Contributions')}</Text>
                     <Box overflowX="auto" maxHeight="300px" overflowY="auto">
                       <Table variant="simple" size="sm">
                         <Thead position="sticky" top={0} bg={stickyTheadBg} zIndex={1}>
                           <Tr>
-                            <Th>Resident</Th>
-                            <Th>Apartment</Th>
-                            <Th>Amount</Th>
-                            <Th>Status</Th>
-                            <Th>Created Date</Th>
+                            <Th>{tr('Cư dân', 'Resident')}</Th>
+                            <Th>{tr('Căn hộ', 'Apartment')}</Th>
+                            <Th>{tr('Số tiền', 'Amount')}</Th>
+                            <Th>{tr('Trạng thái', 'Status')}</Th>
+                            <Th>{tr('Ngày tạo', 'Created Date')}</Th>
                           </Tr>
                         </Thead>
                         <Tbody>
                           {selectedContribution.residentContributions.map((item, index) => (
                             <Tr key={index}>
-                              <Td>{item.residentName || 'Unknown'}</Td>
+                              <Td>{item.residentName || tr('Không rõ', 'Unknown')}</Td>
                               <Td>{item.apartmentNumber}</Td>
                               <Td>{formatCurrency(item.amount || 0)}</Td>
                               <Td>
@@ -1360,7 +1395,7 @@ function Contributions() {
                                   }
                                   size="sm"
                                 >
-                                  {item.paymentStatus}
+                                  {getPaymentStatusLabel(item.paymentStatus)}
                                 </Badge>
                               </Td>
                               <Td>{formatDate(item.createdAt)}</Td>
@@ -1373,7 +1408,7 @@ function Contributions() {
                 )}
               </Box>
             ) : (
-              <Text>No contribution details available</Text>
+              <Text>{tr('Không có thông tin chi tiết khoản đóng góp', 'No contribution details available')}</Text>
             )}
           </ModalBody>
           <ModalFooter>
@@ -1385,15 +1420,15 @@ function Contributions() {
                   onClick={() => handleSaveEdit(selectedContribution)}
                   isLoading={isLoading}
                 >
-                  Save Changes
+                  {tr('Lưu thay đổi', 'Save Changes')}
                 </Button>
                 <Button variant="outline" leftIcon={<MdFileDownload />} onClick={handleExport} mr={3}>
-                  Export Details
+                  {tr('Xuất chi tiết', 'Export Details')}
                 </Button>
               </>
             )}
             <Button onClick={onDetailClose}>
-              Close
+              {tr('Đóng', 'Close')}
             </Button>
           </ModalFooter>
         </ModalContent>
@@ -1403,7 +1438,7 @@ function Contributions() {
       <Modal isOpen={isInvoiceDetailOpen} onClose={onInvoiceDetailClose} size="xl">
         <ModalOverlay />
         <ModalContent>
-          <ModalHeader>Invoice Details</ModalHeader>
+          <ModalHeader>{tr('Chi tiết hóa đơn', 'Invoice Details')}</ModalHeader>
           <ModalCloseButton />
           <ModalBody>
             {isLoading ? (
@@ -1414,12 +1449,12 @@ function Contributions() {
               <Box>
                 <SimpleGrid columns={2} spacing={4} mb={4}>
                   <FormControl>
-                    <FormLabel fontWeight="medium">Invoice Number</FormLabel>
+                    <FormLabel fontWeight="medium">{tr('Mã hóa đơn', 'Invoice Number')}</FormLabel>
                     <Text>{invoiceDetail.invoiceNumber}</Text>
                   </FormControl>
                   
                   <FormControl>
-                    <FormLabel fontWeight="medium">Status</FormLabel>
+                    <FormLabel fontWeight="medium">{tr('Trạng thái', 'Status')}</FormLabel>
                     <Badge 
                       colorScheme={
                         invoiceDetail.status === 'PAID' ? 'green' : 
@@ -1428,46 +1463,46 @@ function Contributions() {
                       p={2}
                       fontSize="sm"
                     >
-                      {invoiceDetail.status}
+                      {getPaymentStatusLabel(invoiceDetail.status)}
                     </Badge>
                   </FormControl>
                   
                   <FormControl>
-                    <FormLabel fontWeight="medium">Apartment</FormLabel>
+                    <FormLabel fontWeight="medium">{tr('Căn hộ', 'Apartment')}</FormLabel>
                     <Text>{invoiceDetail.apartmentNumber}</Text>
                   </FormControl>
                   
                   <FormControl>
-                    <FormLabel fontWeight="medium">Resident Name</FormLabel>
+                    <FormLabel fontWeight="medium">{tr('Tên cư dân', 'Resident Name')}</FormLabel>
                     <Text>{invoiceDetail.residentName}</Text>
                   </FormControl>
                   
                   <FormControl>
-                    <FormLabel fontWeight="medium">Total Amount</FormLabel>
+                    <FormLabel fontWeight="medium">{tr('Tổng số tiền', 'Total Amount')}</FormLabel>
                     <Text fontWeight="bold">{formatCurrency(invoiceDetail.totalAmount || 0)}</Text>
                   </FormControl>
                   
                   <FormControl>
-                    <FormLabel fontWeight="medium">Due Date</FormLabel>
+                    <FormLabel fontWeight="medium">{tr('Hạn thanh toán', 'Due Date')}</FormLabel>
                     <Text>{formatDate(invoiceDetail.dueDate)}</Text>
                   </FormControl>
                 </SimpleGrid>
                 
                 <FormControl mb={4}>
-                  <FormLabel fontWeight="medium">Description</FormLabel>
-                  <Text>{invoiceDetail.description || 'No description'}</Text>
+                  <FormLabel fontWeight="medium">{tr('Mô tả', 'Description')}</FormLabel>
+                  <Text>{invoiceDetail.description || tr('Không có mô tả', 'No description')}</Text>
                 </FormControl>
                 
                 {/* Bills information if available */}
                 {invoiceDetail.bills && invoiceDetail.bills.length > 0 && (
                   <Box mt={4}>
-                    <Text fontWeight="bold" mb={3}>Related Bills</Text>
+                    <Text fontWeight="bold" mb={3}>{tr('Các khoản thu liên quan', 'Related Bills')}</Text>
                     <Table variant="simple" size="sm">
                       <Thead>
                         <Tr>
-                          <Th>Type</Th>
-                          <Th>Description</Th>
-                          <Th>Amount</Th>
+                          <Th>{tr('Loại', 'Type')}</Th>
+                          <Th>{tr('Mô tả', 'Description')}</Th>
+                          <Th>{tr('Số tiền', 'Amount')}</Th>
                         </Tr>
                       </Thead>
                       <Tbody>
@@ -1484,7 +1519,7 @@ function Contributions() {
                 )}
               </Box>
             ) : (
-              <Text>No invoice details available</Text>
+              <Text>{tr('Không có thông tin chi tiết hóa đơn', 'No invoice details available')}</Text>
             )}
           </ModalBody>
           <ModalFooter>
@@ -1495,11 +1530,11 @@ function Contributions() {
                 onClick={() => handleMarkAsPaid(invoiceDetail.id)}
                 isLoading={isLoading}
               >
-                Mark as Paid
+                {tr('Đánh dấu đã thanh toán', 'Mark as Paid')}
               </Button>
             )}
             <Button variant="outline" onClick={onInvoiceDetailClose}>
-              Close
+              {tr('Đóng', 'Close')}
             </Button>
           </ModalFooter>
         </ModalContent>

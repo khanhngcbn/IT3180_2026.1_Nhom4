@@ -3,9 +3,11 @@ import { Box, Breadcrumb, BreadcrumbItem, BreadcrumbLink, Flex, Link, Text, useC
 import PropTypes from 'prop-types';
 import React, { useState, useEffect } from 'react';
 import AdminNavbarLinks from 'components/navbar/NavbarLinksAdmin';
+import { useLanguage } from 'contexts/LanguageContext';
 
 export default function AdminNavbar(props) {
 	const [ scrolled, setScrolled ] = useState(false);
+	const { t } = useLanguage();
 
 	useEffect(() => {
 		window.addEventListener('scroll', changeNavbar);
@@ -91,7 +93,7 @@ export default function AdminNavbar(props) {
 					<Breadcrumb>
 						<BreadcrumbItem color={secondaryText} fontSize='sm' mb='5px'>
 							<BreadcrumbLink href='#' color={secondaryText}>
-								Pages
+								{t('navbar.pages')}
 							</BreadcrumbLink>
 						</BreadcrumbItem>
 

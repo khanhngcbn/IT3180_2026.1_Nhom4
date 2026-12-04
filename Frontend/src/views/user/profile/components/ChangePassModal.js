@@ -18,8 +18,10 @@ import {
 } from '@chakra-ui/react';
 import { useState, useEffect } from 'react';
 import { WarningIcon } from '@chakra-ui/icons'; 
+import { useLanguage } from 'contexts/LanguageContext';
 
 const ChangePassModal = ({ isOpen, onClose, mode, userData, onSubmit, error }) => {
+  const { tr } = useLanguage();
   const brandStars = useColorModeValue('brand.500', 'brand.400');
   const textColor = useColorModeValue('secondaryGray.900', 'white');
   const [formData, setFormData] = useState({
@@ -48,10 +50,10 @@ const ChangePassModal = ({ isOpen, onClose, mode, userData, onSubmit, error }) =
       <ModalContent>
         <ModalHeader>
           {mode === 'create'
-            ? 'Change your password'
+            ? tr('Đổi mật khẩu', 'Change your password')
             : mode === 'edit'
-              ? 'Edit User'
-              : 'User Details'}
+              ? tr('Chỉnh sửa người dùng', 'Edit User')
+              : tr('Chi tiết người dùng', 'User Details')}
         </ModalHeader>
         <ModalCloseButton />
         <ModalBody>
@@ -68,7 +70,7 @@ const ChangePassModal = ({ isOpen, onClose, mode, userData, onSubmit, error }) =
                       color={textColor}
                       mb="8px"
                     >
-                      Old Password<Text color={brandStars}>*</Text>
+                      {tr('Mật khẩu cũ', 'Old Password')}<Text color={brandStars}>*</Text>
                     </FormLabel>
                     <Input
                       type="password"
@@ -97,7 +99,7 @@ const ChangePassModal = ({ isOpen, onClose, mode, userData, onSubmit, error }) =
                       color={textColor}
                       mb="8px"
                     >
-                      New Password<Text color={brandStars}>*</Text>
+                      {tr('Mật khẩu mới', 'New Password')}<Text color={brandStars}>*</Text>
                     </FormLabel>
                     <Input
                       type="password"
@@ -118,7 +120,7 @@ const ChangePassModal = ({ isOpen, onClose, mode, userData, onSubmit, error }) =
               </FormControl>
                               {error && (
                                 <Box ms="4px" mb="8px">
-                                  {error.map((errMsg, index) => (
+                                  {(Array.isArray(error) ? error : [error]).map((errMsg, index) => (
                                     <Text
                                       key={index}
                                       fontSize="sm"
@@ -150,7 +152,7 @@ const ChangePassModal = ({ isOpen, onClose, mode, userData, onSubmit, error }) =
               py="5px"
               onClick={() => onSubmit(formData)}
             >
-              Save
+              {tr('Lưu', 'Save')}
             </Button>
           )}
           <Button
@@ -163,7 +165,7 @@ const ChangePassModal = ({ isOpen, onClose, mode, userData, onSubmit, error }) =
             py="5px"
             onClick={onClose}
           >
-            Close
+            {tr('Đóng', 'Close')}
           </Button>
         </ModalFooter>
       </ModalContent>

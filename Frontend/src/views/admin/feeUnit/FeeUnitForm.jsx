@@ -20,8 +20,10 @@ import {
 } from '@chakra-ui/react';
 import api from 'services/apiConfig';
 import { MdSave, MdRefresh } from 'react-icons/md';
+import { useLanguage } from 'contexts/LanguageContext';
 
 const FeeUnitForm = () => {
+  const { tr } = useLanguage();
   const textColor = useColorModeValue('secondaryGray.900', 'white');
   const borderColor = useColorModeValue('gray.200', 'whiteAlpha.100');
   const sectionHeaderBg = useColorModeValue('blue.50', 'navy.700');
@@ -57,8 +59,8 @@ const FeeUnitForm = () => {
     } catch (error) {
       console.error("Error fetching fee unit:", error);
       toast({
-        title: 'Error',
-        description: 'Unable to fetch fee unit settings',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể tải cài đặt đơn giá phí', 'Unable to fetch fee unit settings'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -80,20 +82,20 @@ const FeeUnitForm = () => {
     try {
       const response = await api.post('/fee-units', feeUnit);
       toast({
-        title: 'Success',
-        description: 'Fee unit settings saved successfully',
+        title: tr('Thành công', 'Success'),
+        description: tr('Lưu cài đặt đơn giá phí thành công', 'Fee unit settings saved successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
       });
       setFeeUnit(response.data);
     } catch (error) {
-      let errorMsg = 'Unable to save fee unit settings';
+      let errorMsg = tr('Không thể lưu cài đặt đơn giá phí', 'Unable to save fee unit settings');
       if (error.response && error.response.data && error.response.data.message) {
         errorMsg = error.response.data.message;
       }
       toast({
-        title: 'Error',
+        title: tr('Lỗi', 'Error'),
         description: errorMsg,
         status: 'error',
         duration: 3000,
@@ -114,7 +116,7 @@ const FeeUnitForm = () => {
       {/* Header */}
       <Flex mb='20px' justify='space-between' align='center'>
         <Text color={textColor} fontSize='2xl' fontWeight='700'>
-          Fee Unit Settings
+          {tr('Cài đặt đơn giá phí', 'Fee Unit Settings')}
         </Text>
         
         <ButtonGroup>
@@ -124,7 +126,7 @@ const FeeUnitForm = () => {
             onClick={handleReset}
             isLoading={isLoading}
           >
-            Reset
+            {tr('Đặt lại', 'Reset')}
           </Button>
           <Button
             leftIcon={<MdSave />}
@@ -132,7 +134,7 @@ const FeeUnitForm = () => {
             onClick={handleSave}
             isLoading={isSaving}
           >
-            Save Changes
+            {tr('Lưu thay đổi', 'Save Changes')}
           </Button>
         </ButtonGroup>
       </Flex>
@@ -145,12 +147,12 @@ const FeeUnitForm = () => {
         <Card>
           <Box p={5}>
             <Text color={textColor} fontSize='xl' fontWeight='600' mb={4} bg={sectionHeaderBg} p={2} borderRadius="md">
-              Apartment Fee Settings
+              {tr('Cài đặt phí căn hộ', 'Apartment Fee Settings')}
             </Text>
 
             <SimpleGrid columns={{ base: 1, md: 2 }} spacing='20px' mb={6}>
               <FormControl>
-                <FormLabel>Apartment Price (VND/m²)</FormLabel>
+                <FormLabel>{tr('Giá căn hộ (VND/m²)', 'Apartment Price (VND/m²)')}</FormLabel>
                 <NumberInput
                         min={0}
                         value={feeUnit.apartmentPricePerM2}
@@ -174,7 +176,7 @@ const FeeUnitForm = () => {
               </FormControl>
               
               <FormControl>
-                <FormLabel>Service Fee (VND/m²/month)</FormLabel>
+                <FormLabel>{tr('Phí dịch vụ (VND/m²/tháng)', 'Service Fee (VND/m²/month)')}</FormLabel>
                 <NumberInput
                         min={0}
                         value={feeUnit.serviceFeePerM2}
@@ -182,19 +184,19 @@ const FeeUnitForm = () => {
                     >
                     <InputGroup>
                       <NumberInputField />
-                      <InputRightAddon>VND/m²/month</InputRightAddon>
+                      <InputRightAddon>{tr('VND/m²/tháng', 'VND/m²/month')}</InputRightAddon>
                     </InputGroup>
                 </NumberInput>
               </FormControl>
             </SimpleGrid>
 
             <Text color={textColor} fontSize='xl' fontWeight='600' mb={4} bg={sectionHeaderBg} p={2} borderRadius="md">
-              Parking Fee Settings
+              {tr('Cài đặt phí gửi xe', 'Parking Fee Settings')}
             </Text>
             
             <SimpleGrid columns={{ base: 1, md: 2 }} spacing='20px' mb={6}>
               <FormControl>
-                <FormLabel>Motorbike Monthly Fee (VND/month)</FormLabel>
+                <FormLabel>{tr('Phí gửi xe máy theo tháng (VND/tháng)', 'Motorbike Monthly Fee (VND/month)')}</FormLabel>
                 <NumberInput
                     min={0}
                     value={feeUnit.motorbikeParkingFeeByMonth}
@@ -202,13 +204,13 @@ const FeeUnitForm = () => {
                 >
                     <InputGroup>
                     <NumberInputField />
-                    <InputRightAddon>VND/month</InputRightAddon>
+                    <InputRightAddon>{tr('VND/tháng', 'VND/month')}</InputRightAddon>
                   </InputGroup>
                 </NumberInput>
               </FormControl>
               
               <FormControl>
-                <FormLabel>Motorbike Hourly Fee (VND/hour)</FormLabel>
+                <FormLabel>{tr('Phí gửi xe máy theo giờ (VND/giờ)', 'Motorbike Hourly Fee (VND/hour)')}</FormLabel>
                 <NumberInput
                     min={0}
                     value={feeUnit.motorbikeParkingFeeByHour}
@@ -216,13 +218,13 @@ const FeeUnitForm = () => {
                 >
                     <InputGroup>
                     <NumberInputField />
-                    <InputRightAddon>VND/hour</InputRightAddon>
+                    <InputRightAddon>{tr('VND/giờ', 'VND/hour')}</InputRightAddon>
                   </InputGroup>
                 </NumberInput>
               </FormControl>
               
               <FormControl>
-                <FormLabel>Car Monthly Fee (VND/month)</FormLabel>
+                <FormLabel>{tr('Phí gửi ô tô theo tháng (VND/tháng)', 'Car Monthly Fee (VND/month)')}</FormLabel>
                 <NumberInput
                     min={0}
                     value={feeUnit.carParkingFeeByMonth}
@@ -230,13 +232,13 @@ const FeeUnitForm = () => {
                 >
                     <InputGroup>
                     <NumberInputField />
-                    <InputRightAddon>VND/month</InputRightAddon>
+                    <InputRightAddon>{tr('VND/tháng', 'VND/month')}</InputRightAddon>
                   </InputGroup>
                 </NumberInput>
               </FormControl>
               
               <FormControl>
-                <FormLabel>Car Hourly Fee (VND/hour)</FormLabel>
+                <FormLabel>{tr('Phí gửi ô tô theo giờ (VND/giờ)', 'Car Hourly Fee (VND/hour)')}</FormLabel>
                 <NumberInput
                     min={0}
                     value={feeUnit.carParkingFeeByHour}
@@ -244,19 +246,19 @@ const FeeUnitForm = () => {
                 >
                     <InputGroup>
                     <NumberInputField />
-                    <InputRightAddon>VND/hour</InputRightAddon>
+                    <InputRightAddon>{tr('VND/giờ', 'VND/hour')}</InputRightAddon>
                   </InputGroup>
                 </NumberInput>
               </FormControl>
             </SimpleGrid>
 
             <Text color={textColor} fontSize='xl' fontWeight='600' mb={4} bg={sectionHeaderBg} p={2} borderRadius="md">
-              Utility Fee Settings
+              {tr('Cài đặt phí tiện ích', 'Utility Fee Settings')}
             </Text>
             
             <SimpleGrid columns={{ base: 1, md: 2 }} spacing='20px' mb={6}>
               <FormControl>
-                <FormLabel>Water Price (VND/m³)</FormLabel>
+                <FormLabel>{tr('Đơn giá nước (VND/m³)', 'Water Price (VND/m³)')}</FormLabel>
                 <NumberInput
                     min={0}
                     value={feeUnit.waterFeePerM3}
@@ -270,7 +272,7 @@ const FeeUnitForm = () => {
               </FormControl>
               
               <FormControl>
-                <FormLabel>Electricity Price (VND/kWh)</FormLabel>
+                <FormLabel>{tr('Đơn giá điện (VND/kWh)', 'Electricity Price (VND/kWh)')}</FormLabel>
                 <NumberInput
                     min={0}
                     value={feeUnit.electricityFeePerKWh}
@@ -291,14 +293,14 @@ const FeeUnitForm = () => {
                   onClick={handleReset}
                   isLoading={isLoading}
                 >
-                  Reset
+                  {tr('Đặt lại', 'Reset')}
                 </Button>
                 <Button
                   colorScheme='blue'
                   onClick={handleSave}
                   isLoading={isSaving}
                 >
-                  Save Changes
+                  {tr('Lưu thay đổi', 'Save Changes')}
                 </Button>
               </ButtonGroup>
             </Flex>

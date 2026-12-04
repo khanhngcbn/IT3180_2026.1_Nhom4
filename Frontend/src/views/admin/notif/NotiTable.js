@@ -23,10 +23,12 @@ import * as React from 'react';
 import { createColumnHelper, flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table';
 import Card from 'components/card/Card';
 import NotificationModal from './NotifModal';
+import { useLanguage } from 'contexts/LanguageContext';
 
 const columnHelper = createColumnHelper();
 
 export default function NotiTable({ tableData }) {
+    const { tr, language } = useLanguage();
     const [residentNames, setResidentNames] = React.useState([]);
     const [selectedMessage, setSelectedMessage] = React.useState('');
     const [isResidentModalOpen, setIsResidentModalOpen] = React.useState(false);
@@ -92,7 +94,7 @@ export default function NotiTable({ tableData }) {
             columnHelper.accessor('residents', {
                 header: () => (
                     <Text fontSize={{ sm: '10px', lg: '12px' }} color="gray.400">
-                        RESIDENTS
+                        {tr('CƯ DÂN', 'RESIDENTS')}
                     </Text>
                 ),
                 cell: (info) => {
@@ -111,7 +113,7 @@ export default function NotiTable({ tableData }) {
                                         ml="4px"
                                         onClick={() => handleViewResidents(residents)}
                                     >
-                                        View more
+                                        {tr('Xem thêm', 'View more')}
                                     </Text>
                                 </>
                             ) : (
@@ -124,7 +126,7 @@ export default function NotiTable({ tableData }) {
             columnHelper.accessor('message', {
                 header: () => (
                     <Text fontSize={{ sm: '10px', lg: '12px' }} color="gray.400">
-                        MESSAGE
+                        {tr('NỘI DUNG THÔNG BÁO', 'MESSAGE')}
                     </Text>
                 ),
                 cell: (info) => {
@@ -142,7 +144,7 @@ export default function NotiTable({ tableData }) {
                                         ml="4px"
                                         onClick={() => handleViewMessage(message)}
                                     >
-                                        View more
+                                        {tr('Xem thêm', 'View more')}
                                     </Text>
                                 </>
                             ) : (
@@ -154,18 +156,18 @@ export default function NotiTable({ tableData }) {
             }),
             columnHelper.accessor('createdAt', {
                 header: () => (
-                    <Text fontSize={{ sm: '10px', Wlg: '12px' }} color="gray.400">
-                        CREATED AT
+                    <Text fontSize={{ sm: '10px', lg: '12px' }} color="gray.400">
+                        {tr('THỜI GIAN TẠO', 'CREATED AT')}
                     </Text>
                 ),
                 cell: (info) => (
                     <Text color={textColor} fontSize="sm" fontWeight="700">
-                        {new Date(info.getValue()).toLocaleString()}
+                        {new Date(info.getValue()).toLocaleString(language === 'vi' ? 'vi-VN' : 'en-US')}
                     </Text>
                 ),
             }),
         ],
-        [textColor],
+        [textColor, tr, language],
     );
 
     const table = useReactTable({
@@ -178,7 +180,7 @@ export default function NotiTable({ tableData }) {
         <Card flexDirection="column" w="100%" px="0px" overflowX={{ sm: 'scroll', lg: 'hidden' }}>
             <Flex px="25px" mb="8px" justifyContent="space-between" align="center">
                 <Text color={textColor} fontSize="22px" fontWeight="700" lineHeight="100%">
-                    Notification Table
+                    {tr('Danh sách thông báo', 'Notification Table')}
                 </Text>
                 <Button
                     variant="darkBrand"
@@ -190,20 +192,20 @@ export default function NotiTable({ tableData }) {
                     py="5px"
                     onClick={onOpen}
                 >
-                    Send Notification
+                    {tr('Gửi thông báo', 'Send Notification')}
                 </Button>
             </Flex>
             {isLoading ? (
                 <Flex justify="center" align="center" py="20px" minH="200px" flexDirection="column" gap="4">
                     <Spinner thickness="4px" speed="0.65s" emptyColor="gray.200" color="blue.500" size="xl" />
                     <Text color={textColor} fontSize="md">
-                        Loading notification data...
+                        {tr('Đang tải dữ liệu thông báo...', 'Loading notification data...')}
                     </Text>
                 </Flex>
             ) : isTimeout ? (
                 <Flex justify="center" align="center" py="20px" minH="200px" flexDirection="column" gap="4">
                     <Text color={textColor} fontSize="md" fontWeight="600">
-                        No data available
+                        {tr('Không có dữ liệu', 'No data available')}
                     </Text>
                 </Flex>
             ) : (
@@ -247,7 +249,7 @@ export default function NotiTable({ tableData }) {
             <Modal isOpen={isResidentModalOpen} onClose={() => setIsResidentModalOpen(false)}>
                 <ModalOverlay />
                 <ModalContent>
-                    <ModalHeader>Resident Names</ModalHeader>
+                    <ModalHeader>{tr('Danh sách cư dân', 'Resident Names')}</ModalHeader>
                     <ModalCloseButton />
                     <ModalBody>
                         <Text>{residentNames.join(', ')}</Text>
@@ -257,7 +259,7 @@ export default function NotiTable({ tableData }) {
             <Modal isOpen={isMessageModalOpen} onClose={() => setIsMessageModalOpen(false)}>
                 <ModalOverlay />
                 <ModalContent>
-                    <ModalHeader>Message Details</ModalHeader>
+                    <ModalHeader>{tr('Chi tiết thông báo', 'Message Details')}</ModalHeader>
                     <ModalCloseButton />
                     <ModalBody>
                         <Text>{selectedMessage}</Text>

@@ -33,8 +33,10 @@ import {
 } from '@chakra-ui/react';
 import api from 'services/apiConfig';
 import { MdAdd, MdSave, MdRefresh, MdSearch } from 'react-icons/md';
+import { useLanguage } from 'contexts/LanguageContext';
 
 const BatchBillCreation = () => {
+  const { tr } = useLanguage();
   const textColor = useColorModeValue('secondaryGray.900', 'white');
   const borderColor = useColorModeValue('gray.200', 'whiteAlpha.100');
   const toast = useToast();
@@ -88,8 +90,8 @@ const BatchBillCreation = () => {
     } catch (error) {
       console.error("Error fetching data:", error);
       toast({
-        title: 'Error',
-        description: 'Unable to load initial data. Please check if the server is running.',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể tải dữ liệu ban đầu. Vui lòng kiểm tra xem máy chủ có đang chạy không.', 'Unable to load initial data. Please check if the server is running.'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -199,8 +201,8 @@ const BatchBillCreation = () => {
   const validateForm = () => {
     if (!formData.billType) {
       toast({
-        title: 'Error',
-        description: 'Please select a bill type',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Vui lòng chọn loại hóa đơn', 'Please select a bill type'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -210,8 +212,8 @@ const BatchBillCreation = () => {
     
     if (!formData.dueDate) {
       toast({
-        title: 'Error',
-        description: 'Please set a due date',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Vui lòng chọn hạn thanh toán', 'Please set a due date'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -221,8 +223,8 @@ const BatchBillCreation = () => {
     
     if (selectedApartments.length === 0) {
       toast({
-        title: 'Error',
-        description: 'Please select at least one apartment',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Vui lòng chọn ít nhất một căn hộ', 'Please select at least one apartment'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -234,8 +236,8 @@ const BatchBillCreation = () => {
     for (const aptId of selectedApartments) {
       if (!formData.meterReading[aptId] && formData.meterReading[aptId] !== 0) {
         toast({
-          title: 'Error',
-          description: 'Please enter meter readings for all selected apartments',
+          title: tr('Lỗi', 'Error'),
+          description: tr('Vui lòng nhập chỉ số công tơ cho tất cả các căn hộ đã chọn', 'Please enter meter readings for all selected apartments'),
           status: 'error',
           duration: 3000,
           isClosable: true,
@@ -266,8 +268,11 @@ const BatchBillCreation = () => {
       
       // Show success message
       toast({
-        title: 'Success',
-        description: `Created ${selectedApartments.length} bills successfully`,
+        title: tr('Thành công', 'Success'),
+        description: tr(
+          `Đã tạo thành công ${selectedApartments.length} hóa đơn`,
+          `Created ${selectedApartments.length} bills successfully`
+        ),
         status: 'success',
         duration: 3000,
         isClosable: true,
@@ -288,8 +293,8 @@ const BatchBillCreation = () => {
       }, 5000);
     } catch (error) {
       toast({
-        title: 'Error',
-        description: error.response?.data?.message || 'Failed to create bills',
+        title: tr('Lỗi', 'Error'),
+        description: error.response?.data?.message || tr('Không thể tạo hóa đơn', 'Failed to create bills'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -305,7 +310,7 @@ const BatchBillCreation = () => {
   };
 
   const formatCurrency = (amount) => {
-    return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'VND' }).format(amount);
+    return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
   };
 
   // Find fee unit price based on selected bill type
@@ -325,15 +330,15 @@ const BatchBillCreation = () => {
       {/* Header */}
       <Flex mb='20px' justify='space-between' align='center'>
         <Text color={textColor} fontSize='2xl' fontWeight='700'>
-          Batch Utility Bill Creation
+          {tr('Tạo hóa đơn tiện ích hàng loạt', 'Batch Utility Bill Creation')}
         </Text>
       </Flex>
       
       {success && (
         <Alert status='success' mb={4}>
           <AlertIcon />
-          <AlertTitle mr={2}>Success!</AlertTitle>
-          <AlertDescription>Bills have been created successfully.</AlertDescription>
+          <AlertTitle mr={2}>{tr('Thành công!', 'Success!')}</AlertTitle>
+          <AlertDescription>{tr('Các hóa đơn đã được tạo thành công.', 'Bills have been created successfully.')}</AlertDescription>
         </Alert>
       )}
       
@@ -341,14 +346,14 @@ const BatchBillCreation = () => {
       <Card mb='20px'>
         <Flex p='20px' direction='column'>
           <Text color={textColor} fontSize='xl' fontWeight='600' mb='20px'>
-            Bill Configuration
+            {tr('Cấu hình hóa đơn', 'Bill Configuration')}
           </Text>
           
           <SimpleGrid columns={{ base: 1, md: 2, xl: 3 }} spacing='20px'>
             <FormControl isRequired>
-              <FormLabel>Bill Type</FormLabel>
+              <FormLabel>{tr('Loại hóa đơn', 'Bill Type')}</FormLabel>
               <Select 
-                placeholder='Select bill type'
+                placeholder={tr('Chọn loại hóa đơn', 'Select bill type')}
                 value={formData.billType}
                 name="billType"
                 onChange={handleInputChange}
@@ -362,7 +367,7 @@ const BatchBillCreation = () => {
             </FormControl>
             
             <FormControl isRequired>
-              <FormLabel>Due Date</FormLabel>
+              <FormLabel>{tr('Hạn thanh toán', 'Due Date')}</FormLabel>
               <Input
                 type='date'
                 name="dueDate"
@@ -372,7 +377,7 @@ const BatchBillCreation = () => {
             </FormControl>
             
             <FormControl>
-              <FormLabel>Period</FormLabel>
+              <FormLabel>{tr('Kỳ thanh toán', 'Period')}</FormLabel>
               <Input
                 type='month'
                 defaultValue={getCurrentMonth()}
@@ -387,14 +392,14 @@ const BatchBillCreation = () => {
       <Card mb='20px'>
         <Flex p='20px' direction='column'>
           <Text color={textColor} fontSize='xl' fontWeight='600' mb='20px'>
-            Filters
+            {tr('Bộ lọc', 'Filters')}
           </Text>
           
           <SimpleGrid columns={{ base: 1, md: 2, xl: 4 }} spacing='20px' mb={4}>
             <FormControl>
-              <FormLabel>Floor</FormLabel>
+              <FormLabel>{tr('Tầng', 'Floor')}</FormLabel>
               <Input 
-                placeholder='Enter floor number'
+                placeholder={tr('Nhập số tầng', 'Enter floor number')}
                 name="floor"
                 value={filterParams.floor}
                 onChange={handleFilterChange}
@@ -402,13 +407,13 @@ const BatchBillCreation = () => {
             </FormControl>
             
             <FormControl>
-              <FormLabel>Apartment Number</FormLabel>
+              <FormLabel>{tr('Số căn hộ', 'Apartment Number')}</FormLabel>
               <InputGroup>
                 <InputLeftElement pointerEvents='none'>
                   <MdSearch color='gray.300' />
                 </InputLeftElement>
                 <Input 
-                  placeholder='Search by apartment number'
+                  placeholder={tr('Tìm theo số căn hộ', 'Search by apartment number')}
                   name="apartmentNumber"
                   value={filterParams.apartmentNumber}
                   onChange={handleFilterChange}
@@ -417,13 +422,13 @@ const BatchBillCreation = () => {
             </FormControl>
             
             <FormControl>
-              <FormLabel>Resident Name</FormLabel>
+              <FormLabel>{tr('Tên cư dân', 'Resident Name')}</FormLabel>
               <InputGroup>
                 <InputLeftElement pointerEvents='none'>
                   <MdSearch color='gray.300' />
                 </InputLeftElement>
                 <Input 
-                  placeholder='Search by resident name'
+                  placeholder={tr('Tìm theo tên cư dân', 'Search by resident name')}
                   name="residentName"
                   value={filterParams.residentName}
                   onChange={handleFilterChange}
@@ -432,15 +437,15 @@ const BatchBillCreation = () => {
             </FormControl>
             
             <FormControl>
-              <FormLabel>Status</FormLabel>
+              <FormLabel>{tr('Trạng thái', 'Status')}</FormLabel>
               <Select
                 name="status"
                 value={filterParams.status}
                 onChange={handleFilterChange}
               >
-                <option value="all">All</option>
-                <option value="active">Active</option>
-                <option value="inactive">Inactive</option>
+                <option value="all">{tr('Tất cả', 'All')}</option>
+                <option value="active">{tr('Đang hoạt động', 'Active')}</option>
+                <option value="inactive">{tr('Ngừng hoạt động', 'Inactive')}</option>
               </Select>
             </FormControl>
           </SimpleGrid>
@@ -452,7 +457,7 @@ const BatchBillCreation = () => {
                 mr='10px'
                 onClick={resetFilters}
               >
-                Reset Filters
+                {tr('Đặt lại bộ lọc', 'Reset Filters')}
               </Button>
               
               <Button 
@@ -461,12 +466,12 @@ const BatchBillCreation = () => {
                 colorScheme='blue'
                 onClick={fetchInitialData}
               >
-                Refresh Data
+                {tr('Làm mới dữ liệu', 'Refresh Data')}
               </Button>
             </Flex>
             
             <Text fontWeight="bold">
-              {selectedApartments.length} apartments selected
+              {tr(`Đã chọn ${selectedApartments.length} căn hộ`, `${selectedApartments.length} apartments selected`)}
             </Text>
           </Flex>
           
@@ -488,17 +493,17 @@ const BatchBillCreation = () => {
                           onChange={handleSelectAllApartments}
                         />
                       </Th>
-                      <Th>Apartment</Th>
-                      <Th>Resident</Th>
-                      <Th>Meter Reading</Th>
-                      <Th>Est. Amount</Th>
+                      <Th>{tr('Căn hộ', 'Apartment')}</Th>
+                      <Th>{tr('Cư dân', 'Resident')}</Th>
+                      <Th>{tr('Chỉ số công tơ', 'Meter Reading')}</Th>
+                      <Th>{tr('Số tiền ước tính', 'Est. Amount')}</Th>
                     </Tr>
                   </Thead>
                   <Tbody>
                     {filteredApartments.length === 0 ? (
                       <Tr>
                         <Td colSpan={5} textAlign='center' py='20px'>
-                          <Text>No apartments match the filter criteria</Text>
+                          <Text>{tr('Không có căn hộ nào phù hợp với điều kiện lọc', 'No apartments match the filter criteria')}</Text>
                         </Td>
                       </Tr>
                     ) : (
@@ -512,7 +517,7 @@ const BatchBillCreation = () => {
                             />
                           </Td>
                           <Td>{apartment.apartmentNumber}</Td>
-                          <Td>{apartment.residentName || 'No resident'}</Td>
+                          <Td>{apartment.residentName || tr('Chưa có cư dân', 'No resident')}</Td>
                           <Td>
                             <NumberInput 
                               min={0} 
@@ -520,7 +525,7 @@ const BatchBillCreation = () => {
                               isDisabled={!selectedApartments.includes(apartment.id) || !formData.billType}
                             >
                               <NumberInputField
-                                placeholder="Enter reading"
+                                placeholder={tr('Nhập chỉ số', 'Enter reading')}
                                 value={formData.meterReading[apartment.id] || ''}
                                 onChange={(e) => handleMeterReadingChange(apartment.id, e.target.value)}
                               />
@@ -545,7 +550,7 @@ const BatchBillCreation = () => {
                   isLoading={isSubmitting}
                   isDisabled={!formData.billType || selectedApartments.length === 0}
                 >
-                  Create Bills
+                  {tr('Tạo hóa đơn', 'Create Bills')}
                 </Button>
               </Flex>
             </>

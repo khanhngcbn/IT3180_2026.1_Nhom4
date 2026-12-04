@@ -19,8 +19,10 @@ import {
     useColorModeValue,
   } from "@chakra-ui/react";
   import { useState } from "react";
+  import { useLanguage } from "contexts/LanguageContext";
   
   const UserListModal = ({ isOpen, onClose, users }) => {
+    const { tr } = useLanguage();
     const textColor = useColorModeValue("secondaryGray.900", "white");
     const itemsPerPage = 5;
     const [currentPage, setCurrentPage] = useState(1);
@@ -29,23 +31,32 @@ import {
     const startIndex = (currentPage - 1) * itemsPerPage;
     const displayedUsers = users.slice(startIndex, startIndex + itemsPerPage);
   
+    const translateGender = (gender) => {
+      if (!gender) return "N/A";
+      const upper = String(gender).toUpperCase();
+      if (upper === "MALE") return tr("Nam", "Male");
+      if (upper === "FEMALE") return tr("Nữ", "Female");
+      if (upper === "OTHER") return tr("Khác", "Other");
+      return gender;
+    };
+
     return (
       <Modal isOpen={isOpen} onClose={onClose} size="6xl">
         <ModalOverlay />
         <ModalContent>
-          <ModalHeader>Your Resident List</ModalHeader>
+          <ModalHeader>{tr("Danh sách cư dân của bạn", "Your Resident List")}</ModalHeader>
           <ModalCloseButton />
           <ModalBody>
             <Table variant="simple">
               <Thead>
                 <Tr>
                     <Th justifyContent="space-between" align="center" fontSize={{ sm: '10px', lg: '12px' }} color="gray.400">ID</Th>
-                    <Th justifyContent="space-between" align="center" fontSize={{ sm: '10px', lg: '12px' }} color="gray.400">Full Name</Th>
+                    <Th justifyContent="space-between" align="center" fontSize={{ sm: '10px', lg: '12px' }} color="gray.400">{tr("Họ và tên", "Full Name")}</Th>
                     <Th justifyContent="space-between" align="center" fontSize={{ sm: '10px', lg: '12px' }} color="gray.400">Email</Th>
-                    <Th justifyContent="space-between" align="center" fontSize={{ sm: '10px', lg: '12px' }} color="gray.400">Phone</Th>
-                    <Th justifyContent="space-between" align="center" fontSize={{ sm: '10px', lg: '12px' }} color="gray.400">Age</Th>
-                    <Th justifyContent="space-between" align="center" fontSize={{ sm: '10px', lg: '12px' }} color="gray.400">Gender</Th>
-                    <Th justifyContent="space-between" align="center" fontSize={{ sm: '10px', lg: '12px' }} color="gray.400">Apartment</Th>
+                    <Th justifyContent="space-between" align="center" fontSize={{ sm: '10px', lg: '12px' }} color="gray.400">{tr("Số điện thoại", "Phone")}</Th>
+                    <Th justifyContent="space-between" align="center" fontSize={{ sm: '10px', lg: '12px' }} color="gray.400">{tr("Tuổi", "Age")}</Th>
+                    <Th justifyContent="space-between" align="center" fontSize={{ sm: '10px', lg: '12px' }} color="gray.400">{tr("Giới tính", "Gender")}</Th>
+                    <Th justifyContent="space-between" align="center" fontSize={{ sm: '10px', lg: '12px' }} color="gray.400">{tr("Căn hộ", "Apartment")}</Th>
                 </Tr>
               </Thead>
               <Tbody>
@@ -56,7 +67,7 @@ import {
                     <Td color={textColor} fontSize="sm" fontWeight="700">{user.email}</Td>
                     <Td color={textColor} fontSize="sm" fontWeight="700">{user.phone}</Td>
                     <Td color={textColor} fontSize="sm" fontWeight="700">{user.age || "N/A"}</Td>
-                    <Td color={textColor} fontSize="sm" fontWeight="700">{user.gender || "N/A"}</Td>
+                    <Td color={textColor} fontSize="sm" fontWeight="700">{translateGender(user.gender)}</Td>
                     <Td color={textColor} fontSize="sm" fontWeight="700">{user.apartmentNumbers.join(", ")}</Td>
                   </Tr>
                 ))}
@@ -67,12 +78,12 @@ import {
   <Flex justify="space-between" w="100%">
     <Box>
       <Text color={textColor} fontSize="sm" fontWeight="700">
-        Page {currentPage} of {totalPages}
+        {tr(`Trang ${currentPage} / ${totalPages}`, `Page ${currentPage} of ${totalPages}`)}
       </Text>
     </Box>
     <Flex gap={2}>
       <Button onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))} isDisabled={currentPage === 1}>
-        Previous
+        {tr("Trước", "Previous")}
       </Button>
       {[...Array(totalPages)].map((_, index) => (
         <Button
@@ -86,7 +97,7 @@ import {
         </Button>
       ))}
       <Button onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))} isDisabled={currentPage === totalPages}>
-        Next
+        {tr("Sau", "Next")}
       </Button>
     </Flex>
   </Flex>

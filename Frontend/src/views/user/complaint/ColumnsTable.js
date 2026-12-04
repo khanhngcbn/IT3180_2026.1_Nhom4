@@ -40,11 +40,13 @@ import {
   import Card from 'components/card/Card';
   import Menu from 'components/menu/TableMenu';
   import ComplaintModal from './ComplaintModel';
+  import { useLanguage } from 'contexts/LanguageContext';
   
   const columnHelper = createColumnHelper();
   const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
   
   export default function ComplaintTable({ tableData, columnsConfig, refreshData }) {
+    const { tr, language } = useLanguage();
     const [sorting, setSorting] = React.useState([]);
     const textColor = useColorModeValue('secondaryGray.900', 'white');
     const borderColor = useColorModeValue('gray.200', 'whiteAlpha.100');
@@ -90,8 +92,8 @@ import {
   
         if (response.status === 200) {
           toast({
-            title: 'Complaint Submitted!',
-            description: 'Your complaint has been successfully submitted.',
+            title: tr('Đã gửi khiếu nại!', 'Complaint Submitted!'),
+            description: tr('Khiếu nại của bạn đã được gửi thành công.', 'Your complaint has been successfully submitted.'),
             status: 'success',
             duration: 2000,
             isClosable: true,
@@ -101,10 +103,10 @@ import {
         }
       } catch (err) {
         console.error('Submit Error:', err);
-        const errorMessage = err.response?.data?.message || 'Error in server, please try later.';
+        const errorMessage = err.response?.data?.message || tr('Lỗi máy chủ, vui lòng thử lại sau.', 'Error in server, please try later.');
         setError([errorMessage]);
         toast({
-          title: 'Submission Failed!',
+          title: tr('Gửi thất bại!', 'Submission Failed!'),
           description: errorMessage,
           status: 'error',
           duration: 2000,
@@ -135,8 +137,8 @@ import {
           setDeletingId(null);
           setSuccessId(selectedComplaintId);
           toast({
-            title: 'Complaint Deleted!',
-            description: 'Complaint deleted successfully.',
+            title: tr('Đã xóa khiếu nại!', 'Complaint Deleted!'),
+            description: tr('Xóa khiếu nại thành công.', 'Complaint deleted successfully.'),
             status: 'success',
             duration: 2000,
             isClosable: true,
@@ -150,8 +152,11 @@ import {
         console.error('Delete Error:', err);
         setDeletingId(null);
         toast({
-          title: 'Deletion Failed!',
-          description: 'Complaint cannot be canceled as it is already in progress or resolved.',
+          title: tr('Xóa thất bại!', 'Deletion Failed!'),
+          description: tr(
+            'Không thể hủy khiếu nại vì đang được xử lý hoặc đã được giải quyết.',
+            'Complaint cannot be canceled as it is already in progress or resolved.'
+          ),
           status: 'error',
           duration: 2000,
           isClosable: true,
@@ -186,13 +191,30 @@ import {
       setCurrentPage(1);
     }, [searchTerm, originalData]);
   
+    const translateComplaintType = (typeVal) => {
+      switch (typeVal) {
+        case 'Security':
+          return tr('An ninh', 'Security');
+        case 'Technical':
+          return tr('Kỹ thuật', 'Technical');
+        case 'Noise-Order':
+          return tr('Tiếng ồn - Trật tự', 'Noise-Order');
+        case 'Resident Rights':
+          return tr('Quyền lợi cư dân', 'Resident Rights');
+        case 'Other':
+          return tr('Khác', 'Other');
+        default:
+          return typeVal;
+      }
+    };
+
     const generateColumns = (columnsConfig) => {
-        const dataColumns = columnsConfig.map(({ Header, accessor }) =>
+        const dataColumns = columnsConfig.map(({ Header, HeaderVi, accessor }) =>
           columnHelper.accessor(accessor, {
             id: accessor,
             header: () => (
               <Text fontSize={{ sm: '10px', lg: '12px' }} color="gray.400">
-                {Header}
+                {language === 'vi' && HeaderVi ? HeaderVi : Header}
               </Text>
             ),
             cell: (info) => {
@@ -201,22 +223,22 @@ import {
                 let statusText, icon, iconColor;
                 switch (value) {
                   case 'PENDING':
-                    statusText = 'Pending';
+                    statusText = tr('Đang chờ', 'Pending');
                     icon = MdHourglassEmpty;
                     iconColor = 'yellow.500';
                     break;
                   case 'IN_PROGRESS':
-                    statusText = 'In Progress';
+                    statusText = tr('Đang xử lý', 'In Progress');
                     icon = MdAutorenew;
                     iconColor = 'blue.500';
                     break;
                   case 'RESOLVED':
-                    statusText = 'Resolved';
+                    statusText = tr('Đã giải quyết', 'Resolved');
                     icon = MdCheckCircle;
                     iconColor = 'green.500';
                     break;
                   case 'REJECTED':
-                    statusText = 'Rejected';
+                    statusText = tr('Đã từ chối', 'Rejected');
                     icon = MdCancel;
                     iconColor = 'red.500';
                     break;
@@ -242,8 +264,14 @@ import {
                     </Text>
                   </Flex>
                 );
+              } else if (accessor === 'type') {
+                return (
+                  <Text color={textColor} fontSize="sm" fontWeight="700">
+                    {translateComplaintType(value)}
+                  </Text>
+                );
               } else if (accessor === 'content') {
-                if (value.length > 300) {
+                if (value && value.length > 300) {
                   return (
                     <Flex align="center" wrap="wrap">
                       <Text color={textColor} fontSize="sm" fontWeight="700" width="100%">
@@ -257,7 +285,7 @@ import {
                           contentDisclosure.onOpen();
                         }}
                       >
-                        View more
+                        {tr('Xem thêm', 'View more')}
                       </Link>
                       </Text>
                     </Flex>
@@ -282,7 +310,7 @@ import {
         id: 'action',
         header: () => (
           <Text fontSize={{ sm: '10px', lg: '12px' }} color="gray.400">
-            ACTION
+            {tr('THAO TÁC', 'ACTION')}
           </Text>
         ),
         cell: (info) => {
@@ -292,7 +320,7 @@ import {
           const isSuccess = successId === row.id;
           return (
             <IconButton
-              aria-label="Delete complaint"
+              aria-label={tr('Xóa khiếu nại', 'Delete complaint')}
               icon={
                 <Icon
                   as={isSuccess ? MdCheckCircle : isDeleting ? MdAutorenew : MdDelete}
@@ -359,7 +387,7 @@ import {
               lineHeight="100%"
               mr="12px"
             >
-              Your Complaints
+              {tr('Khiếu nại của bạn', 'Your Complaints')}
             </Text>
           </Flex>
           <Flex align="center">
@@ -370,7 +398,7 @@ import {
               lineHeight="100%"
               mr="12px"
             >
-              Export to
+              {tr('Xuất ra', 'Export to')}
             </Text>
             <Menu />
           </Flex>
@@ -390,7 +418,7 @@ import {
                 setMode('create');
               }}
             >
-              Create a new complaint
+              {tr('Tạo khiếu nại mới', 'Create a new complaint')}
             </Button>
           </Flex>
           <Flex align="center"></Flex>
@@ -400,7 +428,7 @@ import {
           <>
             <Box px="25px" mb="12px">
               <Input
-                placeholder="Search by title..."
+                placeholder={tr('Tìm kiếm theo tiêu đề...', 'Search by title...')}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 size="md"
@@ -463,7 +491,7 @@ import {
                 isDisabled={currentPage === 1}
                 mr={2}
               >
-                Previous
+                {tr('Trước', 'Previous')}
               </Button>
               {[...Array(totalPages)].map((_, index) => (
                 <Button
@@ -482,7 +510,7 @@ import {
                 isDisabled={currentPage === totalPages}
                 ml={2}
               >
-                Next
+                {tr('Sau', 'Next')}
               </Button>
             </Flex>
           </>
@@ -500,17 +528,20 @@ import {
         <Modal isOpen={deleteDisclosure.isOpen} onClose={deleteDisclosure.onClose} size="lg">
           <ModalOverlay />
           <ModalContent>
-            <ModalHeader>Confirm Deletion</ModalHeader>
+            <ModalHeader>{tr('Xác nhận xóa', 'Confirm Deletion')}</ModalHeader>
             <ModalCloseButton />
             <ModalBody>
             <HStack align="start" spacing={2}>
                 <WarningIcon color="orange.400" boxSize={5} mt={1} />
                 <Text color={textColor} fontSize="md" fontWeight="700">
-                Are you sure you want to cancel this complaint? <br />
+                {tr('Bạn có chắc chắn muốn hủy khiếu nại này không?', 'Are you sure you want to cancel this complaint?')} <br />
                 <Text as="span" fontWeight="bold" color="red.500">
-                    Note:
+                    {tr('Lưu ý:', 'Note:')}
                 </Text>{' '}
-                Complaints that are being processed or resolved cannot be canceled.
+                {tr(
+                  'Những khiếu nại đang được xử lý hoặc đã giải quyết sẽ không thể hủy.',
+                  'Complaints that are being processed or resolved cannot be canceled.'
+                )}
                 </Text>
             </HStack>
             </ModalBody>
@@ -525,7 +556,7 @@ import {
                 py="5px"
                 onClick={handleDelete}
               >
-                Yes
+                {tr('Có', 'Yes')}
               </Button>
               <Button
                 variant="whiteBrand"
@@ -538,7 +569,7 @@ import {
                 ml={2}
                 onClick={deleteDisclosure.onClose}
               >
-                No
+                {tr('Không', 'No')}
               </Button>
             </ModalFooter>
           </ModalContent>
@@ -547,7 +578,7 @@ import {
         <Modal isOpen={contentDisclosure.isOpen} onClose={contentDisclosure.onClose} size="2xl">
           <ModalOverlay />
           <ModalContent>
-            <ModalHeader>Full Complaint Content</ModalHeader>
+            <ModalHeader>{tr('Toàn bộ nội dung khiếu nại', 'Full Complaint Content')}</ModalHeader>
             <ModalCloseButton />
             <ModalBody>
               <Text>{selectedContent}</Text>
@@ -563,7 +594,7 @@ import {
                 py="5px"
                 onClick={contentDisclosure.onClose}
               >
-                Close
+                {tr('Đóng', 'Close')}
               </Button>
             </ModalFooter>
           </ModalContent>

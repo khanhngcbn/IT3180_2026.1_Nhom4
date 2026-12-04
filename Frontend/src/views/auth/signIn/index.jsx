@@ -51,6 +51,7 @@ import illustration from "assets/img/auth/auth.png";
 import { FcGoogle } from "react-icons/fc";
 import { MdOutlineRemoveRedEye } from "react-icons/md";
 import { RiEyeCloseLine } from "react-icons/ri";
+import { useLanguage } from "contexts/LanguageContext";
 
 // 🔹 Function to check if token is expired
 const isTokenExpired = (token) => {
@@ -68,6 +69,7 @@ function SignIn() {
   // Chakra color mode
   const navigate = useNavigate(); // 🔹 Must declare useNavigate() here
   const toast = useToast(); // 🔹 Hook to display notifications
+  const { tr } = useLanguage();
   const textColor = useColorModeValue("navy.700", "white");
   const textColorSecondary = "gray.400";
   const textColorDetails = useColorModeValue("navy.700", "secondaryGray.600");
@@ -97,8 +99,8 @@ function SignIn() {
         const tokenPayload = jwtDecode(token);
 
         toast({
-          title: "You are logged in before!",
-          description: "You will be redirected shortly...",
+          title: tr("Bạn đã đăng nhập trước đó!", "You are logged in before!"),
+          description: tr("Bạn sẽ được chuyển hướng trong giây lát...", "You will be redirected shortly..."),
           status: "info",
           duration: 2000,
           isClosable: true,
@@ -125,7 +127,7 @@ function SignIn() {
 
     // Check if name and password have values
     if (!name.trim() || !password.trim()) {
-      setError("Username and password must not be empty.");
+      setError(tr("Tên đăng nhập và mật khẩu không được để trống.", "Username and password must not be empty."));
       return;
     }
 
@@ -156,11 +158,11 @@ function SignIn() {
       console.log("Parsed Data:", data);
 
       if (!response.ok) {
-        throw new Error(data.message || "You provided wrong information!");
+        throw new Error(data.message || tr("Thông tin đăng nhập không chính xác!", "You provided wrong information!"));
       }
 
       if (!data.token) {
-        throw new Error("Token does not exist in server response");
+        throw new Error(tr("Không tìm thấy token từ máy chủ", "Token does not exist in server response"));
       }
 
       localStorage.setItem("token", data.token);
@@ -170,8 +172,8 @@ function SignIn() {
         console.log("Decoded Token:", tokenPayload);
         // 🔹 Hiển thị thông báo thành công
         toast({
-          title: "Login succesful!",
-          description: "You will be redirected shortly...",
+          title: tr("Đăng nhập thành công!", "Login successful!"),
+          description: tr("Bạn sẽ được chuyển hướng trong giây lát...", "You will be redirected shortly..."),
           status: "success",
           duration: 2000, // 2 giây
           isClosable: true,
@@ -182,15 +184,15 @@ function SignIn() {
           } else if (tokenPayload.role === "ROLE_USER") {
             navigate("/user/profile");
           } else {
-            setError("Invalid role");
+            setError(tr("Vai trò không hợp lệ", "Invalid role"));
           }
         }, 2000);
       } catch (decodeError) {
-        setError("Token decoding error. Token may be invalid.");
+        setError(tr("Lỗi giải mã token. Token có thể không hợp lệ.", "Token decoding error. Token may be invalid."));
         console.error("Decode Error:", decodeError);
       }
     } catch (err) {
-      setError(`Error: ${err.message}`);
+      setError(`${tr("Lỗi", "Error")}: ${err.message}`);
       console.error("Fetch Error:", err);
     }
   };
@@ -211,7 +213,7 @@ function SignIn() {
         flexDirection='column'>
         <Box me='auto'>
           <Heading color={textColor} fontSize='36px' mb='10px'>
-            Sign In
+            {tr("Đăng nhập", "Sign In")}
           </Heading>
           <Text
             mb='36px'
@@ -219,7 +221,7 @@ function SignIn() {
             color={textColorSecondary}
             fontWeight='400'
             fontSize='md'>
-            Enter your username and password to sign in!
+            {tr("Nhập tên đăng nhập và mật khẩu để đăng nhập!", "Enter your username and password to sign in!")}
           </Text>
         </Box>
         <Flex
@@ -246,12 +248,12 @@ function SignIn() {
             _active={googleActive}
             _focus={googleActive}>
             <Icon as={FcGoogle} w='20px' h='20px' me='10px' />
-            Sign in with Google
+            {tr("Đăng nhập với Google", "Sign in with Google")}
           </Button>
           <Flex align='center' mb='25px'>
             <HSeparator />
             <Text color='gray.400' mx='14px'>
-              or
+              {tr("hoặc", "or")}
             </Text>
             <HSeparator />
           </Flex>
@@ -263,7 +265,7 @@ function SignIn() {
               fontWeight='500'
               color={textColor}
               mb='8px'>
-              Username<Text color={brandStars}>*</Text>
+              {tr("Tên đăng nhập", "Username")}<Text color={brandStars}>*</Text>
             </FormLabel>
             <Input
               isRequired={true}
@@ -271,7 +273,7 @@ function SignIn() {
               fontSize='sm'
               ms={{ base: "0px", md: "0px" }}
               type='text'
-              placeholder='Tên đăng nhập, VD: admin'
+              placeholder={tr("Tên đăng nhập, VD: admin", "Username, e.g. admin")}
               mb='24px'
               fontWeight='500'
               size='lg'
@@ -284,13 +286,13 @@ function SignIn() {
               fontWeight='500'
               color={textColor}
               display='flex'>
-              Password<Text color={brandStars}>*</Text>
+              {tr("Mật khẩu", "Password")}<Text color={brandStars}>*</Text>
             </FormLabel>
             <InputGroup size='md'>
               <Input
                 isRequired={true}
                 fontSize='sm'
-                placeholder='Min. 8 characters'
+                placeholder={tr("Tối thiểu 8 ký tự", "Min. 8 characters")}
                 mb='24px'
                 size='lg'
                 type={show ? "text" : "password"}
@@ -320,7 +322,7 @@ function SignIn() {
                   fontWeight='normal'
                   color={textColor}
                   fontSize='sm'>
-                  Keep me logged in
+                  {tr("Ghi nhớ đăng nhập", "Keep me logged in")}
                 </FormLabel>
               </FormControl>
               <NavLink to='/auth/forgot-password'>
@@ -329,7 +331,7 @@ function SignIn() {
                   fontSize='sm'
                   w='124px'
                   fontWeight='500'>
-                  Forgot password?
+                  {tr("Quên mật khẩu?", "Forgot password?")}
                 </Text>
               </NavLink>
             </Flex>
@@ -341,7 +343,7 @@ function SignIn() {
               h='50'
               mb='24px'
               onClick={handleLogin}>
-              Sign In
+              {tr("Đăng nhập", "Sign In")}
             </Button>
           </FormControl>
           <Flex
@@ -351,14 +353,14 @@ function SignIn() {
             maxW='100%'
             mt='0px'>
             <Text color={textColorDetails} fontWeight='400' fontSize='14px'>
-              Not registered yet?
+              {tr("Chưa có tài khoản?", "Not registered yet?")}
               <NavLink to='/auth/sign-up'>
                 <Text
                   color={textColorBrand}
                   as='span'
                   ms='5px'
                   fontWeight='500'>
-                  Create an Account
+                  {tr("Tạo tài khoản mới", "Create an Account")}
                 </Text>
               </NavLink>
             </Text>

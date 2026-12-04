@@ -62,30 +62,37 @@ export const columnsDataDevelopment = [
   export const columnsAppartmentDataColumns = [
     {
       Header: "ID",
+      HeaderVi: "ID",
       accessor: "id",
     },
     {
       Header: "APARTMENT NUMBER",
+      HeaderVi: "SỐ CĂN HỘ",
       accessor: "apartmentNumber",
     },
     {
       Header: "ROOM NUMBER",
+      HeaderVi: "SỐ PHÒNG",
       accessor: "roomNumber",
     },
     {
       Header : "AREA (m²)",
+      HeaderVi: "DIỆN TÍCH (m²)",
       accessor: "area",
     },
     {
       Header : "FLOOR",
+      HeaderVi: "TẦNG",
       accessor: "floor",
     },
     {
         Header : "STATUS",
+        HeaderVi: "TRẠNG THÁI",
         accessor: "status",
       },
       {
         Header : "TYPE",
+        HeaderVi: "LOẠI CĂN HỘ",
         accessor: "type",
       },
   ];

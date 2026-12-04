@@ -62,26 +62,32 @@ export const columnsDataDevelopment = [
   export const columnsComplaints = [
     {
         Header: "ID",
+        HeaderVi: "ID",
         accessor: "id",
       },
     {
       Header: "TITLE",
+      HeaderVi: "TIÊU ĐỀ",
       accessor: "title",
     },
     {
       Header: "CONTENT",
+      HeaderVi: "NỘI DUNG",
       accessor: "content",
     },
     {
       Header: "DATE CREATED",
+      HeaderVi: "NGÀY TẠO",
       accessor: "createdAt",
     },
     {
       Header : "TYPE",
+      HeaderVi: "LOẠI",
       accessor: "type",
     },
     {
       Header: "STATUS",
+      HeaderVi: "TRẠNG THÁI",
       accessor: "status"
     },
   ];

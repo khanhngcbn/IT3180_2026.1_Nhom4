@@ -25,8 +25,10 @@ import { MdEdit, MdDelete, MdMoreVert } from 'react-icons/md';
 import { deleteContributionType } from '../services/contributionService';
 import EditContributionTypeModal from './EditContributionTypeModal';
 import DeleteConfirmationModal from './DeleteConfirmationModal';
+import { useLanguage } from 'contexts/LanguageContext';
 
 const ContributionTypeTable = ({ contributionTypes = [], onRefresh, isLoading = false }) => {
+  const { tr } = useLanguage();
   const textColor = useColorModeValue('secondaryGray.900', 'white');
   const borderColor = useColorModeValue('gray.200', 'whiteAlpha.100');
   const bgTable = useColorModeValue('white', 'navy.700');
@@ -54,8 +56,8 @@ const ContributionTypeTable = ({ contributionTypes = [], onRefresh, isLoading = 
     try {
       await deleteContributionType(selectedType.id);
       toast({
-        title: 'Success',
-        description: 'Contribution type deleted successfully',
+        title: tr('Thành công', 'Success'),
+        description: tr('Xóa loại đóng góp thành công', 'Contribution type deleted successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
@@ -64,8 +66,8 @@ const ContributionTypeTable = ({ contributionTypes = [], onRefresh, isLoading = 
       onRefresh();
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Cannot delete contribution type, please try again later.',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể xóa loại đóng góp, vui lòng thử lại sau.', 'Cannot delete contribution type, please try again later.'),
         status: 'error',
         duration: 5000,
         isClosable: true,
@@ -94,16 +96,16 @@ const ContributionTypeTable = ({ contributionTypes = [], onRefresh, isLoading = 
             <Thead bg={bgTableHeader}>
               <Tr>
                 <Th borderColor={borderColor} color="gray.400">
-                  NAME
+                  {tr('TÊN LOẠI', 'NAME')}
                 </Th>
                 <Th borderColor={borderColor} color="gray.400">
-                  DESCRIPTION
+                  {tr('MÔ TẢ', 'DESCRIPTION')}
                 </Th>
                 <Th borderColor={borderColor} color="gray.400">
-                  STATUS
+                  {tr('TRẠNG THÁI', 'STATUS')}
                 </Th>
                 <Th borderColor={borderColor} color="gray.400">
-                  ACTIONS
+                  {tr('THAO TÁC', 'ACTIONS')}
                 </Th>
               </Tr>
             </Thead>
@@ -118,7 +120,7 @@ const ContributionTypeTable = ({ contributionTypes = [], onRefresh, isLoading = 
                     </Td>
                     <Td borderColor={borderColor}>
                       <Text color={textColor}>
-                        {type.description || 'No description.'}
+                        {type.description || tr('Không có mô tả.', 'No description.')}
                       </Text>
                     </Td>
                     <Td borderColor={borderColor}>
@@ -126,7 +128,7 @@ const ContributionTypeTable = ({ contributionTypes = [], onRefresh, isLoading = 
                         colorScheme={type.isActive ? 'green' : 'gray'}
                         borderRadius="full"
                       >
-                        {type.isActive ? 'Active' : 'Inactive'}
+                        {type.isActive ? tr('Đang hoạt động', 'Active') : tr('Ngừng hoạt động', 'Inactive')}
                       </Badge>
                     </Td>
                     <Td borderColor={borderColor}>
@@ -137,7 +139,7 @@ const ContributionTypeTable = ({ contributionTypes = [], onRefresh, isLoading = 
                           variant="outline"
                           size="sm"
                           onClick={() => handleEditClick(type)}
-                          aria-label="Edit"
+                          aria-label={tr('Chỉnh sửa', 'Edit')}
                         />
                         <IconButton
                           icon={<MdDelete />}
@@ -145,7 +147,7 @@ const ContributionTypeTable = ({ contributionTypes = [], onRefresh, isLoading = 
                           variant="outline"
                           size="sm"
                           onClick={() => handleDeleteClick(type)}
-                          aria-label="Delete"
+                          aria-label={tr('Xóa', 'Delete')}
                         />
                       </Flex>
                     </Td>
@@ -155,7 +157,7 @@ const ContributionTypeTable = ({ contributionTypes = [], onRefresh, isLoading = 
                 <Tr>
                   <Td colSpan={4} textAlign="center">
                     <Text fontSize="md" py={4}>
-                      No contribution type data available
+                      {tr('Chưa có dữ liệu loại đóng góp', 'No contribution type data available')}
                     </Text>
                   </Td>
                 </Tr>
@@ -184,8 +186,11 @@ const ContributionTypeTable = ({ contributionTypes = [], onRefresh, isLoading = 
             isOpen={isDeleteOpen}
             onClose={onDeleteClose}
             onConfirm={handleDelete}
-            title="Delete Contribution Type"
-            message="Are you sure you want to delete this contribution type? This action cannot be undone."
+            title={tr('Xóa loại đóng góp', 'Delete Contribution Type')}
+            message={tr(
+              'Bạn có chắc chắn muốn xóa loại đóng góp này? Hành động này không thể hoàn tác.',
+              'Are you sure you want to delete this contribution type? This action cannot be undone.'
+            )}
           />
         </>
       )}

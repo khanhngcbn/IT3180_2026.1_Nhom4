@@ -44,11 +44,12 @@ import {
   import BillFilterModal from './FilterModal'; // Assumed to exist, similar to ApartmentFilterModal
   import columnsBillIcon from './IconButton';
   import UserListModal from './UserListModal';
+  import { useLanguage } from 'contexts/LanguageContext';
   
   const columnHelper = createColumnHelper();
   const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
   
-  const activateAccount = async (globalId, toast) => {
+  const activateAccount = async (globalId, toast, tr) => {
     try {
       const token = localStorage.getItem('token');
       if (!token) {
@@ -68,8 +69,8 @@ import {
   
       if (response.status === 200) {
         toast({
-          title: 'Account activated!',
-          description: `Account with ID: ${globalId} has been successfully activated.`,
+          title: tr('Kích hoạt tài khoản thành công!', 'Account activated!'),
+          description: tr(`Tài khoản có ID: ${globalId} đã được kích hoạt thành công.`, `Account with ID: ${globalId} has been successfully activated.`),
           status: 'success',
           duration: 2000,
           isClosable: true,
@@ -78,8 +79,8 @@ import {
     } catch (error) {
       console.error('Error activating account:', error);
       toast({
-        title: 'Activation failed!',
-        description: 'An error occurred while activating the account.',
+        title: tr('Kích hoạt thất bại!', 'Activation failed!'),
+        description: tr('Đã xảy ra lỗi khi kích hoạt tài khoản.', 'An error occurred while activating the account.'),
         status: 'error',
         duration: 2000,
         isClosable: true,
@@ -111,13 +112,45 @@ import {
     handleView,
     selectedRows,
     setSelectedRows,
+    tr,
+    language,
   ) => {
+    const translateBillStatus = (val) => {
+      switch (val) {
+        case 'PAID':
+          return tr('Đã thanh toán', 'PAID');
+        case 'UNPAID':
+          return tr('Chưa thanh toán', 'UNPAID');
+        case 'OVERDUE':
+          return tr('Quá hạn', 'OVERDUE');
+        default:
+          return val;
+      }
+    };
+    const translateBillType = (val) => {
+      switch (val) {
+        case 'FIXED_COST':
+          return tr('Phí cố định', 'FIXED_COST');
+        case 'SERVICE_COST':
+          return tr('Phí dịch vụ', 'SERVICE_COST');
+        case 'CONTRIBUTION':
+          return tr('Đóng góp', 'CONTRIBUTION');
+        case 'ELECTRICITY':
+          return tr('Tiền điện', 'ELECTRICITY');
+        case 'WATER':
+          return tr('Tiền nước', 'WATER');
+        case 'OTHER':
+          return tr('Khác', 'OTHER');
+        default:
+          return val;
+      }
+    };
     return [
       {
         id: 'select',
         header: () => (
           <Text fontSize={{ sm: '10px', lg: '12px' }} color="gray.400">
-            Select
+            {tr('Chọn', 'Select')}
           </Text>
         ),
         cell: ({ row }) => (
@@ -133,12 +166,12 @@ import {
           />
         ),
       },
-      ...columnsConfig.map(({ Header, accessor }) =>
+      ...columnsConfig.map(({ Header, HeaderVi, accessor }) =>
         columnHelper.accessor(accessor, {
           id: accessor,
           header: () => (
             <Text fontSize={{ sm: '10px', lg: '12px' }} color="gray.400">
-              {Header}
+              {language === 'vi' && HeaderVi ? HeaderVi : Header}
             </Text>
           ),
           cell: (info) => {
@@ -152,11 +185,11 @@ import {
                   cursor="pointer"
                   onClick={() => {
                     toggleStatus(row.id, accessor);
-                    activateAccount(row.id, toast);
+                    activateAccount(row.id, toast, tr);
                   }}
                 >
                   <IconButton
-                    aria-label={cellValue ? 'Activated' : 'Unactivated'}
+                    aria-label={cellValue ? tr('Đã kích hoạt', 'Activated') : tr('Chưa kích hoạt', 'Unactivated')}
                     icon={
                       <Icon
                         w="24px"
@@ -171,15 +204,19 @@ import {
                     mr="8px"
                   />
                   <Text color={textColor} fontSize="sm" fontWeight="700">
-                    {cellValue ? 'Activated' : 'Unactivated'}
+                    {cellValue ? tr('Đã kích hoạt', 'Activated') : tr('Chưa kích hoạt', 'Unactivated')}
                   </Text>
                 </Flex>
               );
             }
   
+            let displayValue = cellValue;
+            if (accessor === 'status') displayValue = translateBillStatus(cellValue);
+            if (accessor === 'billType') displayValue = translateBillType(cellValue);
+
             return (
               <Text color={textColor} fontSize="sm" fontWeight="700">
-                {cellValue}
+                {displayValue}
               </Text>
             );
           },
@@ -190,6 +227,7 @@ import {
   };
   
   export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
+    const { tr, language } = useLanguage();
     const [userList, setUserList] = React.useState([]);
     const [isUserListOpen, setUserListOpen] = React.useState(false);
     const [sorting, setSorting] = React.useState([]);
@@ -271,8 +309,8 @@ import {
         window.URL.revokeObjectURL(url);
 
         toast({
-          title: 'Export Successful!',
-          description: 'The bill data has been exported to an Excel file.',
+          title: tr('Xuất dữ liệu thành công!', 'Export Successful!'),
+          description: tr('Dữ liệu hóa đơn đã được xuất ra tệp Excel.', 'The bill data has been exported to an Excel file.'),
           status: 'success',
           duration: 2000,
           isClosable: true,
@@ -280,8 +318,8 @@ import {
       } catch (error) {
         console.error('Error exporting bills:', error);
         toast({
-          title: 'Export Failed!',
-          description: 'An error occurred while exporting the bill data.',
+          title: tr('Xuất dữ liệu thất bại!', 'Export Failed!'),
+          description: tr('Đã xảy ra lỗi khi xuất dữ liệu hóa đơn.', 'An error occurred while exporting the bill data.'),
           status: 'error',
           duration: 2000,
           isClosable: true,
@@ -344,20 +382,20 @@ import {
           const errorMessages =
             data && typeof data === 'object'
               ? Object.values(data)
-              : ['Bill operation failed'];
+              : [tr('Thao tác hóa đơn thất bại', 'Bill operation failed')];
           setError(errorMessages);
           return;
         }
       } catch (err) {
         console.error('Fetch Error:', err);
   
-        let errorMessage = 'Error in server, please try later.';
+        let errorMessage = tr('Lỗi máy chủ, vui lòng thử lại sau.', 'Error in server, please try later.');
   
         if (
           err.message.includes('Failed to fetch') ||
           err.message.includes('NetworkError')
         ) {
-          errorMessage = 'Error in server, please try later.';
+          errorMessage = tr('Lỗi máy chủ, vui lòng thử lại sau.', 'Error in server, please try later.');
         } else {
           errorMessage = err.message;
         }
@@ -378,7 +416,7 @@ import {
           'POST',
           formData,
           'Bill added successfully',
-          'Creation Successful!',
+          tr('Tạo hóa đơn thành công!', 'Creation Successful!'),
         );
       } else if (mode === 'edit') {
         await submitUserData(
@@ -386,7 +424,7 @@ import {
           'PUT',
           formData,
           'Bill updated successfully',
-          'Updating Successful!',
+          tr('Cập nhật hóa đơn thành công!', 'Updating Successful!'),
         );
       }
       setIsLoading(false);
@@ -415,8 +453,8 @@ import {
       } catch (error) {
         console.error('Error viewing bill:', error);
         toast({
-          title: 'Failed!',
-          description: 'An error occurred while viewing the bill.',
+          title: tr('Thất bại!', 'Failed!'),
+          description: tr('Đã xảy ra lỗi khi xem hóa đơn.', 'An error occurred while viewing the bill.'),
           status: 'error',
           duration: 2000,
           isClosable: true,
@@ -449,8 +487,8 @@ import {
       } catch (error) {
         console.error('Error editing bill:', error);
         toast({
-          title: 'Failed!',
-          description: 'An error occurred while editing the bill.',
+          title: tr('Thất bại!', 'Failed!'),
+          description: tr('Đã xảy ra lỗi khi tải thông tin hóa đơn.', 'An error occurred while editing the bill.'),
           status: 'error',
           duration: 2000,
           isClosable: true,
@@ -473,8 +511,8 @@ import {
     const handleSetStatus = async () => {
       if (!selectedRows.length) {
         toast({
-          title: 'No bills selected!',
-          description: 'Please select at least one bill to update status.',
+          title: tr('Chưa chọn hóa đơn nào!', 'No bills selected!'),
+          description: tr('Vui lòng chọn ít nhất một hóa đơn để cập nhật trạng thái.', 'Please select at least one bill to update status.'),
           status: 'warning',
           duration: 2000,
           isClosable: true,
@@ -487,8 +525,8 @@ import {
     const handleStatusSubmit = async () => {
       if (!selectedStatus) {
         toast({
-          title: 'No status selected!',
-          description: 'Please select a status to update.',
+          title: tr('Chưa chọn trạng thái!', 'No status selected!'),
+          description: tr('Vui lòng chọn trạng thái cần cập nhật.', 'Please select a status to update.'),
           status: 'warning',
           duration: 2000,
           isClosable: true,
@@ -515,8 +553,11 @@ import {
   
         if (response.status === 200) {
           toast({
-            title: 'Status Updated!',
-            description: `Status for ${selectedRows.length} bills updated to ${selectedStatus}.`,
+            title: tr('Cập nhật trạng thái thành công!', 'Status Updated!'),
+            description: tr(
+              `Đã cập nhật trạng thái cho ${selectedRows.length} hóa đơn thành ${selectedStatus}.`,
+              `Status for ${selectedRows.length} bills updated to ${selectedStatus}.`
+            ),
             status: 'success',
             duration: 2000,
             isClosable: true,
@@ -539,8 +580,8 @@ import {
       } catch (error) {
         console.error('Error updating status:', error);
         toast({
-          title: 'Update Failed!',
-          description: 'An error occurred while updating the status.',
+          title: tr('Cập nhật thất bại!', 'Update Failed!'),
+          description: tr('Đã xảy ra lỗi khi cập nhật trạng thái.', 'An error occurred while updating the status.'),
           status: 'error',
           duration: 2000,
           isClosable: true,
@@ -586,8 +627,10 @@ import {
           handleView,
           selectedRows,
           setSelectedRows,
+          tr,
+          language,
         ),
-      [columnsConfig, textColor, selectedRows],
+      [columnsConfig, textColor, selectedRows, tr, language],
     );
   
     // Lọc theo ô tìm kiếm: nội dung, số căn hộ, loại khoản thu hoặc trạng thái
@@ -639,7 +682,7 @@ import {
               lineHeight="100%"
               mr="12px"
             >
-              Bill Table
+              {tr('Danh sách hóa đơn', 'Bill Table')}
             </Text>
           </Flex>
           <Flex align="center">
@@ -650,7 +693,7 @@ import {
               lineHeight="100%"
               mr="12px"
             >
-              Export to
+              {tr('Xuất dữ liệu', 'Export to')}
             </Text>
             <Menu />
           </Flex>
@@ -682,7 +725,7 @@ import {
                 });
               }}
             >
-              New Bill
+              {tr('Tạo hóa đơn', 'New Bill')}
             </Button>
             <Button
               leftIcon={<FiFilter />}
@@ -695,7 +738,7 @@ import {
               py="5px"
               onClick={onFilterOpen}
             >
-              Filter
+              {tr('Bộ lọc', 'Filter')}
             </Button>
             <Button
               leftIcon={isAllSelected ? <FiXSquare /> : <FiCheckSquare />}
@@ -708,7 +751,7 @@ import {
               py="5px"
               onClick={handleToggleSelectAll}
             >
-              {isAllSelected ? 'Deselect All' : 'Select All'}
+              {isAllSelected ? tr('Bỏ chọn tất cả', 'Deselect All') : tr('Chọn tất cả', 'Select All')}
             </Button>
             <Button
               leftIcon={<FiDownload />}
@@ -721,12 +764,12 @@ import {
               py="5px"
               onClick={handleExport}
             >
-              Export
+              {tr('Xuất Excel', 'Export')}
             </Button>
           </Flex>
           <Box w={{ base: '100%', md: '300px' }}>
             <Input
-              placeholder="Search by description, apartment, type..."
+              placeholder={tr('Tìm kiếm theo mô tả, căn hộ, loại...', 'Search by description, apartment, type...')}
               onChange={(e) => debouncedSetSearchTerm(e.target.value)}
               size="md"
               bg="whiteAlpha.800"
@@ -755,7 +798,7 @@ import {
                   size="xl"
                 />
                 <Text color={textColor} fontSize="md">
-                  Loading bill data...
+                  {tr('Đang tải dữ liệu hóa đơn...', 'Loading bill data...')}
                 </Text>
               </Flex>
             ) : (
@@ -816,7 +859,7 @@ import {
                     variant="outline"
                     size="sm"
                   >
-                    Previous
+                    {tr('Trước', 'Previous')}
                   </Button>
                   {pageNumbers.map((page) => (
                     <Button
@@ -838,7 +881,7 @@ import {
                     variant="outline"
                     size="sm"
                   >
-                    Next
+                    {tr('Sau', 'Next')}
                   </Button>
                 </Flex>
               </>
@@ -867,19 +910,22 @@ import {
         <Modal isOpen={isStatusModalOpen} onClose={onStatusModalClose}>
           <ModalOverlay />
           <ModalContent>
-            <ModalHeader>Setup Bill Status</ModalHeader>
+            <ModalHeader>{tr('Cập nhật trạng thái hóa đơn', 'Setup Bill Status')}</ModalHeader>
             <ModalCloseButton />
             <ModalBody>
               <Text mb={4}>
-                You are setting up status for {selectedRows.length} bill(s).
+                {tr(
+                  `Bạn đang cập nhật trạng thái cho ${selectedRows.length} hóa đơn.`,
+                  `You are setting up status for ${selectedRows.length} bill(s).`
+                )}
               </Text>
               <Select
-                placeholder="Select status"
+                placeholder={tr('Chọn trạng thái', 'Select status')}
                 value={selectedStatus}
                 onChange={(e) => setSelectedStatus(e.target.value)}
               >
-                <option value="PAID">PAID</option>
-                <option value="UNPAID">UNPAID</option>
+                <option value="PAID">{tr('Đã thanh toán', 'PAID')}</option>
+                <option value="UNPAID">{tr('Chưa thanh toán', 'UNPAID')}</option>
               </Select>
             </ModalBody>
             <ModalFooter>
@@ -894,10 +940,10 @@ import {
                 mr={3}
                 onClick={handleStatusSubmit}
               >
-                Submit
+                {tr('Xác nhận', 'Submit')}
               </Button>
               <Button variant="ghost" onClick={onStatusModalClose}>
-                Cancel
+                {tr('Hủy', 'Cancel')}
               </Button>
             </ModalFooter>
           </ModalContent>

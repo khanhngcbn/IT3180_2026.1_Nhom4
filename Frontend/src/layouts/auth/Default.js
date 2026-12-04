@@ -1,16 +1,15 @@
 // Chakra imports
-import { Box, Flex, Icon, Text } from "@chakra-ui/react";
+import { Box, Button, Flex } from "@chakra-ui/react";
 import PropTypes from "prop-types";
 import React from "react";
 import Footer from "components/footer/FooterAuth";
 import FixedPlugin from "components/fixedPlugin/FixedPlugin";
-// Custom components
-import { NavLink } from "react-router-dom";
-// Assets
-import { FaChevronLeft } from "react-icons/fa";
+import { VietnamFlag, UkFlag } from "components/icons/FlagIcons";
+import { useLanguage } from "contexts/LanguageContext";
 
 function AuthIllustration(props) {
   const { children, illustrationBackground } = props;
+  const { language, setLanguage } = useLanguage();
   // Chakra color mode
   return (
     <Flex position='relative' h='max-content'>
@@ -50,6 +49,31 @@ function AuthIllustration(props) {
         </Box>
         <Footer />
       </Flex>
+      <Button
+        h='60px'
+        w='60px'
+        zIndex='99'
+        bg='linear-gradient(135deg, #868CFF 0%, #4318FF 100%)'
+        position='fixed'
+        variant='no-effects'
+        right='35px'
+        bottom='105px'
+        border='1px solid'
+        borderColor='#6A53FF'
+        borderRadius='50px'
+        onClick={() => setLanguage(language === 'vi' ? 'en' : 'vi')}
+        display='flex'
+        p='0px'
+        alignItems='center'
+        justifyContent='center'
+        title={language === 'vi' ? 'Switch to English' : 'Chuyển sang Tiếng Việt'}
+      >
+        {language === 'vi' ? (
+          <VietnamFlag h='20px' w='30px' />
+        ) : (
+          <UkFlag h='20px' w='30px' />
+        )}
+      </Button>
       <FixedPlugin />
     </Flex>
   );

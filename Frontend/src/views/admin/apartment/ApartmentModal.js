@@ -18,8 +18,10 @@ import {
 } from '@chakra-ui/react';
 import { useState, useEffect } from 'react';
 import { WarningIcon } from '@chakra-ui/icons';
+import { useLanguage } from 'contexts/LanguageContext';
 
 const AppartmentModal = ({ isOpen, onClose, mode, userData, onSubmit, error }) => {
+  const { tr } = useLanguage();
   const brandStars = useColorModeValue('brand.500', 'brand.400');
   const textColor = useColorModeValue('secondaryGray.900', 'white');
   const [formData, setFormData] = useState({
@@ -60,10 +62,10 @@ const AppartmentModal = ({ isOpen, onClose, mode, userData, onSubmit, error }) =
           <ModalContent>
               <ModalHeader>
                   {mode === 'create'
-                      ? 'Create Apartment'
+                      ? tr('Tạo căn hộ', 'Create Apartment')
                       : mode === 'edit'
-                      ? 'Edit Apartment'
-                      : 'Apartment Details'}
+                      ? tr('Chỉnh sửa căn hộ', 'Edit Apartment')
+                      : tr('Chi tiết căn hộ', 'Apartment Details')}
               </ModalHeader>
               <ModalCloseButton />
               <ModalBody>
@@ -80,7 +82,7 @@ const AppartmentModal = ({ isOpen, onClose, mode, userData, onSubmit, error }) =
                                           color={textColor}
                                           mb="8px"
                                       >
-                                          Apartment Number<Text color={brandStars}>*</Text>
+                                          {tr('Số căn hộ', 'Apartment Number')}<Text color={brandStars}>*</Text>
                                       </FormLabel>
                                       <Input
                                           type="text"
@@ -109,7 +111,7 @@ const AppartmentModal = ({ isOpen, onClose, mode, userData, onSubmit, error }) =
                                           color={textColor}
                                           mb="8px"
                                       >
-                                          Room Number<Text color={brandStars}>*</Text>
+                                          {tr('Số phòng', 'Room Number')}<Text color={brandStars}>*</Text>
                                       </FormLabel>
                                       <Input
                                           name="roomNumber"
@@ -136,7 +138,7 @@ const AppartmentModal = ({ isOpen, onClose, mode, userData, onSubmit, error }) =
                                           color={textColor}
                                           mb="8px"
                                       >
-                                          Type<Text color={brandStars}>*</Text>
+                                          {tr('Loại căn hộ', 'Type')}<Text color={brandStars}>*</Text>
                                       </FormLabel>
                                       <Select
                                           name="type"
@@ -149,11 +151,11 @@ const AppartmentModal = ({ isOpen, onClose, mode, userData, onSubmit, error }) =
                                           size="lg"
                                           value={formData.type}
                                           onChange={handleChange}
-                                          placeholder="Select type"
+                                          placeholder={tr('Chọn loại căn hộ', 'Select type')}
                                       >
-                                          <option value="PENHOUSE">PENHOUSE</option>
-                                          <option value="STANDARD">STANDARD</option>
-                                          <option value="KIOT">KIOT</option>
+                                          <option value="PENHOUSE">{tr('Penthouse', 'PENHOUSE')}</option>
+                                          <option value="STANDARD">{tr('Tiêu chuẩn', 'STANDARD')}</option>
+                                          <option value="KIOT">{tr('Ki-ốt', 'KIOT')}</option>
                                       </Select>
                                   </>
                               ) : (
@@ -166,7 +168,7 @@ const AppartmentModal = ({ isOpen, onClose, mode, userData, onSubmit, error }) =
                                           color={textColor}
                                           mb="8px"
                                       >
-                                          Type
+                                          {tr('Loại căn hộ', 'Type')}
                                       </FormLabel>
                                       <Input
                                           name="type"
@@ -194,7 +196,7 @@ const AppartmentModal = ({ isOpen, onClose, mode, userData, onSubmit, error }) =
                                   color={textColor}
                                   mb="8px"
                               >
-                                  Floor<Text color={brandStars}>*</Text>
+                                  {tr('Tầng', 'Floor')}<Text color={brandStars}>*</Text>
                               </FormLabel>
                               <Input
                                   name="floor"
@@ -218,7 +220,7 @@ const AppartmentModal = ({ isOpen, onClose, mode, userData, onSubmit, error }) =
                                   color={textColor}
                                   mb="8px"
                               >
-                                  Area (m²)<Text color={brandStars}>*</Text>
+                                  {tr('Diện tích (m²)', 'Area (m²)')}<Text color={brandStars}>*</Text>
                               </FormLabel>
                               <Input
                                   name="area"
@@ -244,7 +246,7 @@ const AppartmentModal = ({ isOpen, onClose, mode, userData, onSubmit, error }) =
                                           color={textColor}
                                           mb="8px"
                                       >
-                                          Status<Text color={brandStars}>*</Text>
+                                          {tr('Trạng thái', 'Status')}<Text color={brandStars}>*</Text>
                                       </FormLabel>
                                       <Select
                                           name="status"
@@ -257,11 +259,11 @@ const AppartmentModal = ({ isOpen, onClose, mode, userData, onSubmit, error }) =
                                           size="lg"
                                           value={formData.status}
                                           onChange={handleChange}
-                                          placeholder="Select status"
+                                          placeholder={tr('Chọn trạng thái', 'Select status')}
                                       >
-                                          <option value="OCCUPIED">OCCUPIED</option>
-                                          <option value="RENT">RENT</option>
-                                          <option value="VACANT">VACANT</option>
+                                          <option value="OCCUPIED">{tr('Đang ở', 'OCCUPIED')}</option>
+                                          <option value="RENT">{tr('Đang cho thuê', 'RENT')}</option>
+                                          <option value="VACANT">{tr('Còn trống', 'VACANT')}</option>
                                       </Select>
                                   </>
                               ) : (
@@ -274,7 +276,7 @@ const AppartmentModal = ({ isOpen, onClose, mode, userData, onSubmit, error }) =
                                           color={textColor}
                                           mb="8px"
                                       >
-                                          Status
+                                          {tr('Trạng thái', 'Status')}
                                       </FormLabel>
                                       <Input
                                           name="status"
@@ -324,7 +326,7 @@ const AppartmentModal = ({ isOpen, onClose, mode, userData, onSubmit, error }) =
                           py="5px"
                           onClick={() => onSubmit(formData)}
                       >
-                          Save
+                          {tr('Lưu', 'Save')}
                       </Button>
                   )}
                   <Button
@@ -337,7 +339,7 @@ const AppartmentModal = ({ isOpen, onClose, mode, userData, onSubmit, error }) =
                       py="5px"
                       onClick={onClose}
                   >
-                      Close
+                      {tr('Đóng', 'Close')}
                   </Button>
               </ModalFooter>
           </ModalContent>

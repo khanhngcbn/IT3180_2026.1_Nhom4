@@ -10,10 +10,12 @@ import {
   useColorMode,
   useColorModeValue,
 } from "@chakra-ui/react";
+import { useLanguage } from "contexts/LanguageContext";
 
 export default function Footer() {
   const textColor = useColorModeValue("gray.400", "white");
   const { toggleColorMode } = useColorMode();
+  const { t } = useLanguage();
   return (
     <Flex
       zIndex='3'
@@ -38,14 +40,14 @@ export default function Footer() {
         {" "}
         &copy; {1900 + new Date().getYear()}
         <Text as='span' fontWeight='500' ms='4px'>
-          BlueMoon UI. All Rights Reserved. Made with love by
+          {t('footer.rights')}
           <Link
             mx='3px'
             color={textColor}
             href='https://www.simmmple.com?ref=horizon-chakra-free'
             target='_blank'
             fontWeight='700'>
-            SE04 Team
+            {t('footer.team')}
           </Link>
         </Text>
       </Text>
@@ -59,7 +61,7 @@ export default function Footer() {
             fontWeight='500'
             color={textColor}
             href='mailto:hello@simmmple.com'>
-            Support
+            {t('footer.support')}
           </Link>
         </ListItem>
         <ListItem
@@ -71,7 +73,7 @@ export default function Footer() {
             fontWeight='500'
             color={textColor}
             href='https://www.simmmple.com/licenses?ref=horizon-chakra-free'>
-            License
+            {t('footer.license')}
           </Link>
         </ListItem>
         <ListItem
@@ -83,7 +85,7 @@ export default function Footer() {
             fontWeight='500'
             color={textColor}
             href='https://simmmple.com/terms-of-service?ref=horizon-chakra-free'>
-            Terms of Use
+            {t('footer.terms')}
           </Link>
         </ListItem>
         <ListItem>
@@ -91,7 +93,7 @@ export default function Footer() {
             fontWeight='500'
             color={textColor}
             href='https://www.blog.simmmple.com/?ref=horizon-chakra-free'>
-            Blog
+            {t('footer.blog')}
           </Link>
         </ListItem>
       </List>

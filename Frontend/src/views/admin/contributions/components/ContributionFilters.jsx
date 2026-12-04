@@ -9,8 +9,10 @@ import {
   Button,
   useColorModeValue,
 } from '@chakra-ui/react';
+import { useLanguage } from 'contexts/LanguageContext';
 
 const ContributionFilters = ({ filters, setFilters, contributionTypes = [] }) => {
+  const { tr } = useLanguage();
   const bg = useColorModeValue('white', 'navy.700');
   const borderColor = useColorModeValue('gray.200', 'whiteAlpha.100');
 
@@ -45,28 +47,28 @@ const ContributionFilters = ({ filters, setFilters, contributionTypes = [] }) =>
     >
       <Flex direction={{ base: 'column', md: 'row' }} gap={4}>
         <FormControl>
-          <FormLabel fontSize="sm" fontWeight="500">Trạng thái</FormLabel>
+          <FormLabel fontSize="sm" fontWeight="500">{tr('Trạng thái', 'Status')}</FormLabel>
           <Select
             value={filters.status}
             onChange={handleStatusChange}
             size="sm"
             borderRadius="15px"
           >
-            <option value="all">Tất cả</option>
-            <option value="open">Đang mở</option>
-            <option value="closed">Đã kết thúc</option>
+            <option value="all">{tr('Tất cả', 'All')}</option>
+            <option value="open">{tr('Đang mở', 'Open')}</option>
+            <option value="closed">{tr('Đã kết thúc', 'Closed')}</option>
           </Select>
         </FormControl>
 
         <FormControl>
-          <FormLabel fontSize="sm" fontWeight="500">Loại đóng góp</FormLabel>
+          <FormLabel fontSize="sm" fontWeight="500">{tr('Loại đóng góp', 'Contribution Type')}</FormLabel>
           <Select
             value={filters.type}
             onChange={handleTypeChange}
             size="sm"
             borderRadius="15px"
           >
-            <option value="all">Tất cả</option>
+            <option value="all">{tr('Tất cả', 'All')}</option>
             {contributionTypes.map((type) => (
               <option key={type.id} value={type.id}>
                 {type.name}
@@ -76,7 +78,7 @@ const ContributionFilters = ({ filters, setFilters, contributionTypes = [] }) =>
         </FormControl>
 
         <FormControl>
-          <FormLabel fontSize="sm" fontWeight="500">Ngày</FormLabel>
+          <FormLabel fontSize="sm" fontWeight="500">{tr('Ngày', 'Date')}</FormLabel>
           <Input
             type="date"
             value={filters.date || ''}
@@ -94,7 +96,7 @@ const ContributionFilters = ({ filters, setFilters, contributionTypes = [] }) =>
           size="sm"
           borderRadius="15px"
         >
-          Xóa lọc
+          {tr('Xóa lọc', 'Clear Filters')}
         </Button>
       </Flex>
     </Box>

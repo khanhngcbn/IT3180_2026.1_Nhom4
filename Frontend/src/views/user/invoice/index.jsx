@@ -61,8 +61,10 @@ import {
   MdFilterList,
 } from 'react-icons/md';
 import { FaFileExcel } from 'react-icons/fa';
+import { useLanguage } from 'contexts/LanguageContext';
 
 const UserInvoice = () => {
+  const { tr, language } = useLanguage();
   const textColor = useColorModeValue('secondaryGray.900', 'white');
   const borderColor = useColorModeValue('gray.200', 'whiteAlpha.100');
   const brandColor = useColorModeValue('brand.500', 'brand.400');
@@ -112,8 +114,8 @@ const UserInvoice = () => {
       }
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Failed to get invoice information',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể tải thông tin hóa đơn', 'Failed to get invoice information'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -142,8 +144,8 @@ const UserInvoice = () => {
       }
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Failed to get list of unpaid bills',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể tải danh sách khoản phí chưa thanh toán', 'Failed to get list of unpaid bills'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -173,8 +175,8 @@ const UserInvoice = () => {
       }
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Failed to get list of invoices',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể tải danh sách hóa đơn', 'Failed to get list of invoices'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -206,8 +208,8 @@ const UserInvoice = () => {
   const createInvoiceFromSelectedBills = async () => {
     if (selectedBills.length === 0) {
       toast({
-        title: 'Notice',
-        description: 'Please select at least one bill to create an invoice',
+        title: tr('Thông báo', 'Notice'),
+        description: tr('Vui lòng chọn ít nhất một khoản phí để tạo hóa đơn', 'Please select at least one bill to create an invoice'),
         status: 'warning',
         duration: 3000,
         isClosable: true,
@@ -226,8 +228,8 @@ const UserInvoice = () => {
       });
 
       toast({
-        title: 'Success',
-        description: 'New invoice created successfully',
+        title: tr('Thành công', 'Success'),
+        description: tr('Tạo hóa đơn mới thành công', 'New invoice created successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
@@ -242,8 +244,8 @@ const UserInvoice = () => {
       viewInvoiceDetail(response.data);
     } catch (error) {
       toast({
-        title: 'Error',
-        description: error.response?.data || 'Failed to create invoice',
+        title: tr('Lỗi', 'Error'),
+        description: error.response?.data || tr('Không thể tạo hóa đơn', 'Failed to create invoice'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -257,8 +259,8 @@ const UserInvoice = () => {
   const createInvoiceFromAllUnpaidBills = async () => {
     if (unpaidBills.length === 0) {
       toast({
-        title: 'Notice',
-        description: 'No unpaid bills to create invoice',
+        title: tr('Thông báo', 'Notice'),
+        description: tr('Không có khoản phí chưa thanh toán nào để tạo hóa đơn', 'No unpaid bills to create invoice'),
         status: 'warning',
         duration: 3000,
         isClosable: true,
@@ -277,8 +279,8 @@ const UserInvoice = () => {
       });
 
       toast({
-        title: 'Success',
-        description: 'Created invoice for all unpaid bills',
+        title: tr('Thành công', 'Success'),
+        description: tr('Đã tạo hóa đơn cho tất cả khoản phí chưa thanh toán', 'Created invoice for all unpaid bills'),
         status: 'success',
         duration: 3000,
         isClosable: true,
@@ -293,8 +295,8 @@ const UserInvoice = () => {
       viewInvoiceDetail(response.data);
     } catch (error) {
       toast({
-        title: 'Error',
-        description: error.response?.data || 'Failed to create invoice',
+        title: tr('Lỗi', 'Error'),
+        description: error.response?.data || tr('Không thể tạo hóa đơn', 'Failed to create invoice'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -312,8 +314,8 @@ const UserInvoice = () => {
       onDetailOpen();
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Failed to load invoice details',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể tải chi tiết hóa đơn', 'Failed to load invoice details'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -333,8 +335,8 @@ const UserInvoice = () => {
       onQrOpen();
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Failed to load payment QR code',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể tải mã QR thanh toán', 'Failed to load payment QR code'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -358,16 +360,16 @@ const UserInvoice = () => {
       });
       
       toast({
-        title: 'Success',
-        description: 'QR code regenerated successfully',
+        title: tr('Thành công', 'Success'),
+        description: tr('Đã tạo lại mã QR thành công', 'QR code regenerated successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
       });
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Failed to regenerate QR code',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể tạo lại mã QR', 'Failed to regenerate QR code'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -397,8 +399,8 @@ const UserInvoice = () => {
       .catch(error => {
         console.error('Error downloading QR code:', error);
         toast({
-          title: 'Error',
-          description: 'Failed to download QR code',
+          title: tr('Lỗi', 'Error'),
+          description: tr('Không thể tải xuống mã QR', 'Failed to download QR code'),
           status: 'error',
           duration: 3000,
           isClosable: true,
@@ -415,7 +417,7 @@ const UserInvoice = () => {
   const formatDate = (dateString) => {
     if (!dateString) return '';
     const date = new Date(dateString);
-    return date.toLocaleDateString('en-US');
+    return date.toLocaleDateString(language === 'vi' ? 'vi-VN' : 'en-US');
   };
 
   // Lấy màu trạng thái hóa đơn
@@ -436,13 +438,13 @@ const UserInvoice = () => {
   const getStatusText = (status) => {
     switch (status) {
       case 'PAID':
-        return 'Paid';
+        return tr('Đã thanh toán', 'Paid');
       case 'UNPAID':
-        return 'Unpaid';
+        return tr('Chưa thanh toán', 'Unpaid');
       case 'FAILED':
-        return 'Failed';
+        return tr('Thất bại', 'Failed');
       case 'REFUNDED':
-        return 'Refunded';
+        return tr('Đã hoàn tiền', 'Refunded');
       default:
         return status;
     }
@@ -533,8 +535,11 @@ const UserInvoice = () => {
       }
       
       toast({
-        title: 'Success',
-        description: type === 'VIEW' ? 'Invoice opened successfully' : 'Invoice downloaded successfully',
+        title: tr('Thành công', 'Success'),
+        description:
+          type === 'VIEW'
+            ? tr('Mở hóa đơn thành công', 'Invoice opened successfully')
+            : tr('Tải hóa đơn thành công', 'Invoice downloaded successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
@@ -542,8 +547,11 @@ const UserInvoice = () => {
     } catch (error) {
       console.error('Error handling invoice:', error);
       toast({
-        title: 'Error',
-        description: `Failed to ${type === 'VIEW' ? 'view' : 'download'} invoice: ${error.message}`,
+        title: tr('Lỗi', 'Error'),
+        description:
+          type === 'VIEW'
+            ? tr(`Không thể xem hóa đơn: ${error.message}`, `Failed to view invoice: ${error.message}`)
+            : tr(`Không thể tải hóa đơn: ${error.message}`, `Failed to download invoice: ${error.message}`),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -612,8 +620,8 @@ const UserInvoice = () => {
       document.body.removeChild(link);
       
       toast({
-        title: 'Success',
-        description: 'All invoices exported to Excel successfully',
+        title: tr('Thành công', 'Success'),
+        description: tr('Xuất tất cả hóa đơn ra Excel thành công', 'All invoices exported to Excel successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
@@ -621,8 +629,8 @@ const UserInvoice = () => {
     } catch (error) {
       console.error('Error exporting invoices to Excel:', error);
       toast({
-        title: 'Error',
-        description: `Failed to export invoices: ${error.message}`,
+        title: tr('Lỗi', 'Error'),
+        description: tr(`Không thể xuất hóa đơn: ${error.message}`, `Failed to export invoices: ${error.message}`),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -643,16 +651,16 @@ const UserInvoice = () => {
       });
       setInvoices(response.data || []);
       toast({
-        title: 'Success',
-        description: 'Filters applied successfully',
+        title: tr('Thành công', 'Success'),
+        description: tr('Áp dụng bộ lọc thành công', 'Filters applied successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
       });
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Failed to apply filters',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể áp dụng bộ lọc', 'Failed to apply filters'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -691,14 +699,14 @@ const UserInvoice = () => {
         fontWeight='700'
         mb='20px'
       >
-        Invoice Management
+        {tr('Quản lý hóa đơn', 'Invoice Management')}
       </Text>
 
       {/* Chọn căn hộ */}
       <Card mb='20px'>
         <Flex p='20px' direction='column'>
           <Text color={textColor} fontSize='xl' fontWeight='600' mb='20px'>
-            Select Apartment
+            {tr('Chọn căn hộ', 'Select Apartment')}
           </Text>
 
           <FormControl>
@@ -719,8 +727,8 @@ const UserInvoice = () => {
 
       <Tabs variant='soft-rounded' colorScheme='brand'>
         <TabList mb='20px'>
-          <Tab>Unpaid Bills</Tab>
-          <Tab>Invoices</Tab>
+          <Tab>{tr('Khoản phí chưa thanh toán', 'Unpaid Bills')}</Tab>
+          <Tab>{tr('Hóa đơn tổng hợp', 'Invoices')}</Tab>
         </TabList>
 
         <TabPanels>
@@ -729,7 +737,7 @@ const UserInvoice = () => {
             <Card mb='20px'>
               <Flex p='20px' justify='space-between' align='center'>
                 <Text color={textColor} fontSize='xl' fontWeight='600'>
-                  Unpaid Bills
+                  {tr('Khoản phí chưa thanh toán', 'Unpaid Bills')}
                 </Text>
 
                 <Flex>
@@ -741,7 +749,7 @@ const UserInvoice = () => {
                       isLoading={isLoading}
                       isDisabled={!selectedApartment}
                     >
-                      Create Invoice ({selectedBills.length})
+                      {tr(`Tạo hóa đơn (${selectedBills.length})`, `Create Invoice (${selectedBills.length})`)}
                     </Button>
                   )}
                   <Button
@@ -752,7 +760,7 @@ const UserInvoice = () => {
                     isLoading={isLoading}
                     isDisabled={!selectedApartment || unpaidBills.length === 0}
                   >
-                    Create Invoice for All
+                    {tr('Tạo hóa đơn cho tất cả', 'Create Invoice for All')}
                   </Button>
                 </Flex>
               </Flex>
@@ -764,11 +772,11 @@ const UserInvoice = () => {
                   </Flex>
                 ) : !selectedApartment ? (
                   <Flex justify='center' align='center' height='200px'>
-                    <Text>Please select an apartment</Text>
+                    <Text>{tr('Vui lòng chọn căn hộ', 'Please select an apartment')}</Text>
                   </Flex>
                 ) : unpaidBills.length === 0 ? (
                   <Flex justify='center' align='center' height='200px'>
-                    <Text>No unpaid bills found</Text>
+                    <Text>{tr('Không có khoản phí chưa thanh toán', 'No unpaid bills found')}</Text>
                   </Flex>
                 ) : (
                   <Table variant='simple'>
@@ -780,13 +788,13 @@ const UserInvoice = () => {
                             onChange={handleSelectAllBills}
                           />
                         </Th>
-                        <Th>ID</Th>
-                        <Th>Bill Number</Th>
-                        <Th>Type</Th>
-                        <Th>Created Date</Th>
-                        <Th>Due Date</Th>
-                        <Th isNumeric>Amount</Th>
-                        <Th>Description</Th>
+                        <Th>{tr('Mã', 'ID')}</Th>
+                        <Th>{tr('Số phiếu thu', 'Bill Number')}</Th>
+                        <Th>{tr('Loại phí', 'Type')}</Th>
+                        <Th>{tr('Ngày tạo', 'Created Date')}</Th>
+                        <Th>{tr('Hạn thanh toán', 'Due Date')}</Th>
+                        <Th isNumeric>{tr('Số tiền', 'Amount')}</Th>
+                        <Th>{tr('Mô tả', 'Description')}</Th>
                       </Tr>
                     </Thead>
                     <Tbody>
@@ -819,7 +827,7 @@ const UserInvoice = () => {
             <Card>
               <Flex p='20px' justify='space-between' align='center'>
                 <Text color={textColor} fontSize='xl' fontWeight='600'>
-                  Invoices
+                  {tr('Hóa đơn tổng hợp', 'Invoices')}
                 </Text>
                 <Flex gap={2}>
                   <Button
@@ -828,7 +836,7 @@ const UserInvoice = () => {
                     leftIcon={<MdFilterList />}
                     onClick={toggleFilters}
                   >
-                    Filters
+                    {tr('Bộ lọc', 'Filters')}
                   </Button>
                 </Flex>
               </Flex>
@@ -837,7 +845,7 @@ const UserInvoice = () => {
                 <Box p='20px' pt='0'>
                   <Flex gap={4} flexWrap="wrap">
                     <FormControl w={{ base: '100%', md: '200px' }}>
-                      <FormLabel fontSize="sm">Start Date</FormLabel>
+                      <FormLabel fontSize="sm">{tr('Từ ngày', 'Start Date')}</FormLabel>
                       <Input
                         type="date"
                         value={filters.startDate}
@@ -845,7 +853,7 @@ const UserInvoice = () => {
                       />
                     </FormControl>
                     <FormControl w={{ base: '100%', md: '200px' }}>
-                      <FormLabel fontSize="sm">End Date</FormLabel>
+                      <FormLabel fontSize="sm">{tr('Đến ngày', 'End Date')}</FormLabel>
                       <Input
                         type="date"
                         value={filters.endDate}
@@ -853,23 +861,23 @@ const UserInvoice = () => {
                       />
                     </FormControl>
                     <FormControl w={{ base: '100%', md: '200px' }}>
-                      <FormLabel fontSize="sm">Status</FormLabel>
+                      <FormLabel fontSize="sm">{tr('Trạng thái', 'Status')}</FormLabel>
                       <Select
                         value={filters.status}
                         onChange={(e) => setFilters({...filters, status: e.target.value})}
                       >
-                        <option value="all">All</option>
-                        <option value="PAID">Paid</option>
-                        <option value="UNPAID">Unpaid</option>
-                        <option value="FAILED">Failed</option>
+                        <option value="all">{tr('Tất cả', 'All')}</option>
+                        <option value="PAID">{tr('Đã thanh toán', 'Paid')}</option>
+                        <option value="UNPAID">{tr('Chưa thanh toán', 'Unpaid')}</option>
+                        <option value="FAILED">{tr('Thất bại', 'Failed')}</option>
                       </Select>
                     </FormControl>
                     <Flex alignItems="flex-end" gap={2}>
                       <Button colorScheme="brand" onClick={applyFilters}>
-                        Apply
+                        {tr('Áp dụng', 'Apply')}
                       </Button>
                       <Button variant="ghost" onClick={resetFilters}>
-                        Reset
+                        {tr('Đặt lại', 'Reset')}
                       </Button>
                     </Flex>
                   </Flex>
@@ -883,22 +891,22 @@ const UserInvoice = () => {
                   </Flex>
                 ) : !selectedApartment ? (
                   <Flex justify='center' align='center' height='200px'>
-                    <Text>Please select an apartment</Text>
+                    <Text>{tr('Vui lòng chọn căn hộ', 'Please select an apartment')}</Text>
                   </Flex>
                 ) : invoices.length === 0 ? (
                   <Flex justify='center' align='center' height='200px'>
-                    <Text>No invoices found</Text>
+                    <Text>{tr('Không tìm thấy hóa đơn nào', 'No invoices found')}</Text>
                   </Flex>
                 ) : (
                   <Table variant='simple'>
                     <Thead>
                       <Tr>
-                        <Th>Invoice Number</Th>
-                        <Th>Created Date</Th>
-                        <Th>Due Date</Th>
-                        <Th isNumeric>Amount</Th>
-                        <Th>Status</Th>
-                        <Th>Actions</Th>
+                        <Th>{tr('Số hóa đơn', 'Invoice Number')}</Th>
+                        <Th>{tr('Ngày tạo', 'Created Date')}</Th>
+                        <Th>{tr('Hạn thanh toán', 'Due Date')}</Th>
+                        <Th isNumeric>{tr('Số tiền', 'Amount')}</Th>
+                        <Th>{tr('Trạng thái', 'Status')}</Th>
+                        <Th>{tr('Thao tác', 'Actions')}</Th>
                       </Tr>
                     </Thead>
                     <Tbody>
@@ -916,8 +924,9 @@ const UserInvoice = () => {
                           <Td>
                             <Flex>
                               {invoice.status === 'UNPAID' && (
-                                <Tooltip label="Pay Now">
+                                <Tooltip label={tr('Thanh toán ngay', 'Pay Now')}>
                                   <IconButton
+                                    aria-label={tr('Thanh toán ngay', 'Pay Now')}
                                     icon={<MdPayment />}
                                     colorScheme="green"
                                     size="sm"
@@ -935,23 +944,23 @@ const UserInvoice = () => {
                                 />
                                 <MenuList>
                                   <MenuItem icon={<MdInfo />} onClick={() => viewInvoiceDetail(invoice.id)}>
-                                    View Details
+                                    {tr('Xem chi tiết', 'View Details')}
                                   </MenuItem>
                                   <MenuItem icon={<MdOutlineFileDownload />} onClick={() => downloadInvoice(invoice.id, 'WORD')}>
-                                    Download Word
+                                    {tr('Tải file Word', 'Download Word')}
                                   </MenuItem>
                                   <MenuItem icon={<MdPictureAsPdf />} onClick={() => downloadInvoice(invoice.id, 'PDF')}>
-                                    Download PDF
+                                    {tr('Tải file PDF', 'Download PDF')}
                                   </MenuItem>
                                   <MenuItem icon={<FaFileExcel />} onClick={() => downloadInvoice(invoice.id, 'EXCEL')}>
-                                    Download Excel
+                                    {tr('Tải file Excel', 'Download Excel')}
                                   </MenuItem>
                                   <MenuItem icon={<MdOutlineRemoveRedEye />} onClick={() => downloadInvoice(invoice.id, 'VIEW')}>
-                                    View PDF
+                                    {tr('Xem PDF', 'View PDF')}
                                   </MenuItem>
                                   {invoice.status === 'UNPAID' && (
                                     <MenuItem icon={<MdQrCode />} onClick={() => showPaymentQr(invoice)}>
-                                      Show Payment QR
+                                      {tr('Hiển thị mã QR thanh toán', 'Show Payment QR')}
                                     </MenuItem>
                                   )}
                                 </MenuList>
@@ -973,7 +982,7 @@ const UserInvoice = () => {
       <Modal isOpen={isDetailOpen} onClose={onDetailClose} size='lg'>
         <ModalOverlay />
         <ModalContent>
-          <ModalHeader>Invoice Details</ModalHeader>
+          <ModalHeader>{tr('Chi tiết hóa đơn', 'Invoice Details')}</ModalHeader>
           {console.log(invoiceDetail)}
           <ModalCloseButton />
           <ModalBody pb={6}>
@@ -981,44 +990,44 @@ const UserInvoice = () => {
               <Box>
                 <SimpleGrid columns={2} spacing={4} mb={4}>
                   <FormControl>
-                    <FormLabel fontWeight='bold'>Invoice Number</FormLabel>
+                    <FormLabel fontWeight='bold'>{tr('Số hóa đơn', 'Invoice Number')}</FormLabel>
                     <Text>{invoiceDetail.invoiceNumber}</Text>
                   </FormControl>
                   <FormControl>
-                    <FormLabel fontWeight='bold'>Apartment</FormLabel>
+                    <FormLabel fontWeight='bold'>{tr('Căn hộ', 'Apartment')}</FormLabel>
                     <Text>{invoiceDetail.apartmentNumber}</Text>
                   </FormControl>
                   <FormControl>
-                    <FormLabel fontWeight='bold'>Resident</FormLabel>
+                    <FormLabel fontWeight='bold'>{tr('Cư dân', 'Resident')}</FormLabel>
                     <Text>{invoiceDetail.residentName}</Text>
                   </FormControl>
                   <FormControl>
-                    <FormLabel fontWeight='bold'>Total Amount</FormLabel>
+                    <FormLabel fontWeight='bold'>{tr('Tổng số tiền', 'Total Amount')}</FormLabel>
                     <Text>{formatCurrency(invoiceDetail.totalAmount)}</Text>
                   </FormControl>
                   <FormControl>
-                    <FormLabel fontWeight='bold'>Created Date</FormLabel>
+                    <FormLabel fontWeight='bold'>{tr('Ngày tạo', 'Created Date')}</FormLabel>
                     <Text>{formatDate(invoiceDetail.createdAt)}</Text>
                   </FormControl>
                   <FormControl>
-                    <FormLabel fontWeight='bold'>Due Date</FormLabel>
+                    <FormLabel fontWeight='bold'>{tr('Hạn thanh toán', 'Due Date')}</FormLabel>
                     <Text>{formatDate(invoiceDetail.dueDate)}</Text>
                   </FormControl>
                   <FormControl>
-                    <FormLabel fontWeight='bold'>Status</FormLabel>
+                    <FormLabel fontWeight='bold'>{tr('Trạng thái', 'Status')}</FormLabel>
                     <Badge colorScheme={getStatusColor(invoiceDetail.status)}>
                       {getStatusText(invoiceDetail.status)}
                     </Badge>
                   </FormControl>
                   <FormControl>
-                    <FormLabel fontWeight='bold'>Payment Reference</FormLabel>
+                    <FormLabel fontWeight='bold'>{tr('Mã tham chiếu thanh toán', 'Payment Reference')}</FormLabel>
                     <Text>{invoiceDetail.paymentReferenceCode || 'N/A'}</Text>
                   </FormControl>
                 </SimpleGrid>
                 
                 <FormControl mb={4}>
-                  <FormLabel fontWeight='bold'>Description</FormLabel>
-                  <Text>{invoiceDetail.description || 'No description'}</Text>
+                  <FormLabel fontWeight='bold'>{tr('Mô tả', 'Description')}</FormLabel>
+                  <Text>{invoiceDetail.description || tr('Không có mô tả', 'No description')}</Text>
                 </FormControl>
                 
                 {/* Hiển thị QR Code nếu hóa đơn chưa thanh toán */}
@@ -1026,32 +1035,32 @@ const UserInvoice = () => {
                   <Box mb={4} p={4} borderWidth="1px" borderRadius="lg" borderColor={borderColor}>
                     <Flex direction="column" align="center">
                       <Text fontSize="lg" fontWeight="bold" mb={2} color={textColor}>
-                        Payment QR Code
+                        {tr('Mã QR thanh toán', 'Payment QR Code')}
                       </Text>
                       <Box bg="white" p={3} borderRadius="md" mb={3}>
                         <img 
                           src={invoiceDetail.qrCode}
-                          alt="Payment QR Code" 
+                          alt={tr('Mã QR thanh toán', 'Payment QR Code')}
                           style={{ maxWidth: "200px" }}
                         />
                       </Box>
                       <Text fontSize="sm" mb={3} color={textColor}>
-                        Scan the QR code to pay via banking app
+                        {tr('Quét mã QR để thanh toán qua ứng dụng ngân hàng', 'Scan the QR code to pay via banking app')}
                       </Text>
                     </Flex>
                   </Box>
                 )}
                 
                 <FormControl>
-                  <FormLabel fontWeight='bold'>Bills</FormLabel>
+                  <FormLabel fontWeight='bold'>{tr('Các khoản phí', 'Bills')}</FormLabel>
                   {invoiceDetail.bills && invoiceDetail.bills.length > 0 ? (
                     <Table variant='simple' size='sm'>
                       <Thead>
                         <Tr>
-                          <Th>Bill Number</Th>
-                          <Th>Type</Th>
-                          <Th>Description</Th>
-                          <Th isNumeric>Amount</Th>
+                          <Th>{tr('Số phiếu thu', 'Bill Number')}</Th>
+                          <Th>{tr('Loại phí', 'Type')}</Th>
+                          <Th>{tr('Mô tả', 'Description')}</Th>
+                          <Th isNumeric>{tr('Số tiền', 'Amount')}</Th>
                         </Tr>
                       </Thead>
                       <Tbody>
@@ -1066,13 +1075,13 @@ const UserInvoice = () => {
                       </Tbody>
                       <Tfoot>
                         <Tr>
-                          <Td colSpan={3} textAlign="right" fontWeight="bold">Total:</Td>
+                          <Td colSpan={3} textAlign="right" fontWeight="bold">{tr('Tổng cộng:', 'Total:')}</Td>
                           <Td isNumeric fontWeight="bold">{formatCurrency(invoiceDetail.totalAmount)}</Td>
                         </Tr>
                       </Tfoot>
                     </Table>
                   ) : (
-                    <Text>No bills found</Text>
+                    <Text>{tr('Không tìm thấy khoản phí nào', 'No bills found')}</Text>
                   )}
                 </FormControl>
               </Box>
@@ -1090,10 +1099,10 @@ const UserInvoice = () => {
               mr={3}
               onClick={() => invoiceDetail && downloadInvoice(invoiceDetail.id, 'VIEW')}
             >
-              View PDF
+              {tr('Xem PDF', 'View PDF')}
             </Button>
             <Button variant='ghost' onClick={onDetailClose}>
-              Close
+              {tr('Đóng', 'Close')}
             </Button>
           </ModalFooter>
         </ModalContent>
@@ -1103,7 +1112,7 @@ const UserInvoice = () => {
       <Modal isOpen={isQrOpen} onClose={onQrClose} size='md'>
         <ModalOverlay />
         <ModalContent>
-          <ModalHeader>Payment QR Code</ModalHeader>
+          <ModalHeader>{tr('Mã QR thanh toán', 'Payment QR Code')}</ModalHeader>
           <ModalCloseButton />
           <ModalBody pb={6}>
             {isLoading ? (
@@ -1113,21 +1122,24 @@ const UserInvoice = () => {
             ) : paymentQrCode?.qrCode ? (
               <Flex direction="column" alignItems="center">
                 <Text mb={3}>
-                  Invoice: <b>{paymentQrCode.invoiceNumber}</b>
+                  {tr('Hóa đơn:', 'Invoice:')} <b>{paymentQrCode.invoiceNumber}</b>
                 </Text>
                 <Box borderWidth="1px" borderRadius="lg" p={4} mb={4} bg="white" width="100%" textAlign="center">
                   <img
                     src={paymentQrCode.qrCode}
-                    alt="Payment QR Code"
+                    alt={tr('Mã QR thanh toán', 'Payment QR Code')}
                     style={{ maxWidth: "250px", margin: "0 auto" }}
                   />
                 </Box>
                 <Text fontSize="sm" mb={4} textAlign="center">
-                  Scan this QR code with your banking app to complete the payment
+                  {tr(
+                    'Quét mã QR này bằng ứng dụng ngân hàng để hoàn tất thanh toán',
+                    'Scan this QR code with your banking app to complete the payment'
+                  )}
                 </Text>
               </Flex>
             ) : (
-              <Text textAlign="center">QR code not available</Text>
+              <Text textAlign="center">{tr('Không có mã QR khả dụng', 'QR code not available')}</Text>
             )}
           </ModalBody>
 
@@ -1139,7 +1151,7 @@ const UserInvoice = () => {
               onClick={regenerateQrCode}
               isDisabled={!paymentQrCode?.qrCode}
             >
-              Regenerate QR
+              {tr('Tạo lại QR', 'Regenerate QR')}
             </Button>
             <Button
               colorScheme="green"
@@ -1148,10 +1160,10 @@ const UserInvoice = () => {
               onClick={downloadQrCode}
               isDisabled={!paymentQrCode?.qrCode}
             >
-              Download QR
+              {tr('Tải QR', 'Download QR')}
             </Button>
             <Button variant='ghost' onClick={onQrClose}>
-              Close
+              {tr('Đóng', 'Close')}
             </Button>
           </ModalFooter>
         </ModalContent>

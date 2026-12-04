@@ -5,8 +5,10 @@ import { useEffect, useState } from "react";
 import UserListModal from './UserListModal';
 import BillListModal from './BillListModal';
 import AppartmentModal from "./ApartmentDetailModal";
+import { useLanguage } from "contexts/LanguageContext";
 const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
 const ApartmentList = () => {
+  const { tr } = useLanguage();
   const [apartmentNumbers, setApartmentNumbers] = useState([]);
   const [residents, setResidents] = useState([]);
   const [isUserListOpen, setUserListOpen] = useState(false);
@@ -118,7 +120,7 @@ const ApartmentList = () => {
         mt="10px"
         mb="4px"
       >
-        Your Apartments
+        {tr("Căn hộ của bạn", "Your Apartments")}
       </Text>
       <VStack align="start" spacing={3} width="full">
         {apartmentNumbers.map((number, index) => (
@@ -133,25 +135,25 @@ const ApartmentList = () => {
             bg={bgColor}
           >
             <Text color={textColorPrimary} fontSize="md" fontWeight="medium">
-              Apartment: {number}
+              {tr("Căn hộ:", "Apartment:")} {number}
             </Text>
             <HStack spacing={2}>
               <IconButton
-                aria-label="View Residents"
+                aria-label={tr("Xem cư dân", "View Residents")}
                 icon={<MdPeople />}
                 size="sm"
                 colorScheme="blue"
                 onClick={() => handleViewResidents(number)}
               />
               <IconButton
-                aria-label="View Details"
+                aria-label={tr("Xem chi tiết", "View Details")}
                 icon={<MdInfo />}
                 size="sm"
                 colorScheme="green"
                 onClick={() => handleViewApartment(number)}
               />
               <IconButton
-                aria-label="View Bills"
+                aria-label={tr("Xem hóa đơn", "View Bills")}
                 icon={<MdReceipt />}
                 size="sm"
                 colorScheme="red"

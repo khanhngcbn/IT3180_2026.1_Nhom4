@@ -29,8 +29,10 @@ import {
   formatEventDate,
   formatEventTime,
 } from 'services/eventService';
+import { useLanguage } from 'contexts/LanguageContext';
 
 const HomePage = () => {
+  const { tr, language } = useLanguage();
   const textColor = useColorModeValue('gray.800', 'white');
   const subTextColor = useColorModeValue('gray.600', 'gray.200');
   const pageBg = useColorModeValue('gray.100', 'navy.900');
@@ -41,7 +43,7 @@ const HomePage = () => {
   const [events, setEvents] = useState([]);
   const [eventLimit, setEventLimit] = useState(EVENT_PAGE_SIZE);
   const [eventsLoading, setEventsLoading] = useState(false);
-  const [eventsError, setEventsError] = useState('');
+  const [eventsError, setEventsError] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -50,11 +52,11 @@ const HomePage = () => {
       .then((data) => {
         if (!cancelled) {
           setEvents(data);
-          setEventsError('');
+          setEventsError(false);
         }
       })
       .catch(() => {
-        if (!cancelled) setEventsError('Không tải được danh sách sự kiện.');
+        if (!cancelled) setEventsError(true);
       })
       .finally(() => {
         if (!cancelled) setEventsLoading(false);
@@ -81,48 +83,73 @@ const HomePage = () => {
           >
             <Icon as={InfoIcon} w={6} h={6} mr={2} color="blue.500" />
             <Text fontSize="2xl" fontWeight="700">
-              Giới thiệu về BlueMoon
+              {tr('Giới thiệu về BlueMoon', 'About BlueMoon')}
             </Text>
           </FormLabel>
           <Text color={subTextColor} lineHeight="relaxed" mb={4}>
-            Chung cư <strong>BlueMoon</strong> là một khu dân cư hiện đại tọa lạc tại trung tâm thành phố, được thiết kế để mang lại cuộc sống tiện nghi và đẳng cấp cho cư dân. Được thành lập vào năm 2015, BlueMoon đã trở thành biểu tượng của sự sang trọng và thân thiện với môi trường.
+            {tr('Chung cư ', '')}
+            <strong>BlueMoon</strong>
+            {tr(
+              ' là một khu dân cư hiện đại tọa lạc tại trung tâm thành phố, được thiết kế để mang lại cuộc sống tiện nghi và đẳng cấp cho cư dân. Được thành lập vào năm 2015, BlueMoon đã trở thành biểu tượng của sự sang trọng và thân thiện với môi trường.',
+              ' Apartment is a modern residential complex located in the heart of the city, designed to offer residents a convenient and upscale lifestyle. Established in 2015, BlueMoon has become a symbol of luxury and eco-friendly living.'
+            )}
             <br /><br />
-            <strong>Tính năng nổi bật:</strong>
+            <strong>{tr('Tính năng nổi bật:', 'Key Highlights:')}</strong>
             <Box as="ul" pl={6} listStyleType="none">
               <li>
                 <Box display="flex" alignItems="center">
                   <Icon as={CheckCircleIcon} w={4} h={4} mr={2} color="green.500" />
-                  Hệ thống an ninh 24/7 với camera giám sát và đội ngũ bảo vệ chuyên nghiệp.
+                  {tr(
+                    'Hệ thống an ninh 24/7 với camera giám sát và đội ngũ bảo vệ chuyên nghiệp.',
+                    '24/7 security system with surveillance cameras and a professional security team.'
+                  )}
                 </Box>
               </li>
               <li>
                 <Box display="flex" alignItems="center">
                   <Icon as={CheckCircleIcon} w={4} h={4} mr={2} color="green.500" />
-                  Khu vui chơi trẻ em, phòng gym, hồ bơi và công viên xanh ngay trong khuôn viên.
+                  {tr(
+                    'Khu vui chơi trẻ em, phòng gym, hồ bơi và công viên xanh ngay trong khuôn viên.',
+                    'Children’s playground, gym, swimming pool, and green park right on the premises.'
+                  )}
                 </Box>
               </li>
               <li>
                 <Box display="flex" alignItems="center">
                   <Icon as={CheckCircleIcon} w={4} h={4} mr={2} color="green.500" />
-                  Hệ thống quản lý tòa nhà thông minh, hỗ trợ cư dân qua ứng dụng di động.
+                  {tr(
+                    'Hệ thống quản lý tòa nhà thông minh, hỗ trợ cư dân qua ứng dụng di động.',
+                    'Smart building management system supporting residents via mobile app.'
+                  )}
                 </Box>
               </li>
               <li>
                 <Box display="flex" alignItems="center">
                   <Icon as={CheckCircleIcon} w={4} h={4} mr={2} color="green.500" />
-                  Gần các tiện ích công cộng như trường học, bệnh viện và trung tâm thương mại.
+                  {tr(
+                    'Gần các tiện ích công cộng như trường học, bệnh viện và trung tâm thương mại.',
+                    'Close to public amenities such as schools, hospitals, and shopping centers.'
+                  )}
                 </Box>
               </li>
             </Box>
             <br />
-            <strong>Lịch sử:</strong> BlueMoon được phát triển bởi tập đoàn bất động sản hàng đầu, với mục tiêu tạo ra một cộng đồng bền vững và gắn kết. Qua nhiều năm, chúng tôi đã tổ chức hàng loạt sự kiện cộng đồng để tăng cường sự kết nối giữa các cư dân.
+            <strong>{tr('Lịch sử:', 'History:')}</strong>{' '}
+            {tr(
+              'BlueMoon được phát triển bởi tập đoàn bất động sản hàng đầu, với mục tiêu tạo ra một cộng đồng bền vững và gắn kết. Qua nhiều năm, chúng tôi đã tổ chức hàng loạt sự kiện cộng đồng để tăng cường sự kết nối giữa các cư dân.',
+              'BlueMoon was developed by a leading real estate group with the goal of building a sustainable and connected community. Over the years, we have hosted numerous community events to strengthen bonds among residents.'
+            )}
             <br /><br />
-            <strong>Địa chỉ:</strong> Số 1 trong lòng Thái, đường Đại Cồ Việt, Hà Nội, Việt Nam.
+            <strong>{tr('Địa chỉ:', 'Address:')}</strong>{' '}
+            {tr(
+              'Số 1 trong lòng Thái, đường Đại Cồ Việt, Hà Nội, Việt Nam.',
+              'No. 1 Dai Co Viet Street, Hanoi, Vietnam.'
+            )}
           </Text>
           <SimpleGrid columns={3} spacing={4} mb={4}>
             <Image
               src={playImg}
-              alt="Play Area"
+              alt={tr('Khu vui chơi', 'Play Area')}
               borderRadius="lg"
               maxW="100%"
               maxH="200px"
@@ -130,7 +157,7 @@ const HomePage = () => {
             />
             <Image
               src={gymImg}
-              alt="Gym"
+              alt={tr('Phòng gym', 'Gym')}
               borderRadius="lg"
               maxW="100%"
               maxH="200px"
@@ -138,7 +165,7 @@ const HomePage = () => {
             />
             <Image
               src={poolImg}
-              alt="Pool"
+              alt={tr('Hồ bơi', 'Pool')}
               borderRadius="lg"
               maxW="100%"
               maxH="200px"
@@ -155,7 +182,7 @@ const HomePage = () => {
               px="15px"
               py="5px"
             >
-              Tìm hiểu thêm
+              {tr('Tìm hiểu thêm', 'Learn More')}
             </Button>
           </Box>
         </Box>
@@ -174,23 +201,27 @@ const HomePage = () => {
           >
             <Icon as={StarIcon} w={6} h={6} mr={2} color="yellow.500" />
             <Text fontSize="2xl" fontWeight="700">
-              Sự kiện sắp tới
+              {tr('Sự kiện sắp tới', 'Upcoming Events')}
             </Text>
           </FormLabel>
           <Box overflowX="auto" maxH="400px" overflowY="auto">
             <Table variant="simple">
               <Thead bg={tableHeaderBg}>
                 <Tr>
-                  <Th color={tableHeaderColor} p={4}>Ngày</Th>
-                  <Th color={tableHeaderColor} p={4}>Sự kiện</Th>
-                  <Th color={tableHeaderColor} p={4}>Mô tả</Th>
+                  <Th color={tableHeaderColor} p={4}>{tr('Ngày', 'Date')}</Th>
+                  <Th color={tableHeaderColor} p={4}>{tr('Sự kiện', 'Event')}</Th>
+                  <Th color={tableHeaderColor} p={4}>{tr('Mô tả', 'Description')}</Th>
                 </Tr>
               </Thead>
               <Tbody>
                 {events.length === 0 && (
                   <Tr>
                     <Td p={4} colSpan={3} textAlign="center" color="gray.500">
-                      {eventsLoading ? 'Đang tải sự kiện...' : eventsError || 'Chưa có sự kiện sắp tới.'}
+                      {eventsLoading
+                        ? tr('Đang tải sự kiện...', 'Loading events...')
+                        : eventsError
+                        ? tr('Không tải được danh sách sự kiện.', 'Failed to load events.')
+                        : tr('Chưa có sự kiện sắp tới.', 'No upcoming events yet.')}
                     </Td>
                   </Tr>
                 )}
@@ -229,7 +260,7 @@ const HomePage = () => {
               isDisabled={eventLimit >= EVENT_MAX}
               onClick={() => setEventLimit((limit) => Math.min(limit + EVENT_PAGE_SIZE, EVENT_MAX))}
             >
-              Xem thêm sự kiện
+              {tr('Xem thêm sự kiện', 'Load More Events')}
             </Button>
           </Box>
         </Box>
@@ -248,11 +279,12 @@ const HomePage = () => {
           >
             <Icon as={CalendarIcon} w={6} h={6} mr={2} color="blue.500" />
             <Text fontSize="2xl" fontWeight="700">
-              Lịch BlueMoon
+              {tr('Lịch BlueMoon', 'BlueMoon Calendar')}
             </Text>
           </FormLabel>
           <Box display="flex" justifyContent="center">
             <Calendar
+              locale={language === 'vi' ? 'vi-VN' : 'en-US'}
               className="shadow-md rounded-lg"
               tileClassName="text-center"
             />

@@ -38,8 +38,10 @@ import { FaFileExcel } from 'react-icons/fa';
 
 import ContributionDetailsModal from './ContributionDetailsModal';
 import { getContributionPaymentQR, downloadContribution } from 'views/admin/contributions/services/contributionService';
+import { useLanguage } from 'contexts/LanguageContext';
 
 const ContributionHistoryTable = ({ history = [], onRefresh }) => {
+  const { tr, language } = useLanguage();
   const textColor = useColorModeValue('secondaryGray.900', 'white');
   const borderColor = useColorModeValue('gray.200', 'whiteAlpha.100');
   const toast = useToast();
@@ -52,8 +54,8 @@ const ContributionHistoryTable = ({ history = [], onRefresh }) => {
   const [isLoading, setIsLoading] = useState(false);
 
   const formatDate = (dateString) => {
-    if (!dateString) return 'No limit';
-    return new Date(dateString).toLocaleDateString('en-US', {
+    if (!dateString) return tr('Không giới hạn', 'No limit');
+    return new Date(dateString).toLocaleDateString(language === 'vi' ? 'vi-VN' : 'en-US', {
       year: 'numeric',
       month: 'short',
       day: 'numeric'
@@ -61,7 +63,7 @@ const ContributionHistoryTable = ({ history = [], onRefresh }) => {
   };
 
   const formatMoney = (amount) => {
-    return amount.toLocaleString('en-US', { style: 'currency', currency: 'VND' });
+    return amount.toLocaleString('vi-VN', { style: 'currency', currency: 'VND' });
   };
 
   const handleViewDetails = (contribution) => {
@@ -81,8 +83,8 @@ const ContributionHistoryTable = ({ history = [], onRefresh }) => {
       onQrOpen();
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Failed to load payment QR code',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể tải mã QR thanh toán', 'Failed to load payment QR code'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -97,16 +99,22 @@ const ContributionHistoryTable = ({ history = [], onRefresh }) => {
     try {
       await downloadContribution(contribution.id, type);
       toast({
-        title: 'Success',
-        description: type === 'VIEW' ? 'Document opened successfully' : 'Document downloaded successfully',
+        title: tr('Thành công', 'Success'),
+        description:
+          type === 'VIEW'
+            ? tr('Mở tài liệu thành công', 'Document opened successfully')
+            : tr('Tải tài liệu thành công', 'Document downloaded successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
       });
     } catch (error) {
       toast({
-        title: 'Error',
-        description: `Failed to ${type === 'VIEW' ? 'view' : 'download'} document: ${error.message}`,
+        title: tr('Lỗi', 'Error'),
+        description:
+          type === 'VIEW'
+            ? tr(`Không thể xem tài liệu: ${error.message}`, `Failed to view document: ${error.message}`)
+            : tr(`Không thể tải tài liệu: ${error.message}`, `Failed to download document: ${error.message}`),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -130,16 +138,16 @@ const ContributionHistoryTable = ({ history = [], onRefresh }) => {
       });
       
       toast({
-        title: 'Success',
-        description: 'QR code regenerated successfully',
+        title: tr('Thành công', 'Success'),
+        description: tr('Đã tạo lại mã QR thành công', 'QR code regenerated successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
       });
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Failed to regenerate QR code',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể tạo lại mã QR', 'Failed to regenerate QR code'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -169,8 +177,8 @@ const ContributionHistoryTable = ({ history = [], onRefresh }) => {
       .catch(error => {
         console.error('Error downloading QR code:', error);
         toast({
-          title: 'Error',
-          description: 'Failed to download QR code',
+          title: tr('Lỗi', 'Error'),
+          description: tr('Không thể tải xuống mã QR', 'Failed to download QR code'),
           status: 'error',
           duration: 3000,
           isClosable: true,
@@ -185,22 +193,38 @@ const ContributionHistoryTable = ({ history = [], onRefresh }) => {
     switch (status?.toLowerCase()) {
       case 'closed':
         colorScheme = 'red';
+        label = tr('Đã đóng', 'Closed');
         break;
       case 'completed':
         colorScheme = 'green';
+        label = tr('Hoàn thành', 'Completed');
         break;
       case 'in_progress':
         colorScheme = 'orange';
-        label = 'In Progress';
+        label = tr('Đang thực hiện', 'In Progress');
         break;
       case 'active':
         colorScheme = 'green';
+        label = tr('Đang mở', 'Active');
         break;
       default:
         break;
     }
 
     return <Badge colorScheme={colorScheme}>{label}</Badge>;
+  };
+
+  const translateInvoiceStatus = (status) => {
+    switch (status) {
+      case 'PAID':
+        return tr('Đã thanh toán', 'Paid');
+      case 'UNPAID':
+        return tr('Chưa thanh toán', 'Unpaid');
+      case 'FAILED':
+        return tr('Thất bại', 'Failed');
+      default:
+        return status;
+    }
   };
 
   return (
@@ -210,12 +234,12 @@ const ContributionHistoryTable = ({ history = [], onRefresh }) => {
           <Table variant="simple">
             <Thead>
               <Tr>
-                <Th color={textColor}>Name</Th>
-                <Th color={textColor}>Type</Th>
-                <Th color={textColor}>Amount</Th>
-                <Th color={textColor}>Date</Th>
-                <Th color={textColor}>Status</Th>
-                <Th color={textColor}>Actions</Th>
+                <Th color={textColor}>{tr('Tên', 'Name')}</Th>
+                <Th color={textColor}>{tr('Loại', 'Type')}</Th>
+                <Th color={textColor}>{tr('Số tiền', 'Amount')}</Th>
+                <Th color={textColor}>{tr('Ngày', 'Date')}</Th>
+                <Th color={textColor}>{tr('Trạng thái', 'Status')}</Th>
+                <Th color={textColor}>{tr('Thao tác', 'Actions')}</Th>
               </Tr>
             </Thead>
             <Tbody>
@@ -223,7 +247,7 @@ const ContributionHistoryTable = ({ history = [], onRefresh }) => {
                 <Tr>
                   <Td colSpan={6}>
                     <Text textAlign="center" py="4">
-                      No contribution history found
+                      {tr('Không có lịch sử đóng góp', 'No contribution history found')}
                     </Text>
                   </Td>
                 </Tr>
@@ -234,7 +258,7 @@ const ContributionHistoryTable = ({ history = [], onRefresh }) => {
                       <Text fontWeight="500">{item.name || item.title || item.contributionName}</Text>
                     </Td>
                     <Td color={textColor}>
-                      {item.type?.name || item.contributionTypeName || 'General'}
+                      {item.type?.name || item.contributionTypeName || tr('Chung', 'General')}
                     </Td>
                     <Td color={textColor}>
                       {formatMoney(item.amount || item.userContribution || 0)}
@@ -246,8 +270,9 @@ const ContributionHistoryTable = ({ history = [], onRefresh }) => {
                     <Td>
                       <Flex>
                         {(item.status?.toLowerCase() === 'active' || item.status?.toLowerCase() === 'in_progress') && (
-                          <Tooltip label="Pay Now">
+                          <Tooltip label={tr('Thanh toán ngay', 'Pay Now')}>
                             <IconButton
+                              aria-label={tr('Thanh toán ngay', 'Pay Now')}
                               icon={<MdPayment />}
                               colorScheme="green"
                               size="sm"
@@ -269,35 +294,35 @@ const ContributionHistoryTable = ({ history = [], onRefresh }) => {
                               icon={<MdInfo />} 
                               onClick={() => handleViewDetails(item)}
                             >
-                              View Details
+                              {tr('Xem chi tiết', 'View Details')}
                             </MenuItem>
                             <MenuItem 
                               icon={<MdOutlineFileDownload />} 
                               onClick={() => handleDownload(item, 'WORD')}
                               isDisabled={isLoading}
                             >
-                              Download Word
+                              {tr('Tải file Word', 'Download Word')}
                             </MenuItem>
                             <MenuItem 
                               icon={<MdPictureAsPdf />} 
                               onClick={() => handleDownload(item, 'PDF')}
                               isDisabled={isLoading}
                             >
-                              Download PDF
+                              {tr('Tải file PDF', 'Download PDF')}
                             </MenuItem>
                             <MenuItem 
                               icon={<MdOutlineRemoveRedEye />} 
                               onClick={() => handleDownload(item, 'VIEW')}
                               isDisabled={isLoading}
                             >
-                              View PDF
+                              {tr('Xem PDF', 'View PDF')}
                             </MenuItem>
                             <MenuItem 
                               icon={<FaFileExcel />} 
                               onClick={() => handleDownload(item, 'EXCEL')}
                               isDisabled={isLoading}
                             >
-                              Download Excel
+                              {tr('Tải file Excel', 'Download Excel')}
                             </MenuItem>
                             {(item.status?.toLowerCase() === 'active' || item.status?.toLowerCase() === 'in_progress') && (
                               <MenuItem 
@@ -305,7 +330,7 @@ const ContributionHistoryTable = ({ history = [], onRefresh }) => {
                                 onClick={() => handleShowPayment(item)}
                                 isDisabled={isLoading}
                               >
-                                Show Payment QR
+                                {tr('Hiển thị mã QR thanh toán', 'Show Payment QR')}
                               </MenuItem>
                             )}
                           </MenuList>
@@ -333,7 +358,7 @@ const ContributionHistoryTable = ({ history = [], onRefresh }) => {
       <Modal isOpen={isQrOpen} onClose={onQrClose} size='md'>
         <ModalOverlay />
         <ModalContent>
-          <ModalHeader>Payment QR Code</ModalHeader>
+          <ModalHeader>{tr('Mã QR thanh toán', 'Payment QR Code')}</ModalHeader>
           <ModalCloseButton />
           <ModalBody pb={6}>
             {isLoading ? (
@@ -343,32 +368,35 @@ const ContributionHistoryTable = ({ history = [], onRefresh }) => {
             ) : paymentQrCode?.qrCode ? (
               <Flex direction="column" alignItems="center">
                 <Text mb={3}>
-                  Contribution: <b>{paymentQrCode.contributionName}</b>
+                  {tr('Khoản đóng góp:', 'Contribution:')} <b>{paymentQrCode.contributionName}</b>
                 </Text>
                 <Box borderWidth="1px" borderRadius="lg" p={4} mb={4} bg="white" width="100%" textAlign="center">
                   <img
                     src={paymentQrCode.qrCode}
-                    alt="Payment QR Code"
+                    alt={tr('Mã QR thanh toán', 'Payment QR Code')}
                     style={{ maxWidth: "250px", margin: "0 auto" }}
                   />
                 </Box>
                 <Text fontSize="sm" mb={4} textAlign="center">
-                  Scan this QR code with your banking app to complete the payment
+                  {tr(
+                    'Quét mã QR này bằng ứng dụng ngân hàng để hoàn tất thanh toán',
+                    'Scan this QR code with your banking app to complete the payment'
+                  )}
                 </Text>
                 
                 {/* Hiển thị danh sách invoices nếu có */}
                 {paymentQrCode.invoices && paymentQrCode.invoices.length > 0 && (
                   <>
                     <Divider my={4} />
-                    <Text fontWeight="bold" mb={2}>Related Invoices</Text>
+                    <Text fontWeight="bold" mb={2}>{tr('Hóa đơn liên quan', 'Related Invoices')}</Text>
                     <Box width="100%">
                       <Table size="sm" variant="simple">
                         <Thead>
                           <Tr>
-                            <Th>Invoice #</Th>
-                            <Th>Date</Th>
-                            <Th isNumeric>Amount</Th>
-                            <Th>Status</Th>
+                            <Th>{tr('Số hóa đơn', 'Invoice #')}</Th>
+                            <Th>{tr('Ngày', 'Date')}</Th>
+                            <Th isNumeric>{tr('Số tiền', 'Amount')}</Th>
+                            <Th>{tr('Trạng thái', 'Status')}</Th>
                           </Tr>
                         </Thead>
                         <Tbody>
@@ -382,7 +410,7 @@ const ContributionHistoryTable = ({ history = [], onRefresh }) => {
                                   colorScheme={invoice.status === 'PAID' ? 'green' : 
                                     invoice.status === 'UNPAID' ? 'orange' : 'red'}
                                 >
-                                  {invoice.status}
+                                  {translateInvoiceStatus(invoice.status)}
                                 </Badge>
                               </Td>
                             </Tr>
@@ -394,7 +422,7 @@ const ContributionHistoryTable = ({ history = [], onRefresh }) => {
                 )}
               </Flex>
             ) : (
-              <Text textAlign="center">QR code not available</Text>
+              <Text textAlign="center">{tr('Không có mã QR khả dụng', 'QR code not available')}</Text>
             )}
           </ModalBody>
 
@@ -406,7 +434,7 @@ const ContributionHistoryTable = ({ history = [], onRefresh }) => {
               onClick={regenerateQrCode}
               isDisabled={!paymentQrCode?.qrCode || isLoading}
             >
-              Regenerate QR
+              {tr('Tạo lại QR', 'Regenerate QR')}
             </Button>
             <Button
               colorScheme="green"
@@ -415,10 +443,10 @@ const ContributionHistoryTable = ({ history = [], onRefresh }) => {
               onClick={downloadQrCode}
               isDisabled={!paymentQrCode?.qrCode || isLoading}
             >
-              Download QR
+              {tr('Tải QR', 'Download QR')}
             </Button>
             <Button variant='ghost' onClick={onQrClose}>
-              Close
+              {tr('Đóng', 'Close')}
             </Button>
           </ModalFooter>
         </ModalContent>

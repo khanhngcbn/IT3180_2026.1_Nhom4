@@ -39,11 +39,13 @@ import {
   import Card from 'components/card/Card';
   import Menu from 'components/menu/TableMenu';
   import PaymentModal from './PaymentModal';
+  import { useLanguage } from 'contexts/LanguageContext';
   
   const columnHelper = createColumnHelper();
   const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
   
   export default function BillPaymentTable({ tableData, columnsConfig, refreshData }) {
+    const { tr, language } = useLanguage();
     const [sorting, setSorting] = React.useState([]);
     const textColor = useColorModeValue('secondaryGray.900', 'white');
     const borderColor = useColorModeValue('gray.200', 'whiteAlpha.100');
@@ -86,8 +88,8 @@ import {
   
         if (response.status === 200) {
           toast({
-            title: 'Payment Submitted!',
-            description: 'Your payment has been successfully submitted.',
+            title: tr('Đã gửi thanh toán!', 'Payment Submitted!'),
+            description: tr('Thanh toán của bạn đã được gửi thành công.', 'Your payment has been successfully submitted.'),
             status: 'success',
             duration: 2000,
             isClosable: true,
@@ -97,10 +99,10 @@ import {
         }
       } catch (err) {
         console.error('Submit Error:', err);
-        const errorMessage = err.response?.data?.message || 'Error in server, please try later.';
+        const errorMessage = err.response?.data?.message || tr('Lỗi máy chủ, vui lòng thử lại sau.', 'Error in server, please try later.');
         setError([errorMessage]);
         toast({
-          title: 'Payment Failed!',
+          title: tr('Thanh toán thất bại!', 'Payment Failed!'),
           description: errorMessage,
           status: 'error',
           duration: 2000,
@@ -146,12 +148,12 @@ import {
     };
   
     const generateColumns = (columnsConfig) => {
-      const dataColumns = columnsConfig.map(({ Header, accessor }) =>
+      const dataColumns = columnsConfig.map(({ Header, HeaderVi, accessor }) =>
         columnHelper.accessor(accessor, {
           id: accessor,
           header: () => (
             <Text fontSize={{ sm: '10px', lg: '12px' }} color="gray.400">
-              {Header}
+              {language === 'vi' && HeaderVi ? HeaderVi : Header}
             </Text>
           ),
           cell: (info) => {
@@ -160,27 +162,27 @@ import {
               let statusText, icon, iconColor;
               switch (value) {
                 case 'PENDING':
-                  statusText = 'Pending';
+                  statusText = tr('Đang chờ', 'Pending');
                   icon = MdHourglassEmpty;
                   iconColor = 'yellow.500';
                   break;
                 case 'IN_PROGRESS':
-                  statusText = 'In Progress';
+                  statusText = tr('Đang xử lý', 'In Progress');
                   icon = MdAutorenew;
                   iconColor = 'blue.500';
                   break;
                 case 'PAID':
-                  statusText = 'Paid';
+                  statusText = tr('Đã thanh toán', 'Paid');
                   icon = MdCheckCircle;
                   iconColor = 'green.500';
                   break;
                 case 'OVERDUE':
-                  statusText = 'Overdue';
+                  statusText = tr('Quá hạn', 'Overdue');
                   icon = MdCancel;
                   iconColor = 'red.500';
                   break;
                 case 'UNPAID':
-                  statusText = 'Unpaid';
+                  statusText = tr('Chưa thanh toán', 'Unpaid');
                   icon = MdCancel;
                   iconColor = 'red.500';
                   break;
@@ -213,7 +215,7 @@ import {
                 </Text>
               );
             } else if (accessor === 'content') {
-              if (value.length > 300) {
+              if (value && value.length > 300) {
                 return (
                   <Flex align="center" wrap="wrap">
                     <Text color={textColor} fontSize="sm" fontWeight="700" width="100%">
@@ -227,7 +229,7 @@ import {
                           contentDisclosure.onOpen();
                         }}
                       >
-                        View more
+                        {tr('Xem thêm', 'View more')}
                       </Link>
                     </Text>
                   </Flex>
@@ -252,7 +254,7 @@ import {
         id: 'action',
         header: () => (
           <Text fontSize={{ sm: '10px', lg: '12px' }} color="gray.400">
-            ACTION
+            {tr('THAO TÁC', 'ACTION')}
           </Text>
         ),
         cell: (info) => {
@@ -273,7 +275,7 @@ import {
                 onOpen();
               }}
             >
-              Pay
+              {tr('Thanh toán', 'Pay')}
             </Button>
           );
         },
@@ -314,7 +316,7 @@ import {
               lineHeight="100%"
               mr="12px"
             >
-              Your Bills
+              {tr('Hóa đơn của bạn', 'Your Bills')}
             </Text>
           </Flex>
           <Flex align="center">
@@ -325,7 +327,7 @@ import {
               lineHeight="100%"
               mr="12px"
             >
-              Export to
+              {tr('Xuất ra', 'Export to')}
             </Text>
             <Menu />
           </Flex>
@@ -335,7 +337,7 @@ import {
           <>
             <Box px="25px" mb="12px">
               <Input
-                placeholder="Search by bill title..."
+                placeholder={tr('Tìm kiếm hóa đơn...', 'Search by bill title...')}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 size="md"
@@ -398,7 +400,7 @@ import {
                 isDisabled={currentPage === 1}
                 mr={2}
               >
-                Previous
+                {tr('Trước', 'Previous')}
               </Button>
               {[...Array(totalPages)].map((_, index) => (
                 <Button
@@ -417,7 +419,7 @@ import {
                 isDisabled={currentPage === totalPages}
                 ml={2}
               >
-                Next
+                {tr('Sau', 'Next')}
               </Button>
             </Flex>
           </>
@@ -432,7 +434,7 @@ import {
         <Modal isOpen={contentDisclosure.isOpen} onClose={contentDisclosure.onClose} size="2xl">
           <ModalOverlay />
           <ModalContent>
-            <ModalHeader>Full Bill Details</ModalHeader>
+            <ModalHeader>{tr('Chi tiết hóa đơn đầy đủ', 'Full Bill Details')}</ModalHeader>
             <ModalCloseButton />
             <ModalBody>
               <Text>{selectedContent}</Text>
@@ -448,7 +450,7 @@ import {
                 py="5px"
                 onClick={contentDisclosure.onClose}
               >
-                Close
+                {tr('Đóng', 'Close')}
               </Button>
             </ModalFooter>
           </ModalContent>

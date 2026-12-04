@@ -19,8 +19,10 @@ import {
 } from '@chakra-ui/react';
 
 import { createAdminContribution } from '../services/contributionService';
+import { useLanguage } from 'contexts/LanguageContext';
 
 const AddContributionModal = ({ isOpen, onClose, contributionTypes = [], onRefresh }) => {
+  const { tr } = useLanguage();
   const [formData, setFormData] = useState({
     title: '',
     contributionTypeId: '',
@@ -44,8 +46,8 @@ const AddContributionModal = ({ isOpen, onClose, contributionTypes = [], onRefre
   const handleSubmit = async () => {
     if (!formData.title) {
       toast({
-        title: 'Error',
-        description: 'Please enter a contribution title',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Vui lòng nhập tiêu đề khoản đóng góp', 'Please enter a contribution title'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -55,8 +57,8 @@ const AddContributionModal = ({ isOpen, onClose, contributionTypes = [], onRefre
 
     if (!formData.contributionTypeId) {
       toast({
-        title: 'Error',
-        description: 'Please select a contribution type',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Vui lòng chọn loại đóng góp', 'Please select a contribution type'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -66,8 +68,8 @@ const AddContributionModal = ({ isOpen, onClose, contributionTypes = [], onRefre
 
     if (!formData.startDate) {
       toast({
-        title: 'Error',
-        description: 'Start date is required',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Vui lòng chọn ngày bắt đầu', 'Start date is required'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -77,8 +79,8 @@ const AddContributionModal = ({ isOpen, onClose, contributionTypes = [], onRefre
 
     if (!formData.endDate) {
       toast({
-        title: 'Error',
-        description: 'End date is required',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Vui lòng chọn ngày kết thúc', 'End date is required'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -90,8 +92,8 @@ const AddContributionModal = ({ isOpen, onClose, contributionTypes = [], onRefre
     const endDate = new Date(formData.endDate);
     if (endDate <= today) {
       toast({
-        title: 'Error',
-        description: 'End date must be in the future',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Ngày kết thúc phải ở trong tương lai', 'End date must be in the future'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -110,8 +112,8 @@ const AddContributionModal = ({ isOpen, onClose, contributionTypes = [], onRefre
       console.log('Submitting payload:', payload);
       await createAdminContribution(payload);
       toast({
-        title: 'Success',
-        description: 'New contribution created successfully',
+        title: tr('Thành công', 'Success'),
+        description: tr('Tạo khoản đóng góp mới thành công', 'New contribution created successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
@@ -130,8 +132,8 @@ const AddContributionModal = ({ isOpen, onClose, contributionTypes = [], onRefre
       onRefresh();
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Unable to create contribution, please try again later.',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể tạo khoản đóng góp, vui lòng thử lại sau.', 'Unable to create contribution, please try again later.'),
         status: 'error',
         duration: 5000,
         isClosable: true,
@@ -157,14 +159,14 @@ const AddContributionModal = ({ isOpen, onClose, contributionTypes = [], onRefre
     <Modal isOpen={isOpen} onClose={handleClose} size="5xl">
       <ModalOverlay />
       <ModalContent>
-        <ModalHeader>Create New Contribution</ModalHeader>
+        <ModalHeader>{tr('Tạo khoản đóng góp mới', 'Create New Contribution')}</ModalHeader>
         <ModalCloseButton />
         <ModalBody pb={6}>
           <FormControl isRequired mb={4}>
-            <FormLabel fontSize="sm" fontWeight="500">Contribution Title</FormLabel>
+            <FormLabel fontSize="sm" fontWeight="500">{tr('Tiêu đề khoản đóng góp', 'Contribution Title')}</FormLabel>
             <Input
               name="title"
-              placeholder="Enter contribution title"
+              placeholder={tr('Nhập tiêu đề khoản đóng góp', 'Enter contribution title')}
               value={formData.title}
               onChange={handleChange}
               size="lg"
@@ -174,10 +176,10 @@ const AddContributionModal = ({ isOpen, onClose, contributionTypes = [], onRefre
           </FormControl>
 
           <FormControl isRequired mb={4}>
-            <FormLabel fontSize="sm" fontWeight="500">Contribution Type</FormLabel>
+            <FormLabel fontSize="sm" fontWeight="500">{tr('Loại đóng góp', 'Contribution Type')}</FormLabel>
             <Select
               name="contributionTypeId"
-              placeholder="Select contribution type"
+              placeholder={tr('Chọn loại đóng góp', 'Select contribution type')}
               value={formData.contributionTypeId}
               onChange={handleChange}
               size="lg"
@@ -193,10 +195,10 @@ const AddContributionModal = ({ isOpen, onClose, contributionTypes = [], onRefre
           </FormControl>
 
           <FormControl mb={4}>
-            <FormLabel fontSize="sm" fontWeight="500">Description</FormLabel>
+            <FormLabel fontSize="sm" fontWeight="500">{tr('Mô tả', 'Description')}</FormLabel>
             <Textarea
               name="description"
-              placeholder="Enter contribution description"
+              placeholder={tr('Nhập mô tả khoản đóng góp', 'Enter contribution description')}
               value={formData.description}
               onChange={handleChange}
               size="lg"
@@ -206,12 +208,12 @@ const AddContributionModal = ({ isOpen, onClose, contributionTypes = [], onRefre
           </FormControl>
 
           <FormControl mb={4}>
-            <FormLabel fontSize="sm" fontWeight="500">Target Amount (leave empty if unlimited)</FormLabel>
+            <FormLabel fontSize="sm" fontWeight="500">{tr('Số tiền mục tiêu (để trống nếu không giới hạn)', 'Target Amount (leave empty if unlimited)')}</FormLabel>
             <InputGroup size="lg">
               <Input
                 name="targetAmount"
                 type="number"
-                placeholder="Enter target amount"
+                placeholder={tr('Nhập số tiền mục tiêu', 'Enter target amount')}
                 value={formData.targetAmount}
                 onChange={handleChange}
                 fontSize="sm"
@@ -222,7 +224,7 @@ const AddContributionModal = ({ isOpen, onClose, contributionTypes = [], onRefre
           </FormControl>
 
           <FormControl isRequired mb={4}>
-            <FormLabel fontSize="sm" fontWeight="500">Start Date</FormLabel>
+            <FormLabel fontSize="sm" fontWeight="500">{tr('Ngày bắt đầu', 'Start Date')}</FormLabel>
             <Input
               name="startDate"
               type="date"
@@ -235,7 +237,7 @@ const AddContributionModal = ({ isOpen, onClose, contributionTypes = [], onRefre
           </FormControl>
 
           <FormControl isRequired mb={4}>
-            <FormLabel fontSize="sm" fontWeight="500">End Date</FormLabel>
+            <FormLabel fontSize="sm" fontWeight="500">{tr('Ngày kết thúc', 'End Date')}</FormLabel>
             <Input
               name="endDate"
               type="date"
@@ -257,9 +259,9 @@ const AddContributionModal = ({ isOpen, onClose, contributionTypes = [], onRefre
             onClick={handleSubmit}
             isLoading={isLoading}
           >
-            Create
+            {tr('Tạo mới', 'Create')}
           </Button>
-          <Button onClick={handleClose}>Cancel</Button>
+          <Button onClick={handleClose}>{tr('Hủy', 'Cancel')}</Button>
         </ModalFooter>
       </ModalContent>
     </Modal>

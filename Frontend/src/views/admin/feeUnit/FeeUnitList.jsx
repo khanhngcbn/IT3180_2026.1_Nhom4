@@ -36,8 +36,10 @@ import {
   MdEdit,
   MdDelete,
 } from 'react-icons/md';
+import { useLanguage } from 'contexts/LanguageContext';
 
 const FeeUnitList = () => {
+  const { tr } = useLanguage();
   const textColor = useColorModeValue('secondaryGray.900', 'white');
   const borderColor = useColorModeValue('gray.200', 'whiteAlpha.100');
   const toast = useToast();
@@ -78,8 +80,8 @@ const FeeUnitList = () => {
       }
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Unable to fetch fee units',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể tải danh sách đơn giá phí', 'Unable to fetch fee units'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -150,8 +152,8 @@ const FeeUnitList = () => {
         // Update existing fee unit
         await api.put(`/fee-units/${currentFeeUnit.id}`, formData);
         toast({
-          title: 'Success',
-          description: 'Fee unit updated successfully',
+          title: tr('Thành công', 'Success'),
+          description: tr('Cập nhật đơn giá phí thành công', 'Fee unit updated successfully'),
           status: 'success',
           duration: 3000,
           isClosable: true,
@@ -160,8 +162,8 @@ const FeeUnitList = () => {
         // Create new fee unit
         await api.post('/fee-units', formData);
         toast({
-          title: 'Success',
-          description: 'Fee unit created successfully',
+          title: tr('Thành công', 'Success'),
+          description: tr('Tạo đơn giá phí mới thành công', 'Fee unit created successfully'),
           status: 'success',
           duration: 3000,
           isClosable: true,
@@ -171,8 +173,8 @@ const FeeUnitList = () => {
       fetchFeeUnits();
     } catch (error) {
       toast({
-        title: 'Error',
-        description: error.response?.data?.message || 'An error occurred',
+        title: tr('Lỗi', 'Error'),
+        description: error.response?.data?.message || tr('Đã xảy ra lỗi', 'An error occurred'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -186,8 +188,8 @@ const FeeUnitList = () => {
     try {
       await api.delete(`/fee-units/${currentFeeUnit.id}`);
       toast({
-        title: 'Success',
-        description: 'Fee unit deleted successfully',
+        title: tr('Thành công', 'Success'),
+        description: tr('Xóa đơn giá phí thành công', 'Fee unit deleted successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
@@ -196,8 +198,8 @@ const FeeUnitList = () => {
       fetchFeeUnits();
     } catch (error) {
       toast({
-        title: 'Error',
-        description: error.response?.data?.message || 'Unable to delete fee unit',
+        title: tr('Lỗi', 'Error'),
+        description: error.response?.data?.message || tr('Không thể xóa đơn giá phí', 'Unable to delete fee unit'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -206,7 +208,7 @@ const FeeUnitList = () => {
   };
 
   const formatCurrency = (amount) => {
-    return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'VND' }).format(amount);
+    return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
   };
 
   return (
@@ -214,7 +216,7 @@ const FeeUnitList = () => {
       {/* Header */}
       <Flex mb='20px' justify='space-between' align='center'>
         <Text color={textColor} fontSize='2xl' fontWeight='700'>
-          Fee Unit Management
+          {tr('Quản lý đơn giá phí', 'Fee Unit Management')}
         </Text>
         
         <Button
@@ -222,7 +224,7 @@ const FeeUnitList = () => {
           variant='brand'
           onClick={openAddForm}
         >
-          Add New Fee Unit
+          {tr('Thêm đơn giá mới', 'Add New Fee Unit')}
         </Button>
       </Flex>
       
@@ -230,7 +232,7 @@ const FeeUnitList = () => {
       <Card>
         <Flex p='20px' justify='space-between' align='center'>
           <Text color={textColor} fontSize='xl' fontWeight='600'>
-            Fee Units
+            {tr('Danh sách đơn giá phí', 'Fee Units')}
           </Text>
         </Flex>
         
@@ -243,20 +245,20 @@ const FeeUnitList = () => {
             <Table variant='simple'>
               <Thead>
                 <Tr>
-                  <Th>Code</Th>
-                  <Th>Name</Th>
-                  <Th>Price</Th>
-                  <Th>Unit</Th>
-                  <Th>Description</Th>
-                  <Th>Status</Th>
-                  <Th>Actions</Th>
+                  <Th>{tr('Mã', 'Code')}</Th>
+                  <Th>{tr('Tên phí', 'Name')}</Th>
+                  <Th>{tr('Đơn giá', 'Price')}</Th>
+                  <Th>{tr('Đơn vị', 'Unit')}</Th>
+                  <Th>{tr('Mô tả', 'Description')}</Th>
+                  <Th>{tr('Trạng thái', 'Status')}</Th>
+                  <Th>{tr('Thao tác', 'Actions')}</Th>
                 </Tr>
               </Thead>
               <Tbody>
                 {feeUnits.length === 0 ? (
                   <Tr>
                     <Td colSpan={7} textAlign='center' py='20px'>
-                      <Text>No fee units found</Text>
+                      <Text>{tr('Không tìm thấy đơn giá phí nào', 'No fee units found')}</Text>
                     </Td>
                   </Tr>
                 ) : (
@@ -267,13 +269,13 @@ const FeeUnitList = () => {
                       <Td>{formatCurrency(feeUnit.price)}</Td>
                       <Td>{feeUnit.unit}</Td>
                       <Td>{feeUnit.description || '-'}</Td>
-                      <Td>{feeUnit.active ? 'Active' : 'Inactive'}</Td>
+                      <Td>{feeUnit.active ? tr('Đang hoạt động', 'Active') : tr('Ngừng hoạt động', 'Inactive')}</Td>
                       <Td>
                         <Flex>
                           <IconButton
                             icon={<MdEdit />}
                             variant='ghost'
-                            aria-label='Edit'
+                            aria-label={tr('Chỉnh sửa', 'Edit')}
                             mr={2}
                             onClick={() => openEditForm(feeUnit)}
                           />
@@ -281,7 +283,7 @@ const FeeUnitList = () => {
                             icon={<MdDelete />}
                             variant='ghost'
                             colorScheme='red'
-                            aria-label='Delete'
+                            aria-label={tr('Xóa', 'Delete')}
                             onClick={() => openDeleteConfirm(feeUnit)}
                           />
                         </Flex>
@@ -299,79 +301,79 @@ const FeeUnitList = () => {
       <Modal isOpen={isFormOpen} onClose={onFormClose}>
         <ModalOverlay />
         <ModalContent>
-          <ModalHeader>{currentFeeUnit ? 'Edit Fee Unit' : 'Add New Fee Unit'}</ModalHeader>
+          <ModalHeader>{currentFeeUnit ? tr('Chỉnh sửa đơn giá phí', 'Edit Fee Unit') : tr('Thêm đơn giá phí mới', 'Add New Fee Unit')}</ModalHeader>
           <ModalCloseButton />
           <ModalBody pb={6}>
             <FormControl mb={4}>
-              <FormLabel>Code</FormLabel>
+              <FormLabel>{tr('Mã phí', 'Code')}</FormLabel>
               <Input 
                 name="code" 
                 value={formData.code}
                 onChange={handleInputChange}
-                placeholder="Enter fee unit code"
+                placeholder={tr('Nhập mã đơn giá phí', 'Enter fee unit code')}
               />
             </FormControl>
             
             <FormControl mb={4}>
-              <FormLabel>Name</FormLabel>
+              <FormLabel>{tr('Tên phí', 'Name')}</FormLabel>
               <Input 
                 name="name" 
                 value={formData.name}
                 onChange={handleInputChange}
-                placeholder="Enter fee unit name"
+                placeholder={tr('Nhập tên đơn giá phí', 'Enter fee unit name')}
               />
             </FormControl>
             
             <FormControl mb={4}>
-              <FormLabel>Price</FormLabel>
+              <FormLabel>{tr('Đơn giá', 'Price')}</FormLabel>
               <NumberInput min={0}>
                 <NumberInputField 
                   name="price"
                   value={formData.price}
                   onChange={(e) => handleNumberChange('price', Number(e.target.value))}
-                  placeholder="Enter price"
+                  placeholder={tr('Nhập đơn giá', 'Enter price')}
                 />
               </NumberInput>
             </FormControl>
             
             <FormControl mb={4}>
-              <FormLabel>Unit</FormLabel>
+              <FormLabel>{tr('Đơn vị tính', 'Unit')}</FormLabel>
               <Input 
                 name="unit" 
                 value={formData.unit}
                 onChange={handleInputChange}
-                placeholder="Enter unit (e.g., kWh, m³)"
+                placeholder={tr('Nhập đơn vị (VD: kWh, m³)', 'Enter unit (e.g., kWh, m³)')}
               />
             </FormControl>
             
             <FormControl mb={4}>
-              <FormLabel>Description</FormLabel>
+              <FormLabel>{tr('Mô tả', 'Description')}</FormLabel>
               <Input 
                 name="description" 
                 value={formData.description}
                 onChange={handleInputChange}
-                placeholder="Enter description"
+                placeholder={tr('Nhập mô tả', 'Enter description')}
               />
             </FormControl>
             
             <FormControl mb={4}>
-              <FormLabel>Status</FormLabel>
+              <FormLabel>{tr('Trạng thái', 'Status')}</FormLabel>
               <Select 
                 name="active"
                 value={formData.active.toString()}
                 onChange={handleSelectChange}
               >
-                <option value="true">Active</option>
-                <option value="false">Inactive</option>
+                <option value="true">{tr('Đang hoạt động', 'Active')}</option>
+                <option value="false">{tr('Ngừng hoạt động', 'Inactive')}</option>
               </Select>
             </FormControl>
           </ModalBody>
           
           <ModalFooter>
             <Button colorScheme='brand' mr={3} onClick={handleSubmit}>
-              {currentFeeUnit ? 'Update' : 'Save'}
+              {currentFeeUnit ? tr('Cập nhật', 'Update') : tr('Lưu', 'Save')}
             </Button>
-            <Button onClick={onFormClose}>Cancel</Button>
+            <Button onClick={onFormClose}>{tr('Hủy', 'Cancel')}</Button>
           </ModalFooter>
         </ModalContent>
       </Modal>
@@ -380,18 +382,18 @@ const FeeUnitList = () => {
       <Modal isOpen={isDeleteOpen} onClose={onDeleteClose}>
         <ModalOverlay />
         <ModalContent>
-          <ModalHeader>Delete Fee Unit</ModalHeader>
+          <ModalHeader>{tr('Xóa đơn giá phí', 'Delete Fee Unit')}</ModalHeader>
           <ModalCloseButton />
           <ModalBody pb={6}>
-            Are you sure you want to delete this fee unit?<br />
+            {tr('Bạn có chắc chắn muốn xóa đơn giá phí này không?', 'Are you sure you want to delete this fee unit?')}<br />
             <Text fontWeight="bold">{currentFeeUnit?.name}</Text>
           </ModalBody>
           
           <ModalFooter>
             <Button colorScheme='red' mr={3} onClick={handleDelete}>
-              Delete
+              {tr('Xóa', 'Delete')}
             </Button>
-            <Button onClick={onDeleteClose}>Cancel</Button>
+            <Button onClick={onDeleteClose}>{tr('Hủy', 'Cancel')}</Button>
           </ModalFooter>
         </ModalContent>
       </Modal>

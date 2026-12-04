@@ -2,11 +2,22 @@ import { useState } from 'react';
 import { MdDelete, MdCheckCircle, MdEdit, MdVisibility } from 'react-icons/md';
 import { Icon, IconButton, Spinner, Flex, Text, Button, Modal, ModalOverlay, ModalContent, ModalHeader, ModalFooter, ModalBody, ModalCloseButton, useDisclosure } from '@chakra-ui/react';
 import { createColumnHelper } from '@tanstack/react-table';
+import { useLanguage } from 'contexts/LanguageContext';
 
 const columnHelper = createColumnHelper();
 const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
 
+const ActionsHeader = () => {
+  const { tr } = useLanguage();
+  return (
+    <Text fontSize={{ sm: '10px', lg: '12px' }} color="gray.400">
+      {tr('Thao tác', 'Options')}
+    </Text>
+  );
+};
+
 const ActionsCell = ({ row, setData, toast, handleEdit, handleView }) => {
+  const { tr } = useLanguage();
   const [status, setStatus] = useState('idle'); // "idle" | "loading" | "success"
   const [verifyStatus, setVerifyStatus] = useState('idle'); // For verify button
   const { isOpen, onOpen, onClose } = useDisclosure();
@@ -34,18 +45,18 @@ const ActionsCell = ({ row, setData, toast, handleEdit, handleView }) => {
       }, 1000);
 
       toast({
-        title: 'Bill deleted',
-        description: `Bill with ID: ${row.id} has been deleted successfully.`,
+        title: tr('Đã xóa hóa đơn', 'Bill deleted'),
+        description: tr(`Hóa đơn có ID: ${row.id} đã được xóa thành công.`, `Bill with ID: ${row.id} has been deleted successfully.`),
         status: 'success',
         duration: 500,
         isClosable: true,
       });
     } catch (error) {
-      console.error('Error deleting user:', error);
+      console.error('Error deleting bill:', error);
       setStatus('idle');
       toast({
-        title: 'Deletion failed!',
-        description: 'An error occurred while deleting the user.',
+        title: tr('Xóa thất bại!', 'Deletion failed!'),
+        description: tr('Đã xảy ra lỗi khi xóa hóa đơn.', 'An error occurred while deleting the bill.'),
         status: 'error',
         duration: 2000,
         isClosable: true,
@@ -82,8 +93,8 @@ const ActionsCell = ({ row, setData, toast, handleEdit, handleView }) => {
       );
 
       toast({
-        title: 'Payment confirmed',
-        description: `Payment for bill ID: ${row.id} has been confirmed successfully.`,
+        title: tr('Đã xác nhận thanh toán', 'Payment confirmed'),
+        description: tr(`Thanh toán cho hóa đơn ID: ${row.id} đã được xác nhận thành công.`, `Payment for bill ID: ${row.id} has been confirmed successfully.`),
         status: 'success',
         duration: 2000,
         isClosable: true,
@@ -92,8 +103,8 @@ const ActionsCell = ({ row, setData, toast, handleEdit, handleView }) => {
       console.error('Error confirming payment:', error);
       setVerifyStatus('idle');
       toast({
-        title: 'Confirmation failed!',
-        description: 'An error occurred while confirming the payment.',
+        title: tr('Xác nhận thất bại!', 'Confirmation failed!'),
+        description: tr('Đã xảy ra lỗi khi xác nhận thanh toán.', 'An error occurred while confirming the payment.'),
         status: 'error',
         duration: 2000,
         isClosable: true,
@@ -107,21 +118,21 @@ const ActionsCell = ({ row, setData, toast, handleEdit, handleView }) => {
     <>
       <Flex gap={2} alignItems="center">
         <IconButton
-          aria-label="View User"
+          aria-label={tr('Xem hóa đơn', 'View Bill')}
           icon={<Icon as={MdVisibility} w="24px" h="24px" color="black.600" />}
           size="sm"
           variant="ghost"
           onClick={() => handleView(row.id)}
         />
         <IconButton
-          aria-label="Edit User"
+          aria-label={tr('Chỉnh sửa hóa đơn', 'Edit Bill')}
           icon={<Icon as={MdEdit} w="24px" h="24px" color="blue.500" />}
           size="sm"
           variant="ghost"
           onClick={() => handleEdit(row.id)}
         />
         <IconButton
-          aria-label="Delete User"
+          aria-label={tr('Xóa hóa đơn', 'Delete Bill')}
           icon={
             status === 'loading' ? (
               <Spinner size="sm" color="red.500" />
@@ -148,7 +159,7 @@ const ActionsCell = ({ row, setData, toast, handleEdit, handleView }) => {
             onClick={onOpen}
             isLoading={verifyStatus === 'loading'}
           >
-            Verify
+            {tr('Xác nhận', 'Verify')}
           </Button>
         ) : (
           <Button             fontSize="sm"
@@ -157,7 +168,7 @@ const ActionsCell = ({ row, setData, toast, handleEdit, handleView }) => {
           px="15px"
           py="5px" colorScheme="green" 
  isDisabled>
-            Verified
+            {tr('Đã xác nhận', 'Verified')}
           </Button>
         )}
       </Flex>
@@ -165,17 +176,17 @@ const ActionsCell = ({ row, setData, toast, handleEdit, handleView }) => {
       <Modal isOpen={isOpen} onClose={onClose}>
         <ModalOverlay />
         <ModalContent>
-          <ModalHeader>Confirm Payment</ModalHeader>
+          <ModalHeader>{tr('Xác nhận thanh toán', 'Confirm Payment')}</ModalHeader>
           <ModalCloseButton />
           <ModalBody>
-            <Text>Do you want to confirm payment for this bill?</Text>
+            <Text>{tr('Bạn có muốn xác nhận thanh toán cho hóa đơn này không?', 'Do you want to confirm payment for this bill?')}</Text>
           </ModalBody>
           <ModalFooter>
             <Button variant="ghost" onClick={onClose} mr={3}>
-              Cancel
+              {tr('Hủy', 'Cancel')}
             </Button>
             <Button colorScheme="green" onClick={handleVerify} isLoading={verifyStatus === 'loading'}>
-              Confirm
+              {tr('Xác nhận', 'Confirm')}
             </Button>
           </ModalFooter>
         </ModalContent>
@@ -188,11 +199,7 @@ const columnsBillIcon = ({ setData, toast, handleEdit, handleView }) => {
   return [
     columnHelper.display({
       id: 'actions',
-      header: () => (
-        <Text fontSize={{ sm: '10px', lg: '12px' }} color="gray.400">
-          Options
-        </Text>
-      ),
+      header: () => <ActionsHeader />,
       cell: (info) => (
         <ActionsCell
           row={info.row.original}

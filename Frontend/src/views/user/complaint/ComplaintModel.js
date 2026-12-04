@@ -18,8 +18,10 @@ import {
   } from '@chakra-ui/react';
   import { useState, useEffect } from 'react';
   import { WarningIcon } from '@chakra-ui/icons';
+  import { useLanguage } from 'contexts/LanguageContext';
   
   const ComplaintModal = ({ isOpen, onClose, mode, complaintData, onSubmit, error }) => {
+    const { tr } = useLanguage();
     const brandStars = useColorModeValue('brand.500', 'brand.400');
     const textColor = useColorModeValue('secondaryGray.900', 'white');
     const [formData, setFormData] = useState({
@@ -47,16 +49,14 @@ import {
   
     return (
       <Modal isOpen={isOpen} onClose={onClose} size="5xl">
-        <
-  
-  ModalOverlay />
+        <ModalOverlay />
         <ModalContent>
           <ModalHeader>
             {mode === 'create'
-              ? 'Create Complaint'
+              ? tr('Tạo khiếu nại', 'Create Complaint')
               : mode === 'edit'
-                ? 'Edit Complaint'
-                : 'Complaint Details'}
+                ? tr('Chỉnh sửa khiếu nại', 'Edit Complaint')
+                : tr('Chi tiết khiếu nại', 'Complaint Details')}
           </ModalHeader>
           <ModalCloseButton />
           <ModalBody>
@@ -71,7 +71,7 @@ import {
                     color={textColor}
                     mb="8px"
                   >
-                    Title<Text color={brandStars}>*</Text>
+                    {tr('Tiêu đề', 'Title')}<Text color={brandStars}>*</Text>
                   </FormLabel>
                   <Input
                     type="text"
@@ -96,7 +96,7 @@ import {
                     color={textColor}
                     mb="8px"
                   >
-                    Type<Text color={brandStars}>*</Text>
+                    {tr('Loại', 'Type')}<Text color={brandStars}>*</Text>
                   </FormLabel>
                   <Select
                     name="type"
@@ -111,11 +111,11 @@ import {
                     onChange={handleChange}
                     isReadOnly={mode === 'view'}
                   >
-                    <option value="Security">Security</option>
-                    <option value="Technical">Technical</option>
-                    <option value="Noise-Order">Noise-Order</option>
-                    <option value="Resident Rights">Resident Rights</option>
-                    <option value="Other">Other</option>
+                    <option value="Security">{tr('An ninh', 'Security')}</option>
+                    <option value="Technical">{tr('Kỹ thuật', 'Technical')}</option>
+                    <option value="Noise-Order">{tr('Tiếng ồn - Trật tự', 'Noise-Order')}</option>
+                    <option value="Resident Rights">{tr('Quyền lợi cư dân', 'Resident Rights')}</option>
+                    <option value="Other">{tr('Khác', 'Other')}</option>
                   </Select>
                 </FormControl>
               </Box>
@@ -130,7 +130,7 @@ import {
                     color={textColor}
                     mb="8px"
                   >
-                    Content<Text color={brandStars}>*</Text>
+                    {tr('Nội dung', 'Content')}<Text color={brandStars}>*</Text>
                   </FormLabel>
                   <Input
                     type="text"
@@ -181,7 +181,7 @@ import {
                 py="5px"
                 onClick={() => onSubmit(formData)}
               >
-                Save
+                {tr('Lưu', 'Save')}
               </Button>
             )}
             <Button
@@ -194,7 +194,7 @@ import {
               py="5px"
               onClick={onClose}
             >
-              Close
+              {tr('Đóng', 'Close')}
             </Button>
           </ModalFooter>
         </ModalContent>

@@ -52,6 +52,7 @@ import illustration from 'assets/img/auth/auth.png';
 import { FcGoogle } from 'react-icons/fc';
 import { MdOutlineRemoveRedEye } from 'react-icons/md';
 import { RiEyeCloseLine } from 'react-icons/ri';
+import { useLanguage } from 'contexts/LanguageContext';
 
 const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
 
@@ -59,6 +60,7 @@ function SignUp() {
   // Chakra color mode
   const navigate = useNavigate(); // 🔹 Phải khai báo useNavigate() ở đây
   const toast = useToast(); // 🔹 Hook để hiển thị thông báo
+  const { tr } = useLanguage();
   const textColor = useColorModeValue('navy.700', 'white');
   const textColorSecondary = 'gray.400';
   const textColorDetails = useColorModeValue('navy.700', 'secondaryGray.600');
@@ -93,7 +95,7 @@ function SignUp() {
   
     // Kiểm tra name và password có giá trị không
     if (!name.trim() || !password.trim()) {
-      setError(['Username and password must not be empty.']);
+      setError([tr('Tên đăng nhập và mật khẩu không được để trống.', 'Username and password must not be empty.')]);
       return;
     }
   
@@ -137,8 +139,8 @@ function SignUp() {
           credentials: 'include', // Đảm bảo session được gửi đi
       });
       toast({
-        title: 'Registration Successful!',
-        description: 'Sending OTP...',
+        title: tr('Đăng ký thành công!', 'Registration Successful!'),
+        description: tr('Đang gửi mã OTP...', 'Sending OTP...'),
         status: 'success',
         duration: 4000,
         isClosable: true,
@@ -148,7 +150,9 @@ function SignUp() {
       const resendData = await resendResponse.json();
       console.log('Resend OTP Response:', resendData);
   
+        const savedLang = localStorage.getItem('app_language');
         localStorage.clear();
+        if (savedLang) localStorage.setItem('app_language', savedLang);
         setTimeout(() => {
           navigate('/auth/verify');
         }, 2000);
@@ -158,7 +162,7 @@ function SignUp() {
         const errorMessages =
         rawData && typeof rawData === 'object' && rawData.errors
           ? Object.values(rawData.errors) // Extract all error messages
-          : ['Verification failed'];
+          : [tr('Xác thực thất bại', 'Verification failed')];
           setError(errorMessages); // Store errors as an array for UI mapping
           return; // Exit without throwing to avoid duplicate error logs
       }
@@ -166,11 +170,11 @@ function SignUp() {
     } catch (err) {
       console.error('Fetch Error:', err);
     
-      let errorMessage = 'Error in server, please try later.';
+      let errorMessage = tr('Lỗi máy chủ, vui lòng thử lại sau.', 'Error in server, please try later.');
     
       // Kiểm tra lỗi do kết nối không thành công
       if (err.message.includes('Failed to fetch') || err.message.includes('NetworkError')) {
-        errorMessage = 'Error in server, please try later.';
+        errorMessage = tr('Lỗi máy chủ, vui lòng thử lại sau.', 'Error in server, please try later.');
       } else {
         errorMessage = err.message;
       }
@@ -201,7 +205,7 @@ function SignUp() {
       >
         <Box me="auto">
           <Heading color={textColor} fontSize="36px" mb="10px">
-            Sign Up
+            {tr('Đăng ký', 'Sign Up')}
           </Heading>
           <Text
             mb="36px"
@@ -210,7 +214,7 @@ function SignUp() {
             fontWeight="400"
             fontSize="md"
           >
-            Enter your information to sign up!
+            {tr('Nhập thông tin của bạn để đăng ký tài khoản!', 'Enter your information to sign up!')}
           </Text>
         </Box>
         <Flex
@@ -239,12 +243,12 @@ function SignUp() {
             _focus={googleActive}
           >
             <Icon as={FcGoogle} w="20px" h="20px" me="10px" />
-            Sign Up with Google
+            {tr('Đăng ký với Google', 'Sign Up with Google')}
           </Button>
           <Flex align="center" mb="25px">
             <HSeparator />
             <Text color="gray.400" mx="14px">
-              or
+              {tr('hoặc', 'or')}
             </Text>
             <HSeparator />
           </Flex>
@@ -259,7 +263,7 @@ function SignUp() {
                   color={textColor}
                   mb="8px"
                 >
-                  Username<Text color={brandStars}>*</Text>
+                  {tr('Tên đăng nhập', 'Username')}<Text color={brandStars}>*</Text>
                 </FormLabel>
                 <Input
                   isRequired={true}
@@ -267,7 +271,7 @@ function SignUp() {
                   fontSize="sm"
                   ms={{ base: '0px', md: '0px' }}
                   type="email"
-                  placeholder="username"
+                  placeholder={tr('Tên đăng nhập', 'username')}
                   mb="24px"
                   fontWeight="500"
                   size="lg"
@@ -281,13 +285,13 @@ function SignUp() {
                   color={textColor}
                   display="flex"
                 >
-                  Password<Text color={brandStars}>*</Text>
+                  {tr('Mật khẩu', 'Password')}<Text color={brandStars}>*</Text>
                 </FormLabel>
                 <InputGroup size="md">
                   <Input
                     isRequired={true}
                     fontSize="sm"
-                    placeholder="Min. 8 characters"
+                    placeholder={tr('Tối thiểu 8 ký tự', 'Min. 8 characters')}
                     mb="24px"
                     size="lg"
                     type={show ? 'text' : 'password'}
@@ -339,7 +343,7 @@ function SignUp() {
                   color={textColor}
                   mb="8px"
                 >
-                  Phone<Text color={brandStars}>*</Text>
+                  {tr('Số điện thoại', 'Phone')}<Text color={brandStars}>*</Text>
                 </FormLabel>
                 <Input
                   isRequired={true}
@@ -361,7 +365,7 @@ function SignUp() {
                       me="10px"
                     />
                     <Text fontSize="sm" color={textColor}>
-                      I agree to the{' '}
+                      {tr('Tôi đồng ý với ', 'I agree to the ')}
                       <Text
                         as="span"
                         fontWeight="bold"
@@ -372,7 +376,7 @@ function SignUp() {
                           console.log('Clicked Terms and Conditions')
                         }
                       >
-                        Terms and Conditions
+                        {tr('Điều khoản và Điều kiện', 'Terms and Conditions')}
                       </Text>
                     </Text>
                   </FormControl>
@@ -386,7 +390,7 @@ function SignUp() {
                   mb="24px"
                   onClick={handleSignUp}
                 >
-                  Sign Up
+                  {tr('Đăng ký', 'Sign Up')}
                 </Button>
               </FormControl>
             </Box>
@@ -401,7 +405,7 @@ function SignUp() {
                   color={textColor}
                   mb="8px"
                 >
-                  Full name<Text color={brandStars}>*</Text>
+                  {tr('Họ và tên', 'Full name')}<Text color={brandStars}>*</Text>
                 </FormLabel>
                 <Input
                   isRequired={true}
@@ -425,7 +429,7 @@ function SignUp() {
                   color={textColor}
                   mb="8px"
                 >
-                  Age<Text color={brandStars}>*</Text>
+                  {tr('Tuổi', 'Age')}<Text color={brandStars}>*</Text>
                 </FormLabel>
                 <Input
                   isRequired={true}
@@ -448,22 +452,22 @@ function SignUp() {
                   color={textColor}
                   mb="8px"
                 >
-                  Gender<Text color={brandStars}>*</Text>
+                  {tr('Giới tính', 'Gender')}<Text color={brandStars}>*</Text>
                 </FormLabel>
                 <Select
                   isRequired={true}
                   variant="auth"
                   fontSize="sm"
                   ms={{ base: '0px', md: '0px' }}
-                  placeholder="Select Gender"
+                  placeholder={tr('Chọn giới tính', 'Select Gender')}
                   mb="24px"
                   fontWeight="500"
                   size="lg"
                   value={gender} // Thêm dòng này để liên kết state với input
                   onChange={(e) => setGender(e.target.value)}
                 >
-                  <option value="male">Male</option>
-                  <option value="female">Female</option>
+                  <option value="male">{tr('Nam', 'Male')}</option>
+                  <option value="female">{tr('Nữ', 'Female')}</option>
                 </Select>
 {error && (
   <Box ms="4px" mb="8px">

@@ -7,10 +7,12 @@ import {useEffect, useState} from "react";
 import { useToast } from '@chakra-ui/react';
 import Information from "views/admin/profile/components/Information";
 import ChangePassModal from "./ChangePassModal";
+import { useLanguage } from "contexts/LanguageContext";
 const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
 // Assets
 export default function GeneralInformation(props) {
   const { ...rest } = props;
+  const { tr } = useLanguage();
   const toast = useToast(); // 🔹 Hook để hiển thị thông báo
   const [error, setError] = React.useState('');
   const [mode, setMode] = React.useState('');
@@ -62,7 +64,7 @@ export default function GeneralInformation(props) {
           // Lấy token từ local storage
     const token = localStorage.getItem("token");
     if (!token) {
-      setError(["No authentication token found"]);
+      setError([tr("Không tìm thấy mã xác thực", "No authentication token found")]);
       return;
     }
       // Gửi yêu cầu GET để lấy userId
@@ -100,7 +102,11 @@ export default function GeneralInformation(props) {
       
         // Kiểm tra nếu request không thành công
         if (!responsePost.ok) {
-          setError(responseData.error || "Có lỗi xảy ra!");
+          setError(
+            Array.isArray(responseData.error)
+              ? responseData.error
+              : [responseData.error || tr("Có lỗi xảy ra!", "An error occurred!")]
+          );
           return;
         }
         onClose();
@@ -108,18 +114,18 @@ export default function GeneralInformation(props) {
         // Xử lý khi đổi mật khẩu thành công
         console.log("Password changed successfully:", responseData.message);
         toast({
-          title: 'Changing Password Successful!',
+          title: tr('Đổi mật khẩu thành công!', 'Password Changed Successfully!'),
           status: 'success',
           duration: 4000,
           isClosable: true,
       });
       } catch (error) {
         console.error("Lỗi khi gọi API:", error);
-        setError("Lỗi kết nối đến server!");
+        setError([tr("Lỗi kết nối đến máy chủ!", "Server connection error!")]);
       }
     } catch (error) {
       console.error("Error in handleSubmit:", error);
-      setError(["An unexpected error occurred"]);
+      setError([tr("Đã xảy ra lỗi không mong muốn", "An unexpected error occurred")]);
     }
   };
   
@@ -140,16 +146,16 @@ export default function GeneralInformation(props) {
         fontSize='2xl'
         mt='10px'
         mb='4px'>
-        Your Information
+        {tr("Thông tin của bạn", "Your Information")}
       </Text>
       <Text color={textColorSecondary} fontSize='md' me='26px' mb='40px'>
-        From SE04 Team
+        {tr("Từ nhóm SE04", "From SE04 Team")}
       </Text>
       <SimpleGrid columns='2' gap='20px'>
-          <Information boxShadow={cardShadow} title='Full Name' value={user?.fullName || 'N/A'} />
-          <Information boxShadow={cardShadow} title='Email' value={user?.email || 'N/A'} />
-          <Information boxShadow={cardShadow} title='Phone' value={user?.phone || 'N/A'} />
-          <Information boxShadow={cardShadow} title='Age' value={user?.age || 'N/A'} />
+          <Information boxShadow={cardShadow} title={tr('Họ và tên', 'Full Name')} value={user?.fullName || 'N/A'} />
+          <Information boxShadow={cardShadow} title={tr('Email', 'Email')} value={user?.email || 'N/A'} />
+          <Information boxShadow={cardShadow} title={tr('Số điện thoại', 'Phone')} value={user?.phone || 'N/A'} />
+          <Information boxShadow={cardShadow} title={tr('Tuổi', 'Age')} value={user?.age || 'N/A'} />
           <Button
                   variant="darkBrand"
                   color="white"
@@ -163,7 +169,7 @@ export default function GeneralInformation(props) {
                     setMode('create');
                   }}
                 >
-                  Change password
+                  {tr("Đổi mật khẩu", "Change password")}
                 </Button>
       </SimpleGrid>
               <ChangePassModal

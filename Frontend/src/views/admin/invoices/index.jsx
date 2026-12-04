@@ -59,8 +59,10 @@ import {
   MdAdd,
   MdAddCircleOutline,
 } from 'react-icons/md';
+import { useLanguage } from 'contexts/LanguageContext';
 
 const InvoicesAdmin = () => {
+  const { tr, language } = useLanguage();
   const textColor = useColorModeValue('secondaryGray.900', 'white');
   const borderColor = useColorModeValue('gray.200', 'whiteAlpha.100');
   const brandColor = useColorModeValue('brand.500', 'brand.400');
@@ -109,8 +111,8 @@ const InvoicesAdmin = () => {
       setInvoices(response.data);
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Unable to fetch invoices list',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể tải danh sách hóa đơn', 'Unable to fetch invoices list'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -171,8 +173,8 @@ const InvoicesAdmin = () => {
       setInvoices(response.data);
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Unable to filter invoices',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể lọc danh sách hóa đơn', 'Unable to filter invoices'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -188,16 +190,16 @@ const InvoicesAdmin = () => {
       await api.delete(`/invoices/${id}`);
       fetchInvoices();
       toast({
-        title: 'Success',
-        description: 'Invoice deleted successfully',
+        title: tr('Thành công', 'Success'),
+        description: tr('Xóa hóa đơn thành công', 'Invoice deleted successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
       });
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Unable to delete invoice',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể xóa hóa đơn', 'Unable to delete invoice'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -214,16 +216,19 @@ const InvoicesAdmin = () => {
       setSelectedInvoices([]);
       fetchInvoices();
       toast({
-        title: 'Success',
-        description: `Deleted ${selectedInvoices.length} invoices`,
+        title: tr('Thành công', 'Success'),
+        description: tr(
+          `Đã xóa ${selectedInvoices.length} hóa đơn`,
+          `Deleted ${selectedInvoices.length} invoices`
+        ),
         status: 'success',
         duration: 3000,
         isClosable: true,
       });
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Unable to delete invoices',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể xóa các hóa đơn đã chọn', 'Unable to delete invoices'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -237,16 +242,16 @@ const InvoicesAdmin = () => {
       await api.post(`/invoices/${id}/mark-paid`);
       fetchInvoices();
       toast({
-        title: 'Success',
-        description: 'Invoice marked as paid',
+        title: tr('Thành công', 'Success'),
+        description: tr('Đã đánh dấu hóa đơn đã thanh toán', 'Invoice marked as paid'),
         status: 'success',
         duration: 3000,
         isClosable: true,
       });
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Unable to mark invoice as paid',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể đánh dấu hóa đơn đã thanh toán', 'Unable to mark invoice as paid'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -263,16 +268,19 @@ const InvoicesAdmin = () => {
       setSelectedInvoices([]);
       fetchInvoices();
       toast({
-        title: 'Success',
-        description: `Marked ${selectedInvoices.length} invoices as paid`,
+        title: tr('Thành công', 'Success'),
+        description: tr(
+          `Đã đánh dấu ${selectedInvoices.length} hóa đơn là đã thanh toán`,
+          `Marked ${selectedInvoices.length} invoices as paid`
+        ),
         status: 'success',
         duration: 3000,
         isClosable: true,
       });
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Unable to mark invoices as paid',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể đánh dấu các hóa đơn đã chọn là đã thanh toán', 'Unable to mark invoices as paid'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -330,16 +338,16 @@ const InvoicesAdmin = () => {
       document.body.removeChild(link);
       
       toast({
-        title: 'Success',
-        description: 'Invoices exported to Excel successfully',
+        title: tr('Thành công', 'Success'),
+        description: tr('Xuất danh sách hóa đơn ra Excel thành công', 'Invoices exported to Excel successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
       });
     } catch (error) {
       toast({
-        title: 'Export Error',
-        description: 'Unable to export to Excel: ' + error.message,
+        title: tr('Lỗi xuất file', 'Export Error'),
+        description: tr('Không thể xuất ra Excel: ', 'Unable to export to Excel: ') + error.message,
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -434,8 +442,10 @@ const InvoicesAdmin = () => {
       }
       
       toast({
-        title: 'Success',
-        description: type === 'VIEW' ? 'Invoice opened successfully' : 'Invoice downloaded successfully',
+        title: tr('Thành công', 'Success'),
+        description: type === 'VIEW'
+          ? tr('Mở hóa đơn thành công', 'Invoice opened successfully')
+          : tr('Tải hóa đơn thành công', 'Invoice downloaded successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
@@ -443,8 +453,10 @@ const InvoicesAdmin = () => {
     } catch (error) {
       console.error('Error handling invoice:', error);
       toast({
-        title: 'Error',
-        description: `Failed to ${type === 'VIEW' ? 'view' : 'download'} invoice: ${error.message}`,
+        title: tr('Lỗi', 'Error'),
+        description: type === 'VIEW'
+          ? tr(`Không thể xem hóa đơn: ${error.message}`, `Failed to view invoice: ${error.message}`)
+          : tr(`Không thể tải hóa đơn: ${error.message}`, `Failed to download invoice: ${error.message}`),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -462,8 +474,8 @@ const InvoicesAdmin = () => {
       onDetailOpen();
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Unable to load invoice details',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể tải chi tiết hóa đơn', 'Unable to load invoice details'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -499,8 +511,8 @@ const InvoicesAdmin = () => {
       onCreateOpen();
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Unable to load form data',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể tải dữ liệu biểu mẫu', 'Unable to load form data'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -526,8 +538,8 @@ const InvoicesAdmin = () => {
         }
       } catch (error) {
         toast({
-          title: 'Error',
-          description: 'Unable to load unpaid bills',
+          title: tr('Lỗi', 'Error'),
+          description: tr('Không thể tải các khoản thu chưa thanh toán', 'Unable to load unpaid bills'),
           status: 'error',
           duration: 3000,
           isClosable: true,
@@ -556,8 +568,8 @@ const InvoicesAdmin = () => {
   const createInvoice = async () => {
     if (!selectedApartment) {
       toast({
-        title: 'Warning',
-        description: 'Please select an apartment',
+        title: tr('Cảnh báo', 'Warning'),
+        description: tr('Vui lòng chọn căn hộ', 'Please select an apartment'),
         status: 'warning',
         duration: 3000,
         isClosable: true,
@@ -567,8 +579,8 @@ const InvoicesAdmin = () => {
 
     if (selectedBills.length === 0) {
       toast({
-        title: 'Warning',
-        description: 'Please select at least one bill',
+        title: tr('Cảnh báo', 'Warning'),
+        description: tr('Vui lòng chọn ít nhất một khoản thu', 'Please select at least one bill'),
         status: 'warning',
         duration: 3000,
         isClosable: true,
@@ -582,8 +594,8 @@ const InvoicesAdmin = () => {
       });
       
       toast({
-        title: 'Success',
-        description: 'Invoice created successfully',
+        title: tr('Thành công', 'Success'),
+        description: tr('Tạo hóa đơn thành công', 'Invoice created successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
@@ -599,8 +611,8 @@ const InvoicesAdmin = () => {
       setSelectedBills([]);
     } catch (error) {
       toast({
-        title: 'Error',
-        description: error.response?.data || 'Unable to create invoice',
+        title: tr('Lỗi', 'Error'),
+        description: error.response?.data || tr('Không thể tạo hóa đơn', 'Unable to create invoice'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -611,8 +623,8 @@ const InvoicesAdmin = () => {
   const createInvoiceFromAllUnpaid = async () => {
     if (!selectedApartment) {
       toast({
-        title: 'Warning',
-        description: 'Please select an apartment',
+        title: tr('Cảnh báo', 'Warning'),
+        description: tr('Vui lòng chọn căn hộ', 'Please select an apartment'),
         status: 'warning',
         duration: 3000,
         isClosable: true,
@@ -622,8 +634,8 @@ const InvoicesAdmin = () => {
 
     if (unpaidBills.length === 0) {
       toast({
-        title: 'Warning',
-        description: 'There are no unpaid bills',
+        title: tr('Cảnh báo', 'Warning'),
+        description: tr('Không có khoản thu chưa thanh toán nào', 'There are no unpaid bills'),
         status: 'warning',
         duration: 3000,
         isClosable: true,
@@ -637,8 +649,8 @@ const InvoicesAdmin = () => {
       });
       
       toast({
-        title: 'Success',
-        description: 'Invoice created successfully',
+        title: tr('Thành công', 'Success'),
+        description: tr('Tạo hóa đơn thành công', 'Invoice created successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
@@ -654,8 +666,8 @@ const InvoicesAdmin = () => {
       setSelectedBills([]);
     } catch (error) {
       toast({
-        title: 'Error',
-        description: error.response?.data || 'Unable to create invoice',
+        title: tr('Lỗi', 'Error'),
+        description: error.response?.data || tr('Không thể tạo hóa đơn', 'Unable to create invoice'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -665,14 +677,14 @@ const InvoicesAdmin = () => {
 
   // Format currency
   const formatCurrency = (amount) => {
-    return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'VND' }).format(amount);
+    return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
   };
 
   // Format date
   const formatDate = (dateString) => {
     if (!dateString) return '';
     const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', { 
+    return date.toLocaleDateString(language === 'vi' ? 'vi-VN' : 'en-US', { 
       year: 'numeric', 
       month: 'short', 
       day: 'numeric' 
@@ -696,13 +708,13 @@ const InvoicesAdmin = () => {
   const getStatusText = (status) => {
     switch (status) {
       case 'PAID':
-        return 'Paid';
+        return tr('Đã thanh toán', 'Paid');
       case 'UNPAID':
-        return 'Unpaid';
+        return tr('Chưa thanh toán', 'Unpaid');
       case 'FAILED':
-        return 'Failed';
+        return tr('Thất bại', 'Failed');
       case 'REFUNDED':
-        return 'Refunded';
+        return tr('Đã hoàn tiền', 'Refunded');
       default:
         return status;
     }
@@ -718,7 +730,7 @@ const InvoicesAdmin = () => {
       {/* Header */}
       <Flex mb='20px' justify='space-between' align='center'>
         <Text color={textColor} fontSize='2xl' fontWeight='700'>
-          Invoice Management
+          {tr('Quản lý hóa đơn', 'Invoice Management')}
         </Text>
         
         <Flex>
@@ -729,7 +741,7 @@ const InvoicesAdmin = () => {
             mr='10px'
             onClick={toggleFilters}
           >
-            Filters
+            {tr('Bộ lọc', 'Filters')}
           </Button>
           <Button
             leftIcon={<MdAddCircleOutline />}
@@ -738,7 +750,7 @@ const InvoicesAdmin = () => {
             mr='10px'
             onClick={openCreateInvoice}
           >
-            Create Invoice
+            {tr('Tạo hóa đơn', 'Create Invoice')}
           </Button>
           <Button
             leftIcon={<MdFileDownload />}
@@ -746,7 +758,7 @@ const InvoicesAdmin = () => {
             onClick={exportToExcel}
             isLoading={isLoading}
           >
-            Export to Excel
+            {tr('Xuất ra Excel', 'Export to Excel')}
           </Button>
         </Flex>
       </Flex>
@@ -756,56 +768,56 @@ const InvoicesAdmin = () => {
         <Card mb='20px'>
           <Flex p='20px' direction='column'>
             <Text color={textColor} fontSize='xl' fontWeight='600' mb='20px'>
-              Filters
+              {tr('Bộ lọc', 'Filters')}
             </Text>
             
             <SimpleGrid columns={{ base: 1, md: 2, xl: 4 }} spacing='20px'>
               <FormControl>
-                <FormLabel>Invoice Number</FormLabel>
+                <FormLabel>{tr('Mã hóa đơn', 'Invoice Number')}</FormLabel>
                 <Input 
-                  placeholder='Enter invoice number' 
+                  placeholder={tr('Nhập mã hóa đơn', 'Enter invoice number')} 
                   value={filterParams.invoiceNumber}
                   onChange={(e) => setFilterParams({...filterParams, invoiceNumber: e.target.value})}
                 />
               </FormControl>
               
               <FormControl>
-                <FormLabel>Apartment</FormLabel>
+                <FormLabel>{tr('Căn hộ', 'Apartment')}</FormLabel>
                 <Input 
-                  placeholder='Enter apartment number' 
+                  placeholder={tr('Nhập số căn hộ', 'Enter apartment number')} 
                   value={filterParams.apartmentNumber}
                   onChange={(e) => setFilterParams({...filterParams, apartmentNumber: e.target.value})}
                 />
               </FormControl>
               
               <FormControl>
-                <FormLabel>Resident Name</FormLabel>
+                <FormLabel>{tr('Tên cư dân', 'Resident Name')}</FormLabel>
                 <Input 
-                  placeholder='Enter resident name' 
+                  placeholder={tr('Nhập tên cư dân', 'Enter resident name')} 
                   value={filterParams.residentName}
                   onChange={(e) => setFilterParams({...filterParams, residentName: e.target.value})}
                 />
               </FormControl>
               
               <FormControl>
-                <FormLabel>Status</FormLabel>
+                <FormLabel>{tr('Trạng thái', 'Status')}</FormLabel>
                 <Select 
-                  placeholder='All' 
+                  placeholder={tr('Tất cả', 'All')} 
                   value={filterParams.status}
                   onChange={(e) => setFilterParams({...filterParams, status: e.target.value})}
                 >
-                  <option value="UNPAID">Unpaid</option>
-                  <option value="PAID">Paid</option>
-                  <option value="FAILED">Failed</option>
-                  <option value="REFUNDED">Refunded</option>
+                  <option value="UNPAID">{tr('Chưa thanh toán', 'Unpaid')}</option>
+                  <option value="PAID">{tr('Đã thanh toán', 'Paid')}</option>
+                  <option value="FAILED">{tr('Thất bại', 'Failed')}</option>
+                  <option value="REFUNDED">{tr('Đã hoàn tiền', 'Refunded')}</option>
                 </Select>
               </FormControl>
               
               <FormControl>
-                <FormLabel>Min Amount</FormLabel>
+                <FormLabel>{tr('Số tiền tối thiểu', 'Min Amount')}</FormLabel>
                 <NumberInput min={0}>
                   <NumberInputField 
-                    placeholder='Enter minimum amount'
+                    placeholder={tr('Nhập số tiền tối thiểu', 'Enter minimum amount')}
                     value={filterParams.minAmount || ''}
                     onChange={(e) => setFilterParams({...filterParams, minAmount: e.target.value ? Number(e.target.value) : null})}
                   />
@@ -813,10 +825,10 @@ const InvoicesAdmin = () => {
               </FormControl>
               
               <FormControl>
-                <FormLabel>Max Amount</FormLabel>
+                <FormLabel>{tr('Số tiền tối đa', 'Max Amount')}</FormLabel>
                 <NumberInput min={0}>
                   <NumberInputField 
-                    placeholder='Enter maximum amount'
+                    placeholder={tr('Nhập số tiền tối đa', 'Enter maximum amount')}
                     value={filterParams.maxAmount || ''}
                     onChange={(e) => setFilterParams({...filterParams, maxAmount: e.target.value ? Number(e.target.value) : null})}
                   />
@@ -824,7 +836,7 @@ const InvoicesAdmin = () => {
               </FormControl>
               
               <FormControl>
-                <FormLabel>From Date</FormLabel>
+                <FormLabel>{tr('Từ ngày', 'From Date')}</FormLabel>
                 <Input 
                   placeholder='YYYY-MM-DD'
                   type='date'
@@ -834,7 +846,7 @@ const InvoicesAdmin = () => {
               </FormControl>
               
               <FormControl>
-                <FormLabel>To Date</FormLabel>
+                <FormLabel>{tr('Đến ngày', 'To Date')}</FormLabel>
                 <Input
                   placeholder='YYYY-MM-DD'
                   type='date'
@@ -864,13 +876,13 @@ const InvoicesAdmin = () => {
                   fetchInvoices();
                 }}
               >
-                Reset
+                {tr('Đặt lại', 'Reset')}
               </Button>
               <Button 
                 colorScheme='brand'
                 onClick={filterInvoices}
               >
-                Apply Filters
+                {tr('Áp dụng bộ lọc', 'Apply Filters')}
               </Button>
             </Flex>
           </Flex>
@@ -881,7 +893,7 @@ const InvoicesAdmin = () => {
       <Card>
         <Flex p='20px' justify='space-between' align='center'>
           <Text color={textColor} fontSize='xl' fontWeight='600'>
-            Invoices
+            {tr('Danh sách hóa đơn', 'Invoices')}
           </Text>
           
           {selectedInvoices.length > 0 && (
@@ -894,7 +906,7 @@ const InvoicesAdmin = () => {
                 mr='10px'
                 onClick={deleteSelectedInvoices}
               >
-                Delete ({selectedInvoices.length})
+                {tr('Xóa', 'Delete')} ({selectedInvoices.length})
               </Button>
               <Button 
                 leftIcon={<MdCheck />} 
@@ -903,7 +915,7 @@ const InvoicesAdmin = () => {
                 size='sm'
                 onClick={markSelectedAsPaid}
               >
-                Mark as Paid ({selectedInvoices.length})
+                {tr('Đánh dấu đã thanh toán', 'Mark as Paid')} ({selectedInvoices.length})
               </Button>
             </Flex>
           )}
@@ -924,21 +936,21 @@ const InvoicesAdmin = () => {
                       isChecked={selectedInvoices.length === invoices.length && invoices.length > 0}
                     />
                   </Th>
-                  <Th>Invoice Number</Th>
-                  <Th>Apartment</Th>
-                  <Th>Resident</Th>
-                  <Th>Amount</Th>
-                  <Th>Created Date</Th>
-                  <Th>Due Date</Th>
-                  <Th>Status</Th>
-                  <Th>Actions</Th>
+                  <Th>{tr('Mã hóa đơn', 'Invoice Number')}</Th>
+                  <Th>{tr('Căn hộ', 'Apartment')}</Th>
+                  <Th>{tr('Cư dân', 'Resident')}</Th>
+                  <Th>{tr('Số tiền', 'Amount')}</Th>
+                  <Th>{tr('Ngày tạo', 'Created Date')}</Th>
+                  <Th>{tr('Hạn thanh toán', 'Due Date')}</Th>
+                  <Th>{tr('Trạng thái', 'Status')}</Th>
+                  <Th>{tr('Thao tác', 'Actions')}</Th>
                 </Tr>
               </Thead>
               <Tbody>
                 {invoices.length === 0 ? (
                   <Tr>
                     <Td colSpan={9} textAlign='center' py='20px'>
-                      <Text>No invoices found</Text>
+                      <Text>{tr('Không tìm thấy hóa đơn nào', 'No invoices found')}</Text>
                     </Td>
                   </Tr>
                 ) : (
@@ -971,22 +983,22 @@ const InvoicesAdmin = () => {
                           />
                           <MenuList>
                             <MenuItem icon={<MdInfo />} onClick={() => viewInvoiceDetail(invoice.id)}>
-                              View Details
+                              {tr('Xem chi tiết', 'View Details')}
                             </MenuItem>
                             <MenuItem icon={<MdOutlineFileDownload />} onClick={() => downloadInvoice(invoice.id, 'WORD')}>
-                              Download Word
+                              {tr('Tải bản Word', 'Download Word')}
                             </MenuItem>
                             <MenuItem icon={<MdPictureAsPdf />} onClick={() => downloadInvoice(invoice.id, 'PDF')}>
-                              Download PDF
+                              {tr('Tải bản PDF', 'Download PDF')}
                             </MenuItem>
                             <MenuItem icon={<MdOutlineRemoveRedEye />} onClick={() => downloadInvoice(invoice.id, 'VIEW')}>
-                              View PDF
+                              {tr('Xem PDF', 'View PDF')}
                             </MenuItem>
                             <MenuItem icon={<MdCheck />} onClick={() => markInvoiceAsPaid(invoice.id)} isDisabled={invoice.status === 'PAID'}>
-                              Mark as Paid
+                              {tr('Đánh dấu đã thanh toán', 'Mark as Paid')}
                             </MenuItem>
                             <MenuItem icon={<MdDelete />} onClick={() => deleteInvoice(invoice.id)}>
-                              Delete
+                              {tr('Xóa', 'Delete')}
                             </MenuItem>
                           </MenuList>
                         </Menu>
@@ -1004,13 +1016,13 @@ const InvoicesAdmin = () => {
       <Modal isOpen={isCreateOpen} onClose={onCreateClose} size='xl'>
         <ModalOverlay />
         <ModalContent>
-          <ModalHeader>Create Invoice</ModalHeader>
+          <ModalHeader>{tr('Tạo hóa đơn', 'Create Invoice')}</ModalHeader>
           <ModalCloseButton />
           <ModalBody pb={6}>
             <FormControl mb={4}>
-              <FormLabel>Select Apartment</FormLabel>
+              <FormLabel>{tr('Chọn căn hộ', 'Select Apartment')}</FormLabel>
               <Select 
-                placeholder="Select apartment"
+                placeholder={tr('Chọn căn hộ', 'Select apartment')}
                 value={selectedApartment}
                 onChange={(e) => handleApartmentSelect(e.target.value)}
               >
@@ -1024,9 +1036,9 @@ const InvoicesAdmin = () => {
 
             {selectedApartment && (
               <>
-                <Text fontWeight="bold" mb={2}>Unpaid Bills</Text>
+                <Text fontWeight="bold" mb={2}>{tr('Các khoản thu chưa thanh toán', 'Unpaid Bills')}</Text>
                 {unpaidBills.length === 0 ? (
-                  <Text>No unpaid bills found for this apartment</Text>
+                  <Text>{tr('Không có khoản thu chưa thanh toán nào cho căn hộ này', 'No unpaid bills found for this apartment')}</Text>
                 ) : (
                   <>
                     <Box overflowY="auto" maxHeight="300px" mb={4}>
@@ -1039,11 +1051,11 @@ const InvoicesAdmin = () => {
                                 onChange={handleSelectAllBills}
                               />
                             </Th>
-                            <Th>Bill ID</Th>
-                            <Th>Type</Th>
-                            <Th>Due Date</Th>
-                            <Th>Description</Th>
-                            <Th isNumeric>Amount</Th>
+                            <Th>{tr('Mã khoản thu', 'Bill ID')}</Th>
+                            <Th>{tr('Loại', 'Type')}</Th>
+                            <Th>{tr('Hạn thanh toán', 'Due Date')}</Th>
+                            <Th>{tr('Mô tả', 'Description')}</Th>
+                            <Th isNumeric>{tr('Số tiền', 'Amount')}</Th>
                           </Tr>
                         </Thead>
                         <Tbody>
@@ -1060,7 +1072,7 @@ const InvoicesAdmin = () => {
                               <Td>{formatDate(bill.dueDate)}</Td>
                               <Td>
                                 <Tooltip 
-                                  label={bill.description || "No description"} 
+                                  label={bill.description || tr('Không có mô tả', 'No description')} 
                                   hasArrow
                                   placement="top"
                                 >
@@ -1075,9 +1087,9 @@ const InvoicesAdmin = () => {
                     </Box>
                     
                     <Flex justifyContent="space-between">
-                      <Text>Selected: {selectedBills.length} bills</Text>
+                      <Text>{tr(`Đã chọn: ${selectedBills.length} khoản thu`, `Selected: ${selectedBills.length} bills`)}</Text>
                       <Text fontWeight="bold">
-                        Total: {formatCurrency(unpaidBills
+                        {tr('Tổng cộng:', 'Total:')} {formatCurrency(unpaidBills
                           .filter(bill => selectedBills.includes(bill.id))
                           .reduce((sum, bill) => sum + bill.amount, 0))}
                       </Text>
@@ -1095,7 +1107,7 @@ const InvoicesAdmin = () => {
                 mr={3} 
                 onClick={createInvoiceFromAllUnpaid}
               >
-                Create for All Bills
+                {tr('Tạo cho tất cả khoản thu', 'Create for All Bills')}
               </Button>
             )}
             <Button 
@@ -1104,9 +1116,9 @@ const InvoicesAdmin = () => {
               onClick={createInvoice}
               isDisabled={selectedBills.length === 0}
             >
-              Create Invoice
+              {tr('Tạo hóa đơn', 'Create Invoice')}
             </Button>
-            <Button onClick={onCreateClose}>Cancel</Button>
+            <Button onClick={onCreateClose}>{tr('Hủy', 'Cancel')}</Button>
           </ModalFooter>
         </ModalContent>
       </Modal>
@@ -1115,77 +1127,77 @@ const InvoicesAdmin = () => {
       <Modal isOpen={isDetailOpen} onClose={onDetailClose} size='lg'>
         <ModalOverlay />
         <ModalContent>
-          <ModalHeader>Invoice Details</ModalHeader>
+          <ModalHeader>{tr('Chi tiết hóa đơn', 'Invoice Details')}</ModalHeader>
           <ModalCloseButton />
           <ModalBody pb={6}>
             {invoiceDetail ? (
               <Box>
                 <SimpleGrid columns={{ base: 1, md: 2 }} spacing={4} mb={4}>
                   <FormControl>
-                    <FormLabel fontWeight='bold'>Invoice Number</FormLabel>
+                    <FormLabel fontWeight='bold'>{tr('Mã hóa đơn', 'Invoice Number')}</FormLabel>
                     <Text>{invoiceDetail.invoiceNumber || "-"}</Text>
                   </FormControl>
                   <FormControl>
-                    <FormLabel fontWeight='bold'>Apartment</FormLabel>
+                    <FormLabel fontWeight='bold'>{tr('Căn hộ', 'Apartment')}</FormLabel>
                     <Text>{invoiceDetail.apartmentNumber}</Text>
                   </FormControl>
                   <FormControl>
-                    <FormLabel fontWeight='bold'>Resident</FormLabel>
+                    <FormLabel fontWeight='bold'>{tr('Cư dân', 'Resident')}</FormLabel>
                     <Text>{invoiceDetail.residentName}</Text>
                   </FormControl>
                   <FormControl>
-                    <FormLabel fontWeight='bold'>Total Amount</FormLabel>
+                    <FormLabel fontWeight='bold'>{tr('Tổng số tiền', 'Total Amount')}</FormLabel>
                     <Text>{formatCurrency(invoiceDetail.totalAmount)}</Text>
                   </FormControl>
                   <FormControl>
-                    <FormLabel fontWeight='bold'>Created Date</FormLabel>
+                    <FormLabel fontWeight='bold'>{tr('Ngày tạo', 'Created Date')}</FormLabel>
                     <Text>{formatDate(invoiceDetail.createdAt)}</Text>
                   </FormControl>
                   <FormControl>
-                    <FormLabel fontWeight='bold'>Due Date</FormLabel>
+                    <FormLabel fontWeight='bold'>{tr('Hạn thanh toán', 'Due Date')}</FormLabel>
                     <Text>{formatDate(invoiceDetail.dueDate)}</Text>
                   </FormControl>
                   <FormControl>
-                    <FormLabel fontWeight='bold'>Status</FormLabel>
+                    <FormLabel fontWeight='bold'>{tr('Trạng thái', 'Status')}</FormLabel>
                     <Badge colorScheme={getStatusColor(invoiceDetail.status)}>
                       {getStatusText(invoiceDetail.status)}
                     </Badge>
                   </FormControl>
                   <FormControl>
-                    <FormLabel fontWeight='bold'>Payment Reference</FormLabel>
+                    <FormLabel fontWeight='bold'>{tr('Mã tham chiếu thanh toán', 'Payment Reference')}</FormLabel>
                     <Text>{invoiceDetail.paymentReferenceCode || 'N/A'}</Text>
                   </FormControl>
                 </SimpleGrid>
                 
                 <FormControl mb={4}>
-                  <FormLabel fontWeight='bold'>Description</FormLabel>
-                  <Text>{invoiceDetail.description || 'No description'}</Text>
+                  <FormLabel fontWeight='bold'>{tr('Mô tả', 'Description')}</FormLabel>
+                  <Text>{invoiceDetail.description || tr('Không có mô tả', 'No description')}</Text>
                 </FormControl>
                 
                 {/* QR Code Display */}
                 {invoiceDetail.qrCode && (
                   <Flex direction="column" align="center" mb={4} p={4} borderWidth={1} borderRadius="md">
-                    <Text fontWeight="bold" mb={2}>Payment QR Code</Text>
+                    <Text fontWeight="bold" mb={2}>{tr('Mã QR thanh toán', 'Payment QR Code')}</Text>
                     <Image 
                       src={`data:image/png;base64,${invoiceDetail.qrCode}`} 
-                      alt="Payment QR Code" 
+                      alt={tr('Mã QR thanh toán', 'Payment QR Code')} 
                       maxW="200px"
                       mb={2}
                     />
-                    <Text fontSize="sm">Scan to pay via banking app</Text>
+                    <Text fontSize="sm">{tr('Quét mã để thanh toán qua ứng dụng ngân hàng', 'Scan to pay via banking app')}</Text>
                   </Flex>
                 )}
                 
                 <FormControl>
-                  <FormLabel fontWeight='bold'>Bills</FormLabel>
+                  <FormLabel fontWeight='bold'>{tr('Các khoản thu', 'Bills')}</FormLabel>
                   {invoiceDetail.bills && invoiceDetail.bills.length > 0 ? (
                     <Table variant='simple' size='sm'>
                       <Thead>
                         <Tr>
-                          <Th>Bill Number</Th>
-                          <Th>Type</Th>
-                          <Th>Description</Th>
-                          <Th isNumeric>Amount</Th>
+                          <Th>{tr('Mã khoản thu', 'Bill Number')}</Th>
+                          <Th>{tr('Loại', 'Type')}</Th>
+                          <Th>{tr('Mô tả', 'Description')}</Th>
+                          <Th isNumeric>{tr('Số tiền', 'Amount')}</Th>
                         </Tr>
                       </Thead>
                       <Tbody>
@@ -1200,13 +1212,13 @@ const InvoicesAdmin = () => {
                       </Tbody>
                       <Tfoot>
                         <Tr>
-                          <Td colSpan={3} textAlign="right" fontWeight="bold">Total:</Td>
+                          <Td colSpan={3} textAlign="right" fontWeight="bold">{tr('Tổng cộng:', 'Total:')}</Td>
                           <Td isNumeric fontWeight="bold">{formatCurrency(invoiceDetail.totalAmount)}</Td>
                         </Tr>
                       </Tfoot>
                     </Table>
                   ) : (
-                    <Text>No bills found</Text>
+                    <Text>{tr('Không tìm thấy khoản thu nào', 'No bills found')}</Text>
                   )}
                 </FormControl>
               </Box>
@@ -1219,7 +1231,7 @@ const InvoicesAdmin = () => {
 
           <ModalFooter>
             <Button colorScheme='blue' mr={3} onClick={onDetailClose}>
-              Close
+              {tr('Đóng', 'Close')}
             </Button>
             {invoiceDetail && invoiceDetail.status !== 'PAID' && (
               <Button 
@@ -1229,7 +1241,7 @@ const InvoicesAdmin = () => {
                   onDetailClose();
                 }}
               >
-                Mark as Paid
+                {tr('Đánh dấu đã thanh toán', 'Mark as Paid')}
               </Button>
             )}
           </ModalFooter>

@@ -3,17 +3,17 @@ import React from "react";
 import { NavLink, useLocation } from "react-router-dom";
 // chakra imports
 import { Box, Flex, HStack, Text, useColorModeValue } from "@chakra-ui/react";
+import { useLanguage } from "contexts/LanguageContext";
 
 export function SidebarLinks(props) {
+  const { t } = useLanguage();
   //   Chakra color mode
   let location = useLocation();
-  let activeColor = useColorModeValue("gray.700", "white");
-  let inactiveColor = useColorModeValue(
-    "secondaryGray.600",
-    "secondaryGray.600"
-  );
+  let activeColor = useColorModeValue("black", "white");
+  let inactiveColor = useColorModeValue("black", "secondaryGray.600");
   let activeIcon = useColorModeValue("brand.500", "white");
-  let textColor = useColorModeValue("secondaryGray.500", "white");
+  let iconColor = useColorModeValue("secondaryGray.500", "white");
+  let textColor = useColorModeValue("black", "white");
   let brandColor = useColorModeValue("brand.500", "brand.400");
 
   const { routes } = props;
@@ -73,7 +73,7 @@ export function SidebarLinks(props) {
                       color={
                         activeRoute(route.path.toLowerCase())
                           ? activeIcon
-                          : textColor
+                          : iconColor
                       }
                       me='18px'>
                       {route.icon}
@@ -90,7 +90,7 @@ export function SidebarLinks(props) {
                           ? "bold"
                           : "normal"
                       }>
-                      {route.name}
+                      {route.nameKey ? t(route.nameKey) : route.name}
                     </Text>
                   </Flex>
                   <Box

@@ -21,8 +21,10 @@ import {
   import * as React from 'react';
   import { WarningIcon } from '@chakra-ui/icons';
   import { MdCheckCircle } from 'react-icons/md';
+  import { useLanguage } from 'contexts/LanguageContext';
   
   const UserModal = ({ isOpen, onClose, mode, userData, onSubmit, error }) => {
+    const { tr } = useLanguage();
     const brandStars = useColorModeValue('brand.500', 'brand.400');
     const textColor = useColorModeValue('secondaryGray.900', 'white');
     const [formData, setFormData] = React.useState({
@@ -126,10 +128,10 @@ import {
         <ModalContent>
           <ModalHeader>
             {mode === 'create'
-              ? 'Create User'
+              ? tr('Tạo người dùng', 'Create User')
               : mode === 'edit'
-                ? 'Edit User'
-                : 'User Details'}
+                ? tr('Chỉnh sửa người dùng', 'Edit User')
+                : tr('Chi tiết người dùng', 'User Details')}
           </ModalHeader>
           <ModalCloseButton />
           <ModalBody>
@@ -147,7 +149,7 @@ import {
                           color={textColor}
                           mb="8px"
                         >
-                          Username<Text color={brandStars}>*</Text>
+                          {tr('Tên đăng nhập', 'Username')}<Text color={brandStars}>*</Text>
                         </FormLabel>
                         <Input
                           type="text"
@@ -171,7 +173,7 @@ import {
                           color={textColor}
                           mb="8px"
                         >
-                          Password<Text color={brandStars}>*</Text>
+                          {tr('Mật khẩu', 'Password')}<Text color={brandStars}>*</Text>
                         </FormLabel>
                         <Input
                           type="password"
@@ -218,7 +220,7 @@ import {
                           color={textColor}
                           mb="8px"
                         >
-                          Phone<Text color={brandStars}>*</Text>
+                          {tr('Số điện thoại', 'Phone')}<Text color={brandStars}>*</Text>
                         </FormLabel>
                         <Input
                           type="tel"
@@ -246,7 +248,7 @@ import {
                           color={textColor}
                           mb="8px"
                         >
-                          Phone<Text color={brandStars}>*</Text>
+                          {tr('Số điện thoại', 'Phone')}<Text color={brandStars}>*</Text>
                         </FormLabel>
                         <Input
                           type="tel"
@@ -274,7 +276,7 @@ import {
                           color={textColor}
                           mb="8px"
                         >
-                          Role<Text color={brandStars}>*</Text>
+                          {tr('Vai trò', 'Role')}<Text color={brandStars}>*</Text>
                         </FormLabel>
                         <Select
                           name="role"
@@ -289,8 +291,8 @@ import {
                           onChange={handleChange}
                           isDisabled={mode === 'view'}
                         >
-                          <option value="ADMIN">ADMIN</option>
-                          <option value="USER">USER</option>
+                          <option value="ADMIN">{tr('Quản trị viên', 'ADMIN')}</option>
+                          <option value="USER">{tr('Người dùng', 'USER')}</option>
                         </Select>
                       </>
                     )}
@@ -334,7 +336,7 @@ import {
                       color={textColor}
                       mb="8px"
                     >
-                      Full name<Text color={brandStars}>*</Text>
+                      {tr('Họ và tên', 'Full name')}<Text color={brandStars}>*</Text>
                     </FormLabel>
                     <Input
                       name="fullName"
@@ -357,7 +359,7 @@ import {
                       color={textColor}
                       mb="8px"
                     >
-                      Age<Text color={brandStars}>*</Text>
+                      {tr('Tuổi', 'Age')}<Text color={brandStars}>*</Text>
                     </FormLabel>
                     <Input
                       type="number"
@@ -381,7 +383,7 @@ import {
                       color={textColor}
                       mb="8px"
                     >
-                      Status<Text color={brandStars}>*</Text>
+                      {tr('Trạng thái cư trú', 'Status')}<Text color={brandStars}>*</Text>
                     </FormLabel>
                     <Select
                       name="status"
@@ -396,9 +398,9 @@ import {
                       onChange={handleChange}
                       isDisabled={mode === 'view'}
                     >
-                      <option value="THUONGTRU">THUONGTRU</option>
-                      <option value="TAMTRU">TAMTRU</option>
-                      <option value="TAMVANG">TAMVANG</option>
+                      <option value="THUONGTRU">{tr('Thường trú', 'THUONGTRU')}</option>
+                      <option value="TAMTRU">{tr('Tạm trú', 'TAMTRU')}</option>
+                      <option value="TAMVANG">{tr('Tạm vắng', 'TAMVANG')}</option>
                     </Select>
                     <FormLabel
                       display="flex"
@@ -408,7 +410,7 @@ import {
                       color={textColor}
                       mb="8px"
                     >
-                      Apartment Numbers<Text color={brandStars}>*</Text>
+                      {tr('Số căn hộ', 'Apartment Numbers')}<Text color={brandStars}>*</Text>
                     </FormLabel>
                     <Input
                       type="text"
@@ -466,7 +468,7 @@ import {
                   ) : null
                 }
               >
-                {isSubmitting ? 'Saving...' : submitSuccess ? 'Success' : 'Save'}
+                {isSubmitting ? tr('Đang lưu...', 'Saving...') : submitSuccess ? tr('Thành công', 'Success') : tr('Lưu', 'Save')}
               </Button>
             )}
             <Button
@@ -480,7 +482,7 @@ import {
               onClick={onClose}
               ml={3}
             >
-              Close
+              {tr('Đóng', 'Close')}
             </Button>
           </ModalFooter>
         </ModalContent>

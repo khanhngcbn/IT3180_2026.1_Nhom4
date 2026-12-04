@@ -24,10 +24,12 @@ import {
   import { MdCheckCircle } from 'react-icons/md';
   import { WarningIcon } from '@chakra-ui/icons';
   import axios from 'axios';
+  import { useLanguage } from 'contexts/LanguageContext';
   
   const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
   
   export default function BillFilterModal({ isOpen, onClose, onFilterSuccess }) {
+    const { tr } = useLanguage();
     const toast = useToast();
     const textColor = useColorModeValue('secondaryGray.900', 'white');
     const brandStars = useColorModeValue('brand.500', 'brand.400');
@@ -88,8 +90,8 @@ import {
         const newData = response.data.data || response.data;
         if (newData.length === 0) {
           toast({
-            title: 'No available bills',
-            description: 'No bills match the provided filters.',
+            title: tr('Không có hóa đơn phù hợp', 'No available bills'),
+            description: tr('Không có hóa đơn nào khớp với bộ lọc đã nhập.', 'No bills match the provided filters.'),
             status: 'info',
             duration: 5000,
             isClosable: true,
@@ -104,7 +106,7 @@ import {
         }, 1000);
       } catch (error) {
         console.error('Error fetching bills:', error);
-        const errorMessage = error.message || 'An error occurred while applying filters.';
+        const errorMessage = error.message || tr('Đã xảy ra lỗi khi áp dụng bộ lọc.', 'An error occurred while applying filters.');
         setError([errorMessage]);
         setIsFiltering(false);
       }
@@ -146,11 +148,30 @@ import {
       setError([]);
     };
   
+    const translateBillType = (type) => {
+      switch (type) {
+        case 'FIXED_COST':
+          return tr('Phí cố định', 'FIXED_COST');
+        case 'SERVICE_COST':
+          return tr('Phí dịch vụ', 'SERVICE_COST');
+        case 'CONTRIBUTION':
+          return tr('Đóng góp', 'CONTRIBUTION');
+        case 'ELECTRICITY':
+          return tr('Tiền điện', 'ELECTRICITY');
+        case 'WATER':
+          return tr('Tiền nước', 'WATER');
+        case 'OTHER':
+          return tr('Khác', 'OTHER');
+        default:
+          return type;
+      }
+    };
+
     return (
       <Modal isOpen={isOpen} onClose={onClose} size="5xl">
         <ModalOverlay />
         <ModalContent>
-          <ModalHeader>Filter Bills</ModalHeader>
+          <ModalHeader>{tr('Lọc hóa đơn', 'Filter Bills')}</ModalHeader>
           <ModalBody>
             <form onSubmit={handleFilterSubmit}>
               <Flex direction="row" w="100%" gap="20px">
@@ -164,13 +185,13 @@ import {
                       color={textColor}
                       mb="8px"
                     >
-                      Apartment Number<Text color={brandStars}>*</Text>
+                      {tr('Số căn hộ', 'Apartment Number')}<Text color={brandStars}>*</Text>
                     </FormLabel>
                     <Input
                       name="apartmentNumber"
                       value={filters.apartmentNumber}
                       onChange={handleFilterChange}
-                      placeholder="Enter apartment number"
+                      placeholder={tr('Nhập số căn hộ', 'Enter apartment number')}
                       variant="auth"
                       fontSize="sm"
                       ms={{ base: '0px', md: '0px' }}
@@ -188,13 +209,13 @@ import {
                       color={textColor}
                       mb="8px"
                     >
-                      Description<Text color={brandStars}>*</Text>
+                      {tr('Mô tả', 'Description')}<Text color={brandStars}>*</Text>
                     </FormLabel>
                     <Input
                       name="description"
                       value={filters.description}
                       onChange={handleFilterChange}
-                      placeholder="Enter description"
+                      placeholder={tr('Nhập mô tả', 'Enter description')}
                       variant="auth"
                       fontSize="sm"
                       ms={{ base: '0px', md: '0px' }}
@@ -212,14 +233,14 @@ import {
                       color={textColor}
                       mb="8px"
                     >
-                      Min Amount<Text color={brandStars}>*</Text>
+                      {tr('Số tiền tối thiểu', 'Min Amount')}<Text color={brandStars}>*</Text>
                     </FormLabel>
                     <Input
                       name="minAmount"
                       type="number"
                       value={filters.minAmount}
                       onChange={handleFilterChange}
-                      placeholder="Enter min amount"
+                      placeholder={tr('Nhập số tiền tối thiểu', 'Enter min amount')}
                       variant="auth"
                       fontSize="sm"
                       ms={{ base: '0px', md: '0px' }}
@@ -237,14 +258,14 @@ import {
                       color={textColor}
                       mb="8px"
                     >
-                      Max Amount<Text color={brandStars}>*</Text>
+                      {tr('Số tiền tối đa', 'Max Amount')}<Text color={brandStars}>*</Text>
                     </FormLabel>
                     <Input
                       name="maxAmount"
                       type="number"
                       value={filters.maxAmount}
                       onChange={handleFilterChange}
-                      placeholder="Enter max amount"
+                      placeholder={tr('Nhập số tiền tối đa', 'Enter max amount')}
                       variant="auth"
                       fontSize="sm"
                       ms={{ base: '0px', md: '0px' }}
@@ -262,13 +283,13 @@ import {
                       color={textColor}
                       mb="8px"
                     >
-                      Bill Type<Text color={brandStars}>*</Text>
+                      {tr('Loại hóa đơn', 'Bill Type')}<Text color={brandStars}>*</Text>
                     </FormLabel>
                     <Select
                       name="billType"
                       value={filters.billType}
                       onChange={handleFilterChange}
-                      placeholder="Select bill type"
+                      placeholder={tr('Chọn loại hóa đơn', 'Select bill type')}
                       variant="auth"
                       fontSize="sm"
                       ms={{ base: '0px', md: '0px' }}
@@ -278,7 +299,7 @@ import {
                     >
                       {billTypeOptions.map((type) => (
                         <option key={type} value={type}>
-                          {type}
+                          {translateBillType(type)}
                         </option>
                       ))}
                     </Select>
@@ -294,14 +315,14 @@ import {
                       color={textColor}
                       mb="8px"
                     >
-                      From Due Date<Text color={brandStars}>*</Text>
+                      {tr('Từ ngày hết hạn', 'From Due Date')}<Text color={brandStars}>*</Text>
                     </FormLabel>
                     <Input
                       name="fromDueDate"
                       type="date"
                       value={filters.fromDueDate}
                       onChange={handleFilterChange}
-                      placeholder="Select from due date"
+                      placeholder={tr('Chọn từ ngày hết hạn', 'Select from due date')}
                       variant="auth"
                       fontSize="sm"
                       ms={{ base: '0px', md: '0px' }}
@@ -319,14 +340,14 @@ import {
                       color={textColor}
                       mb="8px"
                     >
-                      To Due Date<Text color={brandStars}>*</Text>
+                      {tr('Đến ngày hết hạn', 'To Due Date')}<Text color={brandStars}>*</Text>
                     </FormLabel>
                     <Input
                       name="toDueDate"
                       type="date"
                       value={filters.toDueDate}
                       onChange={handleFilterChange}
-                      placeholder="Select to due date"
+                      placeholder={tr('Chọn đến ngày hết hạn', 'Select to due date')}
                       variant="auth"
                       fontSize="sm"
                       ms={{ base: '0px', md: '0px' }}
@@ -344,13 +365,13 @@ import {
                       color={textColor}
                       mb="8px"
                     >
-                      Status<Text color={brandStars}>*</Text>
+                      {tr('Trạng thái', 'Status')}<Text color={brandStars}>*</Text>
                     </FormLabel>
                     <Input
                       name="status"
                       value={filters.status}
                       onChange={handleFilterChange}
-                      placeholder="Enter status"
+                      placeholder={tr('Nhập trạng thái (VD: PAID, UNPAID)', 'Enter status')}
                       variant="auth"
                       fontSize="sm"
                       ms={{ base: '0px', md: '0px' }}
@@ -368,13 +389,13 @@ import {
                       color={textColor}
                       mb="8px"
                     >
-                      Floors<Text color={brandStars}>*</Text>
+                      {tr('Tầng', 'Floors')}<Text color={brandStars}>*</Text>
                     </FormLabel>
                     <Input
                       name="floors"
                       value={filters.floors}
                       onChange={handleFilterChange}
-                      placeholder="Enter floors (e.g., 1,2,3)"
+                      placeholder={tr('Nhập các tầng (VD: 1,2,3)', 'Enter floors (e.g., 1,2,3)')}
                       variant="auth"
                       fontSize="sm"
                       ms={{ base: '0px', md: '0px' }}
@@ -392,7 +413,7 @@ import {
                       color={textColor}
                       mb="8px"
                     >
-                      Filter Logic<Text color={brandStars}>*</Text>
+                      {tr('Điều kiện lọc', 'Filter Logic')}<Text color={brandStars}>*</Text>
                     </FormLabel>
                     <RadioGroup
                       name="filterLogic"
@@ -401,10 +422,10 @@ import {
                     >
                       <HStack spacing="24px">
                         <Radio value="AND" fontSize="sm">
-                          And
+                          {tr('Và (AND)', 'And')}
                         </Radio>
                         <Radio value="OR" fontSize="sm">
-                          Or
+                          {tr('Hoặc (OR)', 'Or')}
                         </Radio>
                       </HStack>
                     </RadioGroup>
@@ -442,7 +463,7 @@ import {
               mr={3}
               onClick={handleResetFilters}
             >
-              Reset
+              {tr('Đặt lại', 'Reset')}
             </Button>
             <Button
               variant="darkBrand"
@@ -462,7 +483,7 @@ import {
                 ) : null
               }
             >
-              {isFiltering ? 'Filtering...' : filterSuccess ? 'Success' : 'Filter'}
+              {isFiltering ? tr('Đang lọc...', 'Filtering...') : filterSuccess ? tr('Thành công', 'Success') : tr('Lọc', 'Filter')}
             </Button>
           </ModalFooter>
         </ModalContent>

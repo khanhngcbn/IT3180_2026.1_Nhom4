@@ -5,8 +5,10 @@ import ApartmentList from "./components/ApartmentList";
 import banner from "assets/img/auth/banner.png";
 import avatar from "assets/img/avatars/avatarSimmmple.png";
 import React from "react";
+import { useLanguage } from "contexts/LanguageContext";
 
 export default function Overview() {
+  const { tr } = useLanguage();
   return (
     <Box pt={{ base: "130px", md: "80px", xl: "80px" }}>
       <Grid
@@ -18,8 +20,8 @@ export default function Overview() {
           gridArea="1 / 1 / 2 / 2"
           banner={banner}
           avatar={avatar}
-          name="Resident of BlueMoon Apartment"
-          job="You are admin"
+          name={tr("Cư dân chung cư BlueMoon", "Resident of BlueMoon Apartment")}
+          job={tr("Bạn là quản trị viên", "You are admin")}
           posts="17"
           followers="9.7k"
           following="274"

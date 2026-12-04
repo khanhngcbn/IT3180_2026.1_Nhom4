@@ -39,30 +39,37 @@ export const columnsDataDevelopment = [
   export const columnsDataColumns = [
     {
       Header: "ID",
+      HeaderVi: "ID",
       accessor: "id",
     },
     {
       Header: "USERNAME",
+      HeaderVi: "TÊN ĐĂNG NHẬP",
       accessor: "name",
     },
     {
       Header: "ROLE",
+      HeaderVi: "VAI TRÒ",
       accessor: "role",
     },
     {
         Header: "PHONE",
+        HeaderVi: "SỐ ĐIỆN THOẠI",
         accessor: "phone",
       },
     {
         Header: "EMAIL",
+        HeaderVi: "EMAIL",
         accessor: "email"
       },
       {
         Header: "RESIDENT STATUS",
+        HeaderVi: "TRẠNG THÁI CƯ TRÚ",
         accessor: "status"
       },
     {
       Header: "ACCOUNT STATUS",
+      HeaderVi: "TRẠNG THÁI TÀI KHOẢN",
       accessor: "activation"
     },
 

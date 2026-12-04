@@ -16,8 +16,10 @@ import {
     useColorModeValue,
   } from '@chakra-ui/react';
   import { useState, useEffect } from 'react';
+  import { useLanguage } from 'contexts/LanguageContext';
   
   const AppartmentModal = ({ isOpen, onClose, userData}) => {
+    const { tr } = useLanguage();
     console.log("log : ", userData)
     const brandStars = useColorModeValue('brand.500', 'brand.400');
     const textColor = useColorModeValue('secondaryGray.900', 'white');
@@ -43,8 +45,7 @@ import {
         <ModalOverlay />
         <ModalContent>
           <ModalHeader>
-               'Your Apartment Detail'
-  
+               {tr('Chi tiết căn hộ của bạn', 'Your Apartment Detail')}
           </ModalHeader>
           <ModalCloseButton />
           <ModalBody>
@@ -59,7 +60,7 @@ import {
                         color={textColor}
                         mb="8px"
                       >
-                        Apartment Number<Text color={brandStars}>*</Text>
+                        {tr('Số căn hộ', 'Apartment Number')}<Text color={brandStars}>*</Text>
                       </FormLabel>
                       <Input
                         type="text"
@@ -84,7 +85,7 @@ import {
                         color={textColor}
                         mb="8px"
                       >
-                        Room Number<Text color={brandStars}>*</Text>
+                        {tr('Số phòng', 'Room Number')}<Text color={brandStars}>*</Text>
                       </FormLabel>
                       <Input
                         name="roomNumber"
@@ -113,7 +114,7 @@ import {
                     color={textColor}
                     mb="8px"
                   >
-                    Floor<Text color={brandStars}>*</Text>
+                    {tr('Tầng', 'Floor')}<Text color={brandStars}>*</Text>
                   </FormLabel>
                   <Input
                     name="floor"
@@ -137,7 +138,7 @@ import {
                     color={textColor}
                     mb="8px"
                   >
-                    Area (m²)<Text color={brandStars}>*</Text>
+                    {tr('Diện tích (m²)', 'Area (m²)')}<Text color={brandStars}>*</Text>
                   </FormLabel>
                   <Input
                     name="area"
@@ -161,7 +162,7 @@ import {
                     color={textColor}
                     mb="8px"
                   >
-                    Date Created<Text color={brandStars}>*</Text>
+                    {tr('Ngày tạo', 'Date Created')}<Text color={brandStars}>*</Text>
                   </FormLabel>
                   <Input
                     name="dateCreated"
@@ -172,7 +173,7 @@ import {
                     mb="24px"
                     fontWeight="500"
                     size="lg"
-                    value={formData.area}
+                    value={formData.dateCreated || formData.area}
                     onChange={handleChange}
                     isReadOnly={true}
                   />
@@ -193,7 +194,7 @@ import {
               py="5px"
               onClick={onClose}
             >
-              Close
+              {tr('Đóng', 'Close')}
             </Button>
           </ModalFooter>
         </ModalContent>

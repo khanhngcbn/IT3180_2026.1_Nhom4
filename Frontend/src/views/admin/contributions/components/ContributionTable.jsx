@@ -41,6 +41,7 @@ import { FaFileExcel } from 'react-icons/fa';
 import { closeContribution, cancelContribution, reactivateContribution, getContributionById, downloadContribution } from '../services/contributionService';
 import EditContributionModal from './EditContributionModal';
 import DeleteConfirmationModal from './DeleteConfirmationModal';
+import { useLanguage } from 'contexts/LanguageContext';
 
 // Temporary replacement for date-fns
 const format = (date, formatString, options = {}) => {
@@ -48,6 +49,7 @@ const format = (date, formatString, options = {}) => {
 };
 
 const ContributionTable = ({ contributions = [], onRefresh, isLoading = false }) => {
+  const { tr, language } = useLanguage();
   const textColor = useColorModeValue('secondaryGray.900', 'white');
   const borderColor = useColorModeValue('gray.200', 'whiteAlpha.100');
   const bgTable = useColorModeValue('white', 'navy.700');
@@ -82,8 +84,8 @@ const ContributionTable = ({ contributions = [], onRefresh, isLoading = false })
       onDetailOpen();
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Failed to load contribution details',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể tải chi tiết khoản đóng góp', 'Failed to load contribution details'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -98,16 +100,16 @@ const ContributionTable = ({ contributions = [], onRefresh, isLoading = false })
       await closeContribution(id);
       onRefresh();
       toast({
-        title: 'Success',
-        description: 'Contribution closed successfully',
+        title: tr('Thành công', 'Success'),
+        description: tr('Đã đóng khoản đóng góp thành công', 'Contribution closed successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
       });
     } catch (error) {
       toast({
-        title: 'Error',
-        description: error.response?.data?.message || 'Failed to close contribution',
+        title: tr('Lỗi', 'Error'),
+        description: error.response?.data?.message || tr('Không thể đóng khoản đóng góp', 'Failed to close contribution'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -120,16 +122,16 @@ const ContributionTable = ({ contributions = [], onRefresh, isLoading = false })
       await cancelContribution(id);
       onRefresh();
       toast({
-        title: 'Success',
-        description: 'Contribution canceled successfully',
+        title: tr('Thành công', 'Success'),
+        description: tr('Đã hủy khoản đóng góp thành công', 'Contribution canceled successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
       });
     } catch (error) {
       toast({
-        title: 'Error',
-        description: error.response?.data?.message || 'Failed to cancel contribution',
+        title: tr('Lỗi', 'Error'),
+        description: error.response?.data?.message || tr('Không thể hủy khoản đóng góp', 'Failed to cancel contribution'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -142,16 +144,16 @@ const ContributionTable = ({ contributions = [], onRefresh, isLoading = false })
       await reactivateContribution(id);
       onRefresh();
       toast({
-        title: 'Success',
-        description: 'Contribution reactivated successfully',
+        title: tr('Thành công', 'Success'),
+        description: tr('Đã mở lại khoản đóng góp thành công', 'Contribution reactivated successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
       });
     } catch (error) {
       toast({
-        title: 'Error',
-        description: error.response?.data?.message || 'Failed to reactivate contribution',
+        title: tr('Lỗi', 'Error'),
+        description: error.response?.data?.message || tr('Không thể mở lại khoản đóng góp', 'Failed to reactivate contribution'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -165,17 +167,17 @@ const ContributionTable = ({ contributions = [], onRefresh, isLoading = false })
 
   const formatDate = (dateString) => {
     if (!dateString) return '-';
-    return format(new Date(dateString));
+    return new Date(dateString).toLocaleDateString(language === 'vi' ? 'vi-VN' : 'en-US');
   };
 
   const getStatusLabel = (status) => {
     switch (status) {
       case 'ACTIVE':
-        return 'Active';
+        return tr('Đang mở', 'Active');
       case 'CLOSED':
-        return 'Closed';
+        return tr('Đã đóng', 'Closed');
       case 'CANCELED':
-        return 'Canceled';
+        return tr('Đã hủy', 'Canceled');
       default:
         return status;
     }
@@ -197,39 +199,39 @@ const ContributionTable = ({ contributions = [], onRefresh, isLoading = false })
   const columns = useMemo(
     () => [
       {
-        Header: "NAME",
+        Header: tr('TÊN KHOẢN ĐÓNG GÓP', 'NAME'),
         accessor: 'title',
       },
       {
-        Header: "TYPE",
+        Header: tr('LOẠI', 'TYPE'),
         accessor: 'contributionTypeName',
       },
       {
-        Header: "DESCRIPTION",
+        Header: tr('MÔ TẢ', 'DESCRIPTION'),
         accessor: 'description',
       },
       {
-        Header: "TARGET",
+        Header: tr('MỤC TIÊU', 'TARGET'),
         accessor: 'targetAmount',
-        Cell: ({ value }) => value ? `${value.toLocaleString()} VND` : 'Unlimited',
+        Cell: ({ value }) => value ? `${value.toLocaleString()} VND` : tr('Không giới hạn', 'Unlimited'),
       },
       {
-        Header: "COLLECTED",
+        Header: tr('ĐÃ THU', 'COLLECTED'),
         accessor: 'totalAmount',
         Cell: ({ value }) => `${value ? value.toLocaleString() : 0} VND`,
       },
       {
-        Header: "START DATE",
+        Header: tr('NGÀY BẮT ĐẦU', 'START DATE'),
         accessor: 'startDate',
-        Cell: ({ value }) => format(value, 'MM/dd/yyyy'),
+        Cell: ({ value }) => formatDate(value),
       },
       {
-        Header: "END DATE",
+        Header: tr('NGÀY KẾT THÚC', 'END DATE'),
         accessor: 'endDate',
-        Cell: ({ value }) => value ? format(value, 'MM/dd/yyyy') : 'Unlimited',
+        Cell: ({ value }) => value ? formatDate(value) : tr('Không giới hạn', 'Unlimited'),
       },
       {
-        Header: "STATUS",
+        Header: tr('TRẠNG THÁI', 'STATUS'),
         accessor: 'status',
         Cell: ({ value }) => (
           <Badge
@@ -238,12 +240,12 @@ const ContributionTable = ({ contributions = [], onRefresh, isLoading = false })
             px="3"
             py="1"
           >
-            {value === 'ACTIVE' ? 'Open' : 'Closed'}
+            {value === 'ACTIVE' ? tr('Đang mở', 'Open') : tr('Đã đóng', 'Closed')}
           </Badge>
         ),
       },
     ],
-    []
+    [tr, language]
   );
 
   const renderContent = () => {
@@ -277,7 +279,7 @@ const ContributionTable = ({ contributions = [], onRefresh, isLoading = false })
                   </Th>
                 ))}
                 <Th borderColor={borderColor} color="gray.400">
-                  ACTIONS
+                  {tr('THAO TÁC', 'ACTIONS')}
                 </Th>
               </Tr>
             </Thead>
@@ -316,20 +318,20 @@ const ContributionTable = ({ contributions = [], onRefresh, isLoading = false })
                             icon={<MdInfo />} 
                             onClick={() => handleDetailClick(row)}
                           >
-                            View Details
+                            {tr('Xem chi tiết', 'View Details')}
                           </MenuItem>
                           <MenuItem 
                             icon={<MdEdit />} 
                             onClick={() => handleEditClick(row)}
                           >
-                            Edit
+                            {tr('Chỉnh sửa', 'Edit')}
                           </MenuItem>
                           {row.status === 'ACTIVE' && (
                             <MenuItem 
                               icon={<MdDone />} 
                               onClick={() => handleCloseContribution(row.id)}
                             >
-                              Close
+                              {tr('Đóng', 'Close')}
                             </MenuItem>
                           )}
                           {row.status === 'CLOSED' && (
@@ -337,7 +339,7 @@ const ContributionTable = ({ contributions = [], onRefresh, isLoading = false })
                               icon={<MdRefresh />} 
                               onClick={() => handleReactivateContribution(row.id)}
                             >
-                              Reactivate
+                              {tr('Mở lại', 'Reactivate')}
                             </MenuItem>
                           )}
                           <MenuItem 
@@ -345,19 +347,19 @@ const ContributionTable = ({ contributions = [], onRefresh, isLoading = false })
                             onClick={() => handleDeleteClick(row)}
                             color="red.500"
                           >
-                            Cancel
+                            {tr('Hủy bỏ', 'Cancel')}
                           </MenuItem>
                           <MenuItem 
                             icon={<MdPictureAsPdf />}
                             onClick={() => downloadContribution(row.id, 'PDF')}
                           >
-                            Export to PDF
+                            {tr('Xuất ra PDF', 'Export to PDF')}
                           </MenuItem>
                           <MenuItem 
                             icon={<FaFileExcel />}
                             onClick={() => downloadContribution(row.id, 'EXCEL')}
                           >
-                            Export to Excel
+                            {tr('Xuất ra Excel', 'Export to Excel')}
                           </MenuItem>
                         </MenuList>
                       </Menu>
@@ -368,7 +370,7 @@ const ContributionTable = ({ contributions = [], onRefresh, isLoading = false })
                 <Tr>
                   <Td colSpan={columns.length + 1} textAlign="center">
                     <Text fontSize="lg" py={4}>
-                      No contribution data available
+                      {tr('Chưa có dữ liệu đóng góp', 'No contribution data available')}
                     </Text>
                   </Td>
                 </Tr>
@@ -400,8 +402,11 @@ const ContributionTable = ({ contributions = [], onRefresh, isLoading = false })
               handleCancelContribution(selectedContribution.id);
               onDeleteClose();
             }}
-            title="Cancel Contribution"
-            message={`Are you sure you want to cancel the contribution "${selectedContribution.title}"? This action cannot be undone.`}
+            title={tr('Hủy khoản đóng góp', 'Cancel Contribution')}
+            message={tr(
+              `Bạn có chắc chắn muốn hủy khoản đóng góp "${selectedContribution.title}"? Hành động này không thể hoàn tác.`,
+              `Are you sure you want to cancel the contribution "${selectedContribution.title}"? This action cannot be undone.`
+            )}
           />
         </>
       )}
@@ -410,7 +415,7 @@ const ContributionTable = ({ contributions = [], onRefresh, isLoading = false })
       <Modal isOpen={isDetailOpen} onClose={onDetailClose} size="xl">
         <ModalOverlay />
         <ModalContent>
-          <ModalHeader>Contribution Details</ModalHeader>
+          <ModalHeader>{tr('Chi tiết khoản đóng góp', 'Contribution Details')}</ModalHeader>
           <ModalCloseButton />
           <ModalBody>
             {detailLoading ? (
@@ -424,26 +429,26 @@ const ContributionTable = ({ contributions = [], onRefresh, isLoading = false })
                 
                 <StatGroup mb={6} bg={subtleBg} p={4} borderRadius="md">
                   <Stat>
-                    <StatLabel>Participants</StatLabel>
+                    <StatLabel>{tr('Người tham gia', 'Participants')}</StatLabel>
                     <StatNumber>{contributionDetail.participants || 0}</StatNumber>
-                    <StatHelpText>People contributing</StatHelpText>
+                    <StatHelpText>{tr('Cư dân đóng góp', 'People contributing')}</StatHelpText>
                   </Stat>
                   
                   <Stat>
-                    <StatLabel>Amount</StatLabel>
+                    <StatLabel>{tr('Số tiền', 'Amount')}</StatLabel>
                     <StatNumber>{formatCurrency(contributionDetail.collectedAmount || 0)}</StatNumber>
-                    <StatHelpText>of {formatCurrency(contributionDetail.targetAmount || 0)}</StatHelpText>
+                    <StatHelpText>{tr('trên', 'of')} {formatCurrency(contributionDetail.targetAmount || 0)}</StatHelpText>
                   </Stat>
                   
                   <Stat>
-                    <StatLabel>Contributions</StatLabel>
+                    <StatLabel>{tr('Lượt đóng góp', 'Contributions')}</StatLabel>
                     <StatNumber>{contributionDetail.contributionCount || 0}</StatNumber>
-                    <StatHelpText>{contributionDetail.pendingCount || 0} pending</StatHelpText>
+                    <StatHelpText>{contributionDetail.pendingCount || 0} {tr('đang chờ', 'pending')}</StatHelpText>
                   </Stat>
                 </StatGroup>
                 
                 <Box mb={4}>
-                  <Text fontWeight="medium" mb={2}>Progress</Text>
+                  <Text fontWeight="medium" mb={2}>{tr('Tiến độ', 'Progress')}</Text>
                   <Progress 
                     value={(contributionDetail.collectedAmount / contributionDetail.targetAmount) * 100 || 0} 
                     colorScheme="green" 
@@ -457,18 +462,18 @@ const ContributionTable = ({ contributions = [], onRefresh, isLoading = false })
                 </Box>
                 
                 <Box>
-                  <Text fontWeight="medium" mb={2}>Time Frame</Text>
+                  <Text fontWeight="medium" mb={2}>{tr('Thời gian', 'Time Frame')}</Text>
                   <Flex justify="space-between" bg={subtleBg} p={3} borderRadius="md">
                     <Box>
-                      <Text fontSize="sm" color="gray.500">Start Date</Text>
+                      <Text fontSize="sm" color="gray.500">{tr('Ngày bắt đầu', 'Start Date')}</Text>
                       <Text>{formatDate(contributionDetail.startDate)}</Text>
                     </Box>
                     <Box>
-                      <Text fontSize="sm" color="gray.500">End Date</Text>
+                      <Text fontSize="sm" color="gray.500">{tr('Ngày kết thúc', 'End Date')}</Text>
                       <Text>{formatDate(contributionDetail.endDate)}</Text>
                     </Box>
                     <Box>
-                      <Text fontSize="sm" color="gray.500">Status</Text>
+                      <Text fontSize="sm" color="gray.500">{tr('Trạng thái', 'Status')}</Text>
                       <Badge colorScheme={getStatusColor(contributionDetail.status)}>
                         {getStatusLabel(contributionDetail.status)}
                       </Badge>
@@ -477,15 +482,15 @@ const ContributionTable = ({ contributions = [], onRefresh, isLoading = false })
                 </Box>
               </Box>
             ) : (
-              <Text>No contribution details available</Text>
+              <Text>{tr('Không có thông tin chi tiết khoản đóng góp', 'No contribution details available')}</Text>
             )}
           </ModalBody>
           <ModalFooter>
             <Button colorScheme="brand" mr={3} onClick={onDetailClose}>
-              Close
+              {tr('Đóng', 'Close')}
             </Button>
             <Button variant="outline" leftIcon={<MdFileDownload />}>
-              Export Details
+              {tr('Xuất chi tiết', 'Export Details')}
             </Button>
           </ModalFooter>
         </ModalContent>

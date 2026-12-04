@@ -10,16 +10,18 @@ import {
   Button,
   Text,
 } from '@chakra-ui/react';
+import { useLanguage } from 'contexts/LanguageContext';
 
 const DeleteConfirmationModal = ({ isOpen, onClose, onConfirm, title, message }) => {
+  const { tr } = useLanguage();
   return (
     <Modal isOpen={isOpen} onClose={onClose} isCentered>
       <ModalOverlay />
       <ModalContent>
-        <ModalHeader>{title || 'Confirm Delete'}</ModalHeader>
+        <ModalHeader>{title || tr('Xác nhận xóa', 'Confirm Delete')}</ModalHeader>
         <ModalCloseButton />
         <ModalBody>
-          <Text>{message || 'Are you sure you want to delete this item?'}</Text>
+          <Text>{message || tr('Bạn có chắc chắn muốn xóa mục này không?', 'Are you sure you want to delete this item?')}</Text>
         </ModalBody>
 
         <ModalFooter>
@@ -29,10 +31,10 @@ const DeleteConfirmationModal = ({ isOpen, onClose, onConfirm, title, message })
             mr={3} 
             onClick={onConfirm}
           >
-            Delete
+            {tr('Xóa', 'Delete')}
           </Button>
           <Button variant="outline" onClick={onClose}>
-            Cancel
+            {tr('Hủy', 'Cancel')}
           </Button>
         </ModalFooter>
       </ModalContent>

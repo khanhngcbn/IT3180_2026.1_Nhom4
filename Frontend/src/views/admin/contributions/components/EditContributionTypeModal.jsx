@@ -19,8 +19,10 @@ import {
 } from '@chakra-ui/react';
 
 import { updateContributionType } from '../services/contributionService';
+import { useLanguage } from 'contexts/LanguageContext';
 
 const EditContributionTypeModal = ({ isOpen, onClose, contributionType, onRefresh }) => {
+  const { tr } = useLanguage();
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [isActive, setIsActive] = useState(true);
@@ -38,8 +40,8 @@ const EditContributionTypeModal = ({ isOpen, onClose, contributionType, onRefres
   const handleSubmit = async () => {
     if (!name) {
       toast({
-        title: 'Error',
-        description: 'Please enter a contribution type name',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Vui lòng nhập tên loại đóng góp', 'Please enter a contribution type name'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -56,8 +58,8 @@ const EditContributionTypeModal = ({ isOpen, onClose, contributionType, onRefres
       });
 
       toast({
-        title: 'Success',
-        description: 'Contribution type updated successfully',
+        title: tr('Thành công', 'Success'),
+        description: tr('Cập nhật loại đóng góp thành công', 'Contribution type updated successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
@@ -67,8 +69,8 @@ const EditContributionTypeModal = ({ isOpen, onClose, contributionType, onRefres
       onRefresh();
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Unable to update contribution type, please try again later.',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể cập nhật loại đóng góp, vui lòng thử lại sau.', 'Unable to update contribution type, please try again later.'),
         status: 'error',
         duration: 5000,
         isClosable: true,
@@ -82,13 +84,13 @@ const EditContributionTypeModal = ({ isOpen, onClose, contributionType, onRefres
     <Modal isOpen={isOpen} onClose={onClose} size="xl">
       <ModalOverlay />
       <ModalContent>
-        <ModalHeader>Edit Contribution Type</ModalHeader>
+        <ModalHeader>{tr('Chỉnh sửa loại đóng góp', 'Edit Contribution Type')}</ModalHeader>
         <ModalCloseButton />
         <ModalBody pb={6}>
           <FormControl isRequired>
-            <FormLabel fontSize="sm" fontWeight="500">Contribution Type Name</FormLabel>
+            <FormLabel fontSize="sm" fontWeight="500">{tr('Tên loại đóng góp', 'Contribution Type Name')}</FormLabel>
             <Input
-              placeholder="Enter contribution type name"
+              placeholder={tr('Nhập tên loại đóng góp', 'Enter contribution type name')}
               value={name}
               onChange={(e) => setName(e.target.value)}
               size="lg"
@@ -98,9 +100,9 @@ const EditContributionTypeModal = ({ isOpen, onClose, contributionType, onRefres
           </FormControl>
 
           <FormControl mt={4}>
-            <FormLabel fontSize="sm" fontWeight="500">Description</FormLabel>
+            <FormLabel fontSize="sm" fontWeight="500">{tr('Mô tả', 'Description')}</FormLabel>
             <Textarea
-              placeholder="Enter contribution type description"
+              placeholder={tr('Nhập mô tả loại đóng góp', 'Enter contribution type description')}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               size="lg"
@@ -112,7 +114,7 @@ const EditContributionTypeModal = ({ isOpen, onClose, contributionType, onRefres
           <FormControl mt={4}>
             <Flex align="center">
               <FormLabel htmlFor="is-active-edit" mb="0" fontSize="sm" fontWeight="500">
-                Active Status
+                {tr('Trạng thái hoạt động', 'Active Status')}
               </FormLabel>
               <Switch 
                 id="is-active-edit" 
@@ -121,7 +123,7 @@ const EditContributionTypeModal = ({ isOpen, onClose, contributionType, onRefres
                 colorScheme="green"
               />
               <Text ml={2} fontSize="sm">
-                {isActive ? 'Active' : 'Inactive'}
+                {isActive ? tr('Đang hoạt động', 'Active') : tr('Ngừng hoạt động', 'Inactive')}
               </Text>
             </Flex>
           </FormControl>
@@ -135,9 +137,9 @@ const EditContributionTypeModal = ({ isOpen, onClose, contributionType, onRefres
             onClick={handleSubmit}
             isLoading={isLoading}
           >
-            Save
+            {tr('Lưu', 'Save')}
           </Button>
-          <Button onClick={onClose}>Cancel</Button>
+          <Button onClick={onClose}>{tr('Hủy', 'Cancel')}</Button>
         </ModalFooter>
       </ModalContent>
     </Modal>

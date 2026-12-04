@@ -20,8 +20,10 @@ import {
 } from '@chakra-ui/react';
 
 import { getUserContributionById } from 'views/admin/contributions/services/contributionService';
+import { useLanguage } from 'contexts/LanguageContext';
 
 const ContributionDetailsModal = ({ isOpen, onClose, contribution }) => {
+  const { tr, language } = useLanguage();
   const [details, setDetails] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const toast = useToast();
@@ -40,8 +42,8 @@ const ContributionDetailsModal = ({ isOpen, onClose, contribution }) => {
       setDetails(data);
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Could not load contribution details, please try again later.',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể tải chi tiết đóng góp, vui lòng thử lại sau.', 'Could not load contribution details, please try again later.'),
         status: 'error',
         duration: 5000,
         isClosable: true,
@@ -52,12 +54,12 @@ const ContributionDetailsModal = ({ isOpen, onClose, contribution }) => {
   };
 
   const formatMoney = (amount) => {
-    return amount.toLocaleString('en-US', { style: 'currency', currency: 'VND' });
+    return amount.toLocaleString('vi-VN', { style: 'currency', currency: 'VND' });
   };
 
   const formatDate = (dateString) => {
-    if (!dateString) return 'Unlimited';
-    return new Date(dateString).toLocaleDateString('en-US', {
+    if (!dateString) return tr('Không giới hạn', 'Unlimited');
+    return new Date(dateString).toLocaleDateString(language === 'vi' ? 'vi-VN' : 'en-US', {
       year: 'numeric',
       month: 'short',
       day: 'numeric'
@@ -78,7 +80,7 @@ const ContributionDetailsModal = ({ isOpen, onClose, contribution }) => {
     <Modal isOpen={isOpen} onClose={onClose} size="lg">
       <ModalOverlay />
       <ModalContent>
-        <ModalHeader>Contribution Details</ModalHeader>
+        <ModalHeader>{tr('Chi tiết khoản đóng góp', 'Contribution Details')}</ModalHeader>
         <ModalCloseButton />
         <ModalBody>
           {isLoading ? (
@@ -94,7 +96,7 @@ const ContributionDetailsModal = ({ isOpen, onClose, contribution }) => {
                   borderRadius="full" 
                   px={2}
                 >
-                  {details.status === 'ACTIVE' || details.status === 'open' ? 'Open' : 'Closed'}
+                  {details.status === 'ACTIVE' || details.status === 'open' ? tr('Đang mở', 'Open') : tr('Đã đóng', 'Closed')}
                 </Badge>
               </Flex>
 
@@ -104,31 +106,31 @@ const ContributionDetailsModal = ({ isOpen, onClose, contribution }) => {
 
               <Flex direction="column" gap={3} mb={4}>
                 <Flex justify="space-between">
-                  <Text fontWeight="bold">Contribution Type:</Text>
-                  <Text>{details.contributionTypeName || details.type?.name || 'General Contribution'}</Text>
+                  <Text fontWeight="bold">{tr('Loại đóng góp:', 'Contribution Type:')}</Text>
+                  <Text>{details.contributionTypeName || details.type?.name || tr('Đóng góp chung', 'General Contribution')}</Text>
                 </Flex>
                 <Flex justify="space-between">
-                  <Text fontWeight="bold">Your Contribution:</Text>
+                  <Text fontWeight="bold">{tr('Đóng góp của bạn:', 'Your Contribution:')}</Text>
                   <Text fontWeight="bold" color="brand.500">
                     {formatMoney(details.userContribution || 0)}
                   </Text>
                 </Flex>
                 <Flex justify="space-between">
-                  <Text fontWeight="bold">Total Collected:</Text>
+                  <Text fontWeight="bold">{tr('Tổng đã thu:', 'Total Collected:')}</Text>
                   <Text>{formatMoney(details.totalAmount || details.collected || 0)}</Text>
                 </Flex>
                 {(details.targetAmount || details.target) && (
                   <Flex justify="space-between">
-                    <Text fontWeight="bold">Target:</Text>
+                    <Text fontWeight="bold">{tr('Mục tiêu:', 'Target:')}</Text>
                     <Text>{formatMoney(details.targetAmount || details.target)}</Text>
                   </Flex>
                 )}
                 <Flex justify="space-between">
-                  <Text fontWeight="bold">Start Date:</Text>
+                  <Text fontWeight="bold">{tr('Ngày bắt đầu:', 'Start Date:')}</Text>
                   <Text>{formatDate(details.startDate)}</Text>
                 </Flex>
                 <Flex justify="space-between">
-                  <Text fontWeight="bold">End Date:</Text>
+                  <Text fontWeight="bold">{tr('Ngày kết thúc:', 'End Date:')}</Text>
                   <Text>{formatDate(details.endDate)}</Text>
                 </Flex>
               </Flex>
@@ -136,11 +138,11 @@ const ContributionDetailsModal = ({ isOpen, onClose, contribution }) => {
               {/* Progress */}
               <Box mb={4}>
                 <Flex justify="space-between" mb={1}>
-                  <Text fontSize="sm">Progress</Text>
+                  <Text fontSize="sm">{tr('Tiến độ', 'Progress')}</Text>
                   <Text fontSize="sm">
                     {(details.targetAmount || details.target) 
                       ? `${Math.round(getProgressPercentage())}%` 
-                      : 'Unlimited'}
+                      : tr('Không giới hạn', 'Unlimited')}
                   </Text>
                 </Flex>
                 <Progress 
@@ -154,7 +156,7 @@ const ContributionDetailsModal = ({ isOpen, onClose, contribution }) => {
               {/* Transaction history */}
               {details.transactions && details.transactions.length > 0 && (
                 <>
-                  <Text fontWeight="bold" mt={6} mb={3}>Your Transaction History</Text>
+                  <Text fontWeight="bold" mt={6} mb={3}>{tr('Lịch sử giao dịch của bạn', 'Your Transaction History')}</Text>
                   <Box borderWidth="1px" borderRadius="lg" p={3}>
                     {details.transactions.map((transaction, index) => (
                       <Box key={index} mb={index !== details.transactions.length - 1 ? 3 : 0}>
@@ -168,8 +170,8 @@ const ContributionDetailsModal = ({ isOpen, onClose, contribution }) => {
                         </Flex>
                         <Text fontSize="sm" color="gray.500">
                           {transaction.status === 'COMPLETED' 
-                            ? 'Completed' 
-                            : 'Pending'}
+                            ? tr('Hoàn thành', 'Completed')
+                            : tr('Đang chờ', 'Pending')}
                         </Text>
                         {index !== details.transactions.length - 1 && <Divider my={2} />}
                       </Box>
@@ -179,13 +181,13 @@ const ContributionDetailsModal = ({ isOpen, onClose, contribution }) => {
               )}
             </Box>
           ) : (
-            <Text>No contribution details found.</Text>
+            <Text>{tr('Không tìm thấy chi tiết khoản đóng góp.', 'No contribution details found.')}</Text>
           )}
         </ModalBody>
 
         <ModalFooter>
           <Button variant="brand" onClick={onClose}>
-            Close
+            {tr('Đóng', 'Close')}
           </Button>
         </ModalFooter>
       </ModalContent>

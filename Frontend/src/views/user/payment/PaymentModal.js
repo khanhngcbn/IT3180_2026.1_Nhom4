@@ -18,8 +18,10 @@ import {
 import { useState, useEffect } from 'react';
 import { CopyIcon } from '@chakra-ui/icons';
 import axios from 'axios';
+import { useLanguage } from 'contexts/LanguageContext';
 
 const PaymentModal = ({ isOpen, onClose, id }) => {
+  const { tr } = useLanguage();
   const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
   const textColor = useColorModeValue('secondaryGray.900', 'white');
   const [qrData, setQrData] = useState({ qrCodeUrl: '', referenceCode: '' });
@@ -52,7 +54,7 @@ const PaymentModal = ({ isOpen, onClose, id }) => {
       setError('');
     } catch (err) {
       console.error('Error fetching data:', err);
-      setError('Failed to load data. Please try again.');
+      setError(tr('Không thể tải dữ liệu. Vui lòng thử lại.', 'Failed to load data. Please try again.'));
       setQrData({ qrCodeUrl: '', referenceCode: '' });
       setBillData(null);
     } finally {
@@ -84,7 +86,7 @@ const PaymentModal = ({ isOpen, onClose, id }) => {
       <ModalContent>
         <ModalHeader>
           <Text fontSize="lg" fontWeight="700" color={textColor}>
-            Payment QR Code
+            {tr('Mã QR Thanh toán', 'Payment QR Code')}
           </Text>
         </ModalHeader>
         <ModalCloseButton />
@@ -113,22 +115,22 @@ const PaymentModal = ({ isOpen, onClose, id }) => {
                           color={textColor}
                           mb="8px"
                         >
-                          Bạn đang thanh toán cho bill sau:
+                          {tr('Bạn đang thanh toán cho hóa đơn sau:', 'You are paying for the following bill:')}
                         </Text>
                         <Text fontSize="sm" color={textColor}>
-                          Căn hộ: {billData.apartmentNumber}
+                          {tr('Căn hộ:', 'Apartment:')} {billData.apartmentNumber}
                         </Text>
                         <Text fontSize="sm" color={textColor}>
-                          Loại phí: {billData.billType}
+                          {tr('Loại phí:', 'Bill Type:')} {billData.billType}
                         </Text>
                         <Text fontSize="sm" color={textColor}>
-                          Số tiền: {billData.amount.toLocaleString()} ₫
+                          {tr('Số tiền:', 'Amount:')} {billData.amount.toLocaleString()} ₫
                         </Text>
                         <Text fontSize="sm" color={textColor}>
-                          Hạn thanh toán: {billData.dueDate}
+                          {tr('Hạn thanh toán:', 'Due Date:')} {billData.dueDate}
                         </Text>
                         <Text fontSize="sm" color={textColor}>
-                          Mô tả: {billData.description}
+                          {tr('Mô tả:', 'Description:')} {billData.description}
                         </Text>
                       </Box>
                     )}
@@ -136,7 +138,7 @@ const PaymentModal = ({ isOpen, onClose, id }) => {
                       <Box>
                         <Image
                           src={qrData.qrCodeUrl}
-                          alt="Payment QR Code"
+                          alt={tr('Mã QR Thanh toán', 'Payment QR Code')}
                           boxSize="200px"
                           objectFit="contain"
                           borderRadius="10px"
@@ -144,7 +146,7 @@ const PaymentModal = ({ isOpen, onClose, id }) => {
                       </Box>
                     ) : (
                       <Text fontSize="sm" fontWeight="500" color={textColor}>
-                        No QR code available
+                        {tr('Không có mã QR khả dụng', 'No QR code available')}
                       </Text>
                     )}
                     {qrData.referenceCode && (
@@ -155,7 +157,7 @@ const PaymentModal = ({ isOpen, onClose, id }) => {
                           color={textColor}
                           mb="8px"
                         >
-                          Reference Code: {qrData.referenceCode}
+                          {tr('Mã tham chiếu:', 'Reference Code:')} {qrData.referenceCode}
                         </Text>
                         <Text
                           fontSize="sm"
@@ -163,7 +165,10 @@ const PaymentModal = ({ isOpen, onClose, id }) => {
                           color={textColor}
                           maxW="400px"
                         >
-                          Scan the QR code above with your banking app to make the payment. Please include the reference code in your transaction for verification.
+                          {tr(
+                            'Quét mã QR ở trên bằng ứng dụng ngân hàng để thanh toán. Vui lòng giữ nguyên mã tham chiếu trong nội dung chuyển khoản để xác minh.',
+                            'Scan the QR code above with your banking app to make the payment. Please include the reference code in your transaction for verification.'
+                          )}
                         </Text>
                       </Box>
                     )}
@@ -174,16 +179,17 @@ const PaymentModal = ({ isOpen, onClose, id }) => {
                         color={textColor}
                         mb="8px"
                       >
-                        Người dùng có thể chuyển khoản theo định danh sau:
+                        {tr('Người dùng có thể chuyển khoản theo thông tin sau:', 'You can also transfer manually using the details below:')}
                       </Text>
                       <Text fontSize="sm" color={textColor}>
-                        Ngân hàng: MBBank
+                        {tr('Ngân hàng:', 'Bank:')} MBBank
                       </Text>
                       <Flex align="center">
                         <Text fontSize="sm" color={textColor}>
-                          Số tài khoản: 0353856748
+                          {tr('Số tài khoản:', 'Account Number:')} 0353856748
                         </Text>
                         <IconButton
+                          aria-label={tr('Sao chép số tài khoản', 'Copy account number')}
                           icon={<CopyIcon />}
                           size="xs"
                           ml="8px"
@@ -191,13 +197,14 @@ const PaymentModal = ({ isOpen, onClose, id }) => {
                         />
                       </Flex>
                       <Text fontSize="sm" color={textColor}>
-                        Chủ tài khoản: NGUYEN TAN DUNG
+                        {tr('Chủ tài khoản:', 'Account Holder:')} NGUYEN TAN DUNG
                       </Text>
                       <Flex align="center">
                         <Text fontSize="sm" color={textColor}>
-                          Số tiền: {billData?.amount.toLocaleString() || '50'} ₫
+                          {tr('Số tiền:', 'Amount:')} {billData?.amount.toLocaleString() || '50'} ₫
                         </Text>
                         <IconButton
+                          aria-label={tr('Sao chép số tiền', 'Copy amount')}
                           icon={<CopyIcon />}
                           size="xs"
                           ml="8px"
@@ -210,12 +217,13 @@ const PaymentModal = ({ isOpen, onClose, id }) => {
                       </Flex>
                       <Flex align="center">
                         <Text fontSize="sm" color={textColor}>
-                          Nội dung chuyển khoản:{' '}
+                          {tr('Nội dung chuyển khoản:', 'Transfer Content:')}{' '}
                           {qrData.referenceCode
                             ? `${qrData.referenceCode} ${billData?.description || ''}`
-                            : 'Reference Code + Description'}
+                            : tr('Mã tham chiếu + Mô tả', 'Reference Code + Description')}
                         </Text>
                         <IconButton
+                          aria-label={tr('Sao chép nội dung chuyển khoản', 'Copy transfer content')}
                           icon={<CopyIcon />}
                           size="xs"
                           ml="8px"
@@ -250,7 +258,7 @@ const PaymentModal = ({ isOpen, onClose, id }) => {
                 isLoading={isLoading}
                 mr="8px"
               >
-                Regenerate QR Code
+                {tr('Tạo lại mã QR', 'Regenerate QR Code')}
               </Button>
               <Button
                 variant="darkBrand"
@@ -264,7 +272,7 @@ const PaymentModal = ({ isOpen, onClose, id }) => {
                 isDisabled={isLoading || !qrData.qrCodeUrl}
                 mr="8px"
               >
-                Download QR Code
+                {tr('Tải mã QR', 'Download QR Code')}
               </Button>
             </>
           )}
@@ -278,7 +286,7 @@ const PaymentModal = ({ isOpen, onClose, id }) => {
             py="5px"
             onClick={onClose}
           >
-            Close
+            {tr('Đóng', 'Close')}
           </Button>
         </ModalFooter>
       </ModalContent>

@@ -19,8 +19,10 @@ import {
 } from '@chakra-ui/react';
 
 import { createContributionType } from '../services/contributionService';
+import { useLanguage } from 'contexts/LanguageContext';
 
 const AddContributionTypeModal = ({ isOpen, onClose, onRefresh }) => {
+  const { tr } = useLanguage();
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [isActive, setIsActive] = useState(true);
@@ -30,8 +32,8 @@ const AddContributionTypeModal = ({ isOpen, onClose, onRefresh }) => {
   const handleSubmit = async () => {
     if (!name) {
       toast({
-        title: 'Error',
-        description: 'Please enter a contribution type name',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Vui lòng nhập tên loại đóng góp', 'Please enter a contribution type name'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -48,8 +50,8 @@ const AddContributionTypeModal = ({ isOpen, onClose, onRefresh }) => {
       });
 
       toast({
-        title: 'Success',
-        description: 'Contribution type created successfully',
+        title: tr('Thành công', 'Success'),
+        description: tr('Tạo loại đóng góp thành công', 'Contribution type created successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
@@ -64,8 +66,8 @@ const AddContributionTypeModal = ({ isOpen, onClose, onRefresh }) => {
       onRefresh();
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Unable to create contribution type, please try again later.',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể tạo loại đóng góp, vui lòng thử lại sau.', 'Unable to create contribution type, please try again later.'),
         status: 'error',
         duration: 5000,
         isClosable: true,
@@ -85,13 +87,13 @@ const AddContributionTypeModal = ({ isOpen, onClose, onRefresh }) => {
     <Modal isOpen={isOpen} onClose={handleClose} size="xl">
       <ModalOverlay />
       <ModalContent>
-        <ModalHeader>Add Contribution Type</ModalHeader>
+        <ModalHeader>{tr('Thêm loại đóng góp', 'Add Contribution Type')}</ModalHeader>
         <ModalCloseButton />
         <ModalBody pb={6}>
           <FormControl isRequired>
-            <FormLabel fontSize="sm" fontWeight="500">Contribution Type Name</FormLabel>
+            <FormLabel fontSize="sm" fontWeight="500">{tr('Tên loại đóng góp', 'Contribution Type Name')}</FormLabel>
             <Input
-              placeholder="Enter contribution type name"
+              placeholder={tr('Nhập tên loại đóng góp', 'Enter contribution type name')}
               value={name}
               onChange={(e) => setName(e.target.value)}
               size="lg"
@@ -101,9 +103,9 @@ const AddContributionTypeModal = ({ isOpen, onClose, onRefresh }) => {
           </FormControl>
 
           <FormControl mt={4}>
-            <FormLabel fontSize="sm" fontWeight="500">Description</FormLabel>
+            <FormLabel fontSize="sm" fontWeight="500">{tr('Mô tả', 'Description')}</FormLabel>
             <Textarea
-              placeholder="Enter contribution type description"
+              placeholder={tr('Nhập mô tả loại đóng góp', 'Enter contribution type description')}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               size="lg"
@@ -115,7 +117,7 @@ const AddContributionTypeModal = ({ isOpen, onClose, onRefresh }) => {
           <FormControl mt={4}>
             <Flex align="center">
               <FormLabel htmlFor="is-active" mb="0" fontSize="sm" fontWeight="500">
-                Active Status
+                {tr('Trạng thái hoạt động', 'Active Status')}
               </FormLabel>
               <Switch 
                 id="is-active" 
@@ -124,7 +126,7 @@ const AddContributionTypeModal = ({ isOpen, onClose, onRefresh }) => {
                 colorScheme="green"
               />
               <Text ml={2} fontSize="sm">
-                {isActive ? 'Active' : 'Inactive'}
+                {isActive ? tr('Đang hoạt động', 'Active') : tr('Ngừng hoạt động', 'Inactive')}
               </Text>
             </Flex>
           </FormControl>
@@ -138,9 +140,9 @@ const AddContributionTypeModal = ({ isOpen, onClose, onRefresh }) => {
             onClick={handleSubmit}
             isLoading={isLoading}
           >
-            Create
+            {tr('Tạo mới', 'Create')}
           </Button>
-          <Button onClick={handleClose}>Cancel</Button>
+          <Button onClick={handleClose}>{tr('Hủy', 'Cancel')}</Button>
         </ModalFooter>
       </ModalContent>
     </Modal>

@@ -39,11 +39,13 @@ import {
   import { MdCheckCircle, MdCancel, MdHourglassEmpty, MdAutorenew } from 'react-icons/md';
   import Card from 'components/card/Card';
   import TableMenu from 'components/menu/TableMenu'; // Renamed to avoid conflict with Chakra's Menu
+  import { useLanguage } from 'contexts/LanguageContext';
 
   const columnHelper = createColumnHelper();
   const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
 
   export default function ComplaintTable({ tableData, columnsConfig, refreshData }) {
+    const { tr, language } = useLanguage();
     const [sorting, setSorting] = React.useState([]);
     const textColor = useColorModeValue('secondaryGray.900', 'white');
     const borderColor = useColorModeValue('gray.200', 'whiteAlpha.100');
@@ -81,21 +83,21 @@ import {
 
           if (response.ok) {
             toast({
-              title: 'Status Updated!',
-              description: 'Complaint status has been successfully updated.',
+              title: tr('Cập nhật trạng thái thành công!', 'Status Updated!'),
+              description: tr('Trạng thái khiếu nại đã được cập nhật thành công.', 'Complaint status has been successfully updated.'),
               status: 'success',
               duration: 2000,
               isClosable: true,
             });
             refreshData();
           } else {
-            throw new Error(data?.message || `Error updating status (${response.status})`);
+            throw new Error(data?.message || tr(`Lỗi cập nhật trạng thái (${response.status})`, `Error updating status (${response.status})`));
           }
         } catch (err) {
           console.error('Status Update Error:', err);
           toast({
-            title: 'Update Failed!',
-            description: err.message || 'Error updating status, please try later.',
+            title: tr('Cập nhật thất bại!', 'Update Failed!'),
+            description: err.message || tr('Lỗi khi cập nhật trạng thái, vui lòng thử lại sau.', 'Error updating status, please try later.'),
             status: 'error',
             duration: 2000,
             isClosable: true,
@@ -128,12 +130,12 @@ import {
     }, [searchTerm, originalData]);
 
     const generateColumns = (columnsConfig) => {
-      return columnsConfig.map(({ Header, accessor }) =>
+      return columnsConfig.map(({ Header, HeaderVi, accessor }) =>
         columnHelper.accessor(accessor, {
           id: accessor,
           header: () => (
             <Text fontSize={{ sm: '10px', lg: '12px' }} color="gray.400">
-              {Header}
+              {language === 'vi' && HeaderVi ? HeaderVi : Header}
             </Text>
           ),
           cell: (info) => {
@@ -142,22 +144,22 @@ import {
               let statusText, icon, iconColor;
               switch (value) {
                 case 'PENDING':
-                  statusText = 'Pending';
+                  statusText = tr('Chờ xử lý', 'Pending');
                   icon = MdHourglassEmpty;
                   iconColor = 'yellow.500';
                   break;
                 case 'IN_PROGRESS':
-                  statusText = 'In Progress';
+                  statusText = tr('Đang xử lý', 'In Progress');
                   icon = MdAutorenew;
                   iconColor = 'blue.500';
                   break;
                 case 'RESOLVED':
-                  statusText = 'Resolved';
+                  statusText = tr('Đã giải quyết', 'Resolved');
                   icon = MdCheckCircle;
                   iconColor = 'green.500';
                   break;
                 case 'REJECTED':
-                  statusText = 'Rejected';
+                  statusText = tr('Từ chối', 'Rejected');
                   icon = MdCancel;
                   iconColor = 'red.500';
                   break;
@@ -185,16 +187,16 @@ import {
                     </MenuButton>
                     <MenuList>
                       <MenuItem onClick={() => handleStatusChange(info.row.original.id, 'IN_PROGRESS')}>
-                        In Progress
+                        {tr('Đang xử lý', 'In Progress')}
                       </MenuItem>
                       <MenuItem onClick={() => handleStatusChange(info.row.original.id, 'PENDING')}>
-                        Pending
+                        {tr('Chờ xử lý', 'Pending')}
                       </MenuItem>
                       <MenuItem onClick={() => handleStatusChange(info.row.original.id, 'RESOLVED')}>
-                        Resolved
+                        {tr('Đã giải quyết', 'Resolved')}
                       </MenuItem>
                       <MenuItem onClick={() => handleStatusChange(info.row.original.id, 'REJECTED')}>
-                        Rejected
+                        {tr('Từ chối', 'Rejected')}
                       </MenuItem>
                     </MenuList>
                   </Menu>
@@ -215,7 +217,7 @@ import {
                           contentDisclosure.onOpen();
                         }}
                       >
-                        View more
+                        {tr('Xem thêm', 'View more')}
                       </Link>
                       </Text>
                     </Flex>
@@ -269,7 +271,7 @@ import {
               lineHeight="100%"
               mr="12px"
             >
-              All Complaints
+              {tr('Tất cả khiếu nại', 'All Complaints')}
             </Text>
           </Flex>
           <Flex align="center">
@@ -280,7 +282,7 @@ import {
               lineHeight="100%"
               mr="12px"
             >
-              Export to
+              {tr('Xuất dữ liệu', 'Export to')}
             </Text>
             <TableMenu />
           </Flex>
@@ -289,7 +291,7 @@ import {
           <>
             <Box px="25px" mb="12px">
               <Input
-                placeholder="Search by title..."
+                placeholder={tr('Tìm kiếm theo tiêu đề...', 'Search by title...')}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 size="md"
@@ -351,7 +353,7 @@ import {
                 isDisabled={currentPage === 1}
                 mr={2}
               >
-                Previous
+                {tr('Trước', 'Previous')}
               </Button>
               {[...Array(totalPages)].map((_, index) => (
                 <Button
@@ -370,7 +372,7 @@ import {
                 isDisabled={currentPage === totalPages}
                 ml={2}
               >
-                Next
+                {tr('Sau', 'Next')}
               </Button>
             </Flex>
           </>
@@ -378,7 +380,7 @@ import {
         <Modal isOpen={contentDisclosure.isOpen} onClose={contentDisclosure.onClose} size="2xl">
           <ModalOverlay />
           <ModalContent>
-            <ModalHeader>Full Complaint Content</ModalHeader>
+            <ModalHeader>{tr('Nội dung đầy đủ khiếu nại', 'Full Complaint Content')}</ModalHeader>
             <ModalCloseButton />
             <ModalBody>
               <Text>{selectedContent}</Text>
@@ -394,7 +396,7 @@ import {
                 py="5px"
                 onClick={contentDisclosure.onClose}
               >
-                Close
+                {tr('Đóng', 'Close')}
               </Button>
             </ModalFooter>
           </ModalContent>

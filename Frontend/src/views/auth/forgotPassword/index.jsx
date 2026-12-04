@@ -51,6 +51,7 @@ import illustration from 'assets/img/auth/auth.png';
 import { FcGoogle } from 'react-icons/fc';
 import { MdOutlineRemoveRedEye } from 'react-icons/md';
 import { RiEyeCloseLine } from 'react-icons/ri';
+import { useLanguage } from 'contexts/LanguageContext';
 const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
 // 🔹 Hàm kiểm tra token hết hạn
 const isTokenExpired = (token) => {
@@ -66,6 +67,7 @@ function SignIn() {
   // Chakra color mode
   const navigate = useNavigate(); // 🔹 Phải khai báo useNavigate() ở đây
   const toast = useToast(); // 🔹 Hook để hiển thị thông báo
+  const { tr } = useLanguage();
   const textColor = useColorModeValue('navy.700', 'white');
   const textColorSecondary = 'gray.400';
   const textColorDetails = useColorModeValue('navy.700', 'secondaryGray.600');
@@ -103,8 +105,8 @@ function SignIn() {
       
       if (resendData.message === 'OTP sent successfully') {
         toast({
-          title: 'Username Verification Successful!',
-          description: 'Sending OTP code to your email',
+          title: tr('Xác thực tên đăng nhập thành công!', 'Username Verification Successful!'),
+          description: tr('Đang gửi mã OTP tới email của bạn', 'Sending OTP code to your email'),
           status: 'success',
           duration: 1000,
           isClosable: true,
@@ -116,22 +118,24 @@ function SignIn() {
         }, 2000);
       }else if (resendData.message === 'Phiên đăng ký đã hết hạn!') {
         toast({
-            title: 'Verification Failed!',
-            description: 'Session is outdated',
+            title: tr('Xác thực thất bại!', 'Verification Failed!'),
+            description: tr('Phiên đã hết hạn', 'Session is outdated'),
             status: 'error',
             duration: 2000,
             isClosable: true,
           });
   
+        const savedLang = localStorage.getItem('app_language');
         localStorage.clear();
+        if (savedLang) localStorage.setItem('app_language', savedLang);
         setTimeout(() => {
           navigate('/auth/sign-up');
         }, 2000);
       }
       else if (resendData.message === 'OTP không đúng. Vui lòng thử lại!!') {
         toast({
-            title: 'Verification Failed!',
-            description: 'OTP is wrong. Please try again!',
+            title: tr('Xác thực thất bại!', 'Verification Failed!'),
+            description: tr('Mã OTP không đúng. Vui lòng thử lại!', 'OTP is wrong. Please try again!'),
             status: 'error',
             duration: 2000,
             isClosable: true,
@@ -140,15 +144,17 @@ function SignIn() {
       }
        else {
         toast({
-          title: 'Verification Failed!',
-          description: 'Session is outdated',
+          title: tr('Xác thực thất bại!', 'Verification Failed!'),
+          description: tr('Phiên đã hết hạn', 'Session is outdated'),
           status: 'error',
           duration: 2000,
           isClosable: true,
         });
 
           
+        const savedLang = localStorage.getItem('app_language');
         localStorage.clear();
+        if (savedLang) localStorage.setItem('app_language', savedLang);
         setTimeout(() => {
           navigate('/auth/sign-up');
         }, 2000);
@@ -156,8 +162,8 @@ function SignIn() {
     } catch (error) {
       console.error('Error sending OTP:', error);
       toast({
-        title: 'Connection Error!',
-        description: 'Please try again later.',
+        title: tr('Lỗi kết nối!', 'Connection Error!'),
+        description: tr('Vui lòng thử lại sau.', 'Please try again later.'),
         status: 'error',
         duration: 2000,
         isClosable: true,
@@ -183,7 +189,7 @@ function SignIn() {
       >
         <Box me="auto">
           <Heading color={textColor} fontSize="36px" mb="10px">
-            Change Password
+            {tr('Đổi mật khẩu', 'Change Password')}
           </Heading>
           <Text
             mb="36px"
@@ -192,7 +198,7 @@ function SignIn() {
             fontWeight="400"
             fontSize="md"
           >
-            Enter your usename to change your password
+            {tr('Nhập tên đăng nhập để đặt lại mật khẩu của bạn', 'Enter your username to change your password')}
           </Text>
         </Box>
         <Flex
@@ -221,12 +227,12 @@ function SignIn() {
             _focus={googleActive}
           >
             <Icon as={FcGoogle} w="20px" h="20px" me="10px" />
-            Sign in with Google
+            {tr('Đăng nhập với Google', 'Sign in with Google')}
           </Button>
           <Flex align="center" mb="25px">
             <HSeparator />
             <Text color="gray.400" mx="14px">
-              or
+              {tr('hoặc', 'or')}
             </Text>
             <HSeparator />
           </Flex>
@@ -238,7 +244,7 @@ function SignIn() {
               color={textColor}
               display="flex"
             >
-              Username<Text color={brandStars}>*</Text>
+              {tr('Tên đăng nhập', 'Username')}<Text color={brandStars}>*</Text>
             </FormLabel>
             <InputGroup size="md">
               <Input
@@ -266,7 +272,7 @@ function SignIn() {
               mb="24px"
               onClick={handleSend}
             >
-              Submit
+              {tr('Gửi yêu cầu', 'Submit')}
             </Button>
           </FormControl>
           <Flex
@@ -277,7 +283,7 @@ function SignIn() {
             mt="0px"
           >
             <Text color={textColorDetails} fontWeight="400" fontSize="14px">
-              Not registered yet?
+              {tr('Chưa có tài khoản?', 'Not registered yet?')}
               <NavLink to="/auth/sign-up">
                 <Text
                   color={textColorBrand}
@@ -285,7 +291,7 @@ function SignIn() {
                   ms="5px"
                   fontWeight="500"
                 >
-                  Create an Account
+                  {tr('Tạo tài khoản mới', 'Create an Account')}
                 </Text>
               </NavLink>
             </Text>

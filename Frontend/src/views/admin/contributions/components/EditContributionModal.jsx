@@ -19,8 +19,10 @@ import {
 } from '@chakra-ui/react';
 
 import { updateContribution, getContributionTypeFormData } from '../services/contributionService';
+import { useLanguage } from 'contexts/LanguageContext';
 
 const EditContributionModal = ({ isOpen, onClose, contribution, onRefresh }) => {
+  const { tr } = useLanguage();
   const [formData, setFormData] = useState({
     name: '',
     typeId: '',
@@ -53,8 +55,8 @@ const EditContributionModal = ({ isOpen, onClose, contribution, onRefresh }) => 
       setContributionTypes(data.types || []);
     } catch (error) {
       toast({
-        title: 'Lỗi',
-        description: 'Không thể tải danh sách loại đóng góp',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể tải danh sách loại đóng góp', 'Unable to load contribution types'),
         status: 'error',
         duration: 5000,
         isClosable: true,
@@ -73,8 +75,8 @@ const EditContributionModal = ({ isOpen, onClose, contribution, onRefresh }) => 
   const handleSubmit = async () => {
     if (!formData.name) {
       toast({
-        title: 'Lỗi',
-        description: 'Vui lòng nhập tên đóng góp',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Vui lòng nhập tên đóng góp', 'Please enter a contribution name'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -91,8 +93,8 @@ const EditContributionModal = ({ isOpen, onClose, contribution, onRefresh }) => 
 
       await updateContribution(contribution.id, payload);
       toast({
-        title: 'Thành công',
-        description: 'Đã cập nhật đóng góp',
+        title: tr('Thành công', 'Success'),
+        description: tr('Đã cập nhật đóng góp', 'Contribution updated successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
@@ -102,8 +104,8 @@ const EditContributionModal = ({ isOpen, onClose, contribution, onRefresh }) => 
       onRefresh();
     } catch (error) {
       toast({
-        title: 'Lỗi',
-        description: 'Không thể cập nhật đóng góp, vui lòng thử lại sau.',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể cập nhật đóng góp, vui lòng thử lại sau.', 'Unable to update contribution, please try again later.'),
         status: 'error',
         duration: 5000,
         isClosable: true,
@@ -117,24 +119,24 @@ const EditContributionModal = ({ isOpen, onClose, contribution, onRefresh }) => 
     <Modal isOpen={isOpen} onClose={onClose} size="lg">
       <ModalOverlay />
       <ModalContent>
-        <ModalHeader>Chỉnh Sửa Đóng Góp</ModalHeader>
+        <ModalHeader>{tr('Chỉnh sửa đóng góp', 'Edit Contribution')}</ModalHeader>
         <ModalCloseButton />
         <ModalBody pb={6}>
           <FormControl isRequired mb={4}>
-            <FormLabel>Tên đóng góp</FormLabel>
+            <FormLabel>{tr('Tên đóng góp', 'Contribution Name')}</FormLabel>
             <Input
               name="name"
-              placeholder="Nhập tên đóng góp"
+              placeholder={tr('Nhập tên đóng góp', 'Enter contribution name')}
               value={formData.name}
               onChange={handleChange}
             />
           </FormControl>
 
           <FormControl mb={4}>
-            <FormLabel>Loại đóng góp</FormLabel>
+            <FormLabel>{tr('Loại đóng góp', 'Contribution Type')}</FormLabel>
             <Select
               name="typeId"
-              placeholder="Chọn loại đóng góp"
+              placeholder={tr('Chọn loại đóng góp', 'Select contribution type')}
               value={formData.typeId}
               onChange={handleChange}
             >
@@ -147,22 +149,22 @@ const EditContributionModal = ({ isOpen, onClose, contribution, onRefresh }) => 
           </FormControl>
 
           <FormControl mb={4}>
-            <FormLabel>Mô tả</FormLabel>
+            <FormLabel>{tr('Mô tả', 'Description')}</FormLabel>
             <Textarea
               name="description"
-              placeholder="Nhập mô tả đóng góp"
+              placeholder={tr('Nhập mô tả đóng góp', 'Enter contribution description')}
               value={formData.description}
               onChange={handleChange}
             />
           </FormControl>
 
           <FormControl mb={4}>
-            <FormLabel>Mục tiêu (để trống nếu không giới hạn)</FormLabel>
+            <FormLabel>{tr('Mục tiêu (để trống nếu không giới hạn)', 'Target Amount (leave empty if unlimited)')}</FormLabel>
             <InputGroup>
               <Input
                 name="target"
                 type="number"
-                placeholder="Nhập mục tiêu đóng góp"
+                placeholder={tr('Nhập mục tiêu đóng góp', 'Enter target amount')}
                 value={formData.target}
                 onChange={handleChange}
               />
@@ -171,7 +173,7 @@ const EditContributionModal = ({ isOpen, onClose, contribution, onRefresh }) => 
           </FormControl>
 
           <FormControl mb={4}>
-            <FormLabel>Ngày bắt đầu</FormLabel>
+            <FormLabel>{tr('Ngày bắt đầu', 'Start Date')}</FormLabel>
             <Input
               name="startDate"
               type="date"
@@ -181,7 +183,7 @@ const EditContributionModal = ({ isOpen, onClose, contribution, onRefresh }) => 
           </FormControl>
 
           <FormControl mb={4}>
-            <FormLabel>Ngày kết thúc (để trống nếu không giới hạn)</FormLabel>
+            <FormLabel>{tr('Ngày kết thúc (để trống nếu không giới hạn)', 'End Date (leave empty if unlimited)')}</FormLabel>
             <Input
               name="endDate"
               type="date"
@@ -198,9 +200,9 @@ const EditContributionModal = ({ isOpen, onClose, contribution, onRefresh }) => 
             onClick={handleSubmit}
             isLoading={isLoading}
           >
-            Lưu
+            {tr('Lưu', 'Save')}
           </Button>
-          <Button onClick={onClose}>Hủy</Button>
+          <Button onClick={onClose}>{tr('Hủy', 'Cancel')}</Button>
         </ModalFooter>
       </ModalContent>
     </Modal>

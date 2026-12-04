@@ -22,9 +22,11 @@ import {
 } from '@chakra-ui/react';
 import api from 'services/apiConfig';
 import { FaCar, FaBuilding, FaDoorOpen, FaArrowUp, FaMotorcycle, FaSwimmingPool, FaCheck } from 'react-icons/fa';
+import { useLanguage } from 'contexts/LanguageContext';
 const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
 
 export default function ParkingBookingPage() {
+    const { tr, language } = useLanguage();
     const {colorMode} = useColorMode();
     const toast = useToast();
 
@@ -102,7 +104,7 @@ export default function ParkingBookingPage() {
                 });
             } catch (error) {
                 toast({
-                    title: 'Error fetching available parking lots',
+                    title: tr('Lỗi khi tải danh sách chỗ đậu xe trống', 'Error fetching available parking lots'),
                     description: error.message,
                     status: 'error',
                     duration: 3000,
@@ -140,7 +142,7 @@ export default function ParkingBookingPage() {
                     }
                 } catch (error) {
                     toast({
-                        title: 'Error fetching apartment numbers',
+                        title: tr('Lỗi khi tải danh sách số căn hộ', 'Error fetching apartment numbers'),
                         description: error.message,
                         status: 'error',
                         duration: 3000,
@@ -171,7 +173,7 @@ export default function ParkingBookingPage() {
             setBookingDetail(response.data);
         } catch (error) {
             toast({
-                title: 'Lỗi khi lấy thông tin chỗ đậu',
+                title: tr('Lỗi khi lấy thông tin chỗ đậu', 'Error fetching parking spot information'),
                 description: error.message,
                 status: 'error',
                 duration: 3000,
@@ -212,7 +214,7 @@ export default function ParkingBookingPage() {
                 mb="20px"
                 textAlign="center"
             >
-                Parking Spot Booking
+                {tr('Quản lý bãi đậu xe', 'Parking Spot Booking')}
             </Text>
 
             {/* Building Selection */}
@@ -227,9 +229,9 @@ export default function ParkingBookingPage() {
                     color={textColor}
                     _hover={{ borderColor: textColorBrand }}
                 >
-                    <option value="A">Building A</option>
-                    <option value="B">Building B</option>
-                    <option value="C">Building C</option>
+                    <option value="A">{tr('Tòa A', 'Building A')}</option>
+                    <option value="B">{tr('Tòa B', 'Building B')}</option>
+                    <option value="C">{tr('Tòa C', 'Building C')}</option>
                 </Select>
             </Flex>
 
@@ -239,13 +241,13 @@ export default function ParkingBookingPage() {
                     <Flex align="center" bg={badgeBg} p="10px" borderRadius="10px">
                         <FaDoorOpen size="20px" color={textColorBrand} />
                         <Text fontSize="md" fontWeight="600" color={textColorBrand} ml="5px">
-                            Entrance 1{selectedBuilding}
+                            {tr('Lối vào', 'Entrance')} 1{selectedBuilding}
                         </Text>
                     </Flex>
                     <Flex align="center" bg={badgeBg} p="10px" borderRadius="10px">
                         <FaSwimmingPool size="20px" color={textColorBrand} />
                         <Text fontSize="md" fontWeight="600" color={textColorBrand} ml="5px">
-                            Swimming Pool
+                            {tr('Hồ bơi', 'Swimming Pool')}
                         </Text>
                     </Flex>
                 </Flex>
@@ -253,13 +255,13 @@ export default function ParkingBookingPage() {
                     <Flex align="center" bg={badgeBg} p="10px" borderRadius="10px">
                         <FaDoorOpen size="20px" color={textColorBrand} />
                         <Text fontSize="md" fontWeight="600" color={textColorBrand} ml="5px">
-                            Entrance 2{selectedBuilding}
+                            {tr('Lối vào', 'Entrance')} 2{selectedBuilding}
                         </Text>
                     </Flex>
                     <Flex align="center" bg={badgeBg} p="10px" borderRadius="10px">
                         <FaBuilding size="20px" color={textColorBrand} />
                         <Text fontSize="md" fontWeight="600" color={textColorBrand} ml="5px">
-                            Shopping Center
+                            {tr('Trung tâm thương mại', 'Shopping Center')}
                         </Text>
                     </Flex>
                 </Flex>
@@ -272,13 +274,13 @@ export default function ParkingBookingPage() {
                         <Flex align="center">
                             <FaBuilding size="20px" color={textColor} />
                             <Text fontSize="lg" fontWeight="600" color={textColor} ml="5px">
-                                Building {selectedBuilding}
+                                {tr('Tòa', 'Building')} {selectedBuilding}
                             </Text>
                         </Flex>
                         <Flex align="center">
                             <FaArrowUp size="16px" color="gray.500" />
                             <Text fontSize="sm" color="gray.500" ml="5px">
-                                Near Elevator 1.{selectedBuilding}
+                                {tr('Gần thang máy', 'Near Elevator')} 1.{selectedBuilding}
                             </Text>
                         </Flex>
                     </Flex>
@@ -341,26 +343,26 @@ export default function ParkingBookingPage() {
                 <Flex align="center" bg={badgeBg} p="10px" borderRadius="10px">
                     <FaDoorOpen size="20px" color={textColorBrand} />
                     <Text fontSize="md" fontWeight="600" color={textColorBrand} ml="5px">
-                        Exit 1{selectedBuilding}
+                        {tr('Lối ra', 'Exit')} 1{selectedBuilding}
                     </Text>
                 </Flex>
                 <Flex align="center" bg={badgeBg} p="10px" borderRadius="10px">
                     <FaArrowUp size="20px" color={textColorBrand} />
                     <Text fontSize="md" fontWeight="600" color={textColorBrand} ml="5px">
-                        Residential Area
+                        {tr('Khu dân cư', 'Residential Area')}
                     </Text>
                 </Flex>
                 <Flex align="center" bg={badgeBg} p="10px" borderRadius="10px">
                     <FaDoorOpen size="20px" color={textColorBrand} />
                     <Text fontSize="md" fontWeight="600" color={textColorBrand} ml="5px">
-                        Exit 2{selectedBuilding}
+                        {tr('Lối ra', 'Exit')} 2{selectedBuilding}
                     </Text>
                 </Flex>
             </Flex>
             <Modal isOpen={isViewingModalOpen} onClose={() => setIsViewingModalOpen(false)}>
                 <ModalOverlay />
                 <ModalContent bg={modalBg} color={textColor}>
-                    <ModalHeader color={textColor}>Thông tin chỗ đã đặt</ModalHeader>
+                    <ModalHeader color={textColor}>{tr('Thông tin chỗ đã đặt', 'Booked Spot Information')}</ModalHeader>
                     <ModalCloseButton />
                     <ModalBody>
                         {loadingDetail ? (
@@ -370,21 +372,21 @@ export default function ParkingBookingPage() {
                         ) : bookingDetail ? (
                             <>
                                 <FormControl mb="4">
-                                    <FormLabel color={textColor}>Mã chỗ đậu</FormLabel>
+                                    <FormLabel color={textColor}>{tr('Mã chỗ đậu', 'Parking Lot Code')}</FormLabel>
                                     <Input value={bookingDetail.parkingLot.lotCode} isReadOnly bg={inputBg} color={textColor} borderColor={inputBorderColor} />
                                 </FormControl>
                                 <FormControl mb="4">
-                                    <FormLabel color={textColor}>Căn hộ</FormLabel>
+                                    <FormLabel color={textColor}>{tr('Căn hộ', 'Apartment')}</FormLabel>
                                     <Input value={bookingDetail.apartmentNumber} isReadOnly bg={inputBg} color={textColor} borderColor={inputBorderColor} />
                                 </FormControl>
                                 <FormControl mb="4">
-                                    <FormLabel color={textColor}>Biển số</FormLabel>
+                                    <FormLabel color={textColor}>{tr('Biển số', 'License Plate')}</FormLabel>
                                     <Input value={bookingDetail.licensePlate} isReadOnly bg={inputBg} color={textColor} borderColor={inputBorderColor} />
                                 </FormControl>
                                 <FormControl mb="4">
-                                    <FormLabel color={textColor}>Ngày kết thúc</FormLabel>
+                                    <FormLabel color={textColor}>{tr('Ngày kết thúc', 'End Date')}</FormLabel>
                                     <Input
-                                        value={new Date(bookingDetail.endDate).toLocaleDateString()}
+                                        value={new Date(bookingDetail.endDate).toLocaleDateString(language === 'vi' ? 'vi-VN' : 'en-US')}
                                         isReadOnly
                                         bg={inputBg}
                                         color={textColor}
@@ -393,11 +395,11 @@ export default function ParkingBookingPage() {
                                 </FormControl>
                             </>
                         ) : (
-                            <Text color={textColor}>Không tìm thấy thông tin đặt chỗ.</Text>
+                            <Text color={textColor}>{tr('Không tìm thấy thông tin đặt chỗ.', 'Booking information not found.')}</Text>
                         )}
                     </ModalBody>
                     <ModalFooter>
-                        <Button onClick={() => setIsViewingModalOpen(false)}>Đóng</Button>
+                        <Button onClick={() => setIsViewingModalOpen(false)}>{tr('Đóng', 'Close')}</Button>
                     </ModalFooter>
                 </ModalContent>
             </Modal>

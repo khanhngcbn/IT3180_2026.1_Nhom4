@@ -5,12 +5,14 @@ import Footer from 'components/footer/FooterAdmin.js';
 import Navbar from 'components/navbar/NavbarAdmin.js';
 import Sidebar from 'components/sidebar/Sidebar.js';
 import { SidebarContext } from 'contexts/SidebarContext';
+import { useLanguage } from 'contexts/LanguageContext';
 import React, { useState } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import {adminRoutes} from 'routes.js';
 // Custom Chakra theme
 export default function Dashboard(props) {
   const { ...rest } = props;
+  const { t } = useLanguage();
   // states and functions
   const [fixed] = useState(false);
   const [toggleSidebar, setToggleSidebar] = useState(false);
@@ -19,7 +21,7 @@ export default function Dashboard(props) {
     return window.location.pathname !== '/admin/full-screen-maps';
   };
   const getActiveRoute = (routes) => {
-    let activeRoute = 'Default Brand Text';
+    let activeRoute = t('navbar.defaultBrand');
     for (let i = 0; i < routes.length; i++) {
       if (routes[i].collapse) {
         let collapseActiveRoute = getActiveRoute(routes[i].items);
@@ -35,7 +37,7 @@ export default function Dashboard(props) {
         if (
           window.location.href.indexOf(routes[i].layout + routes[i].path) !== -1 && routes[i].layout === '/admin'
         ) {
-          return routes[i].name;
+          return routes[i].nameKey ? t(routes[i].nameKey) : routes[i].name;
         }
       }
     }

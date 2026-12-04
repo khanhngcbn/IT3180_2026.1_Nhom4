@@ -93,34 +93,42 @@ export const columnsDataDevelopment = [
   export const columnsBillDataColumns = [
     {
       Header: "ID",
+      HeaderVi: "ID",
       accessor: "id",
     },
     {
       Header: "APARTMENT NUMBER",
+      HeaderVi: "SỐ CĂN HỘ",
       accessor: "apartmentNumber",
     },
     {
       Header: "BILL TYPE",
+      HeaderVi: "LOẠI HÓA ĐƠN",
       accessor: "billType",
     },
     {
       Header : "AMOUNT (USD)",
+      HeaderVi: "SỐ TIỀN",
       accessor: "amount",
     },
     {
       Header : "DUE DATE",
+      HeaderVi: "HẠN THANH TOÁN",
       accessor: "dueDate",
     },
     {
       Header : "DESCRIPTION",
+      HeaderVi: "MÔ TẢ",
       accessor: "description",
     },
     {
       Header : "STATUS",
+      HeaderVi: "TRẠNG THÁI",
       accessor: "status",
     },
     {
       Header : "CREATED AT",
+      HeaderVi: "NGÀY TẠO",
       accessor: "createdAt",
     },
   ];

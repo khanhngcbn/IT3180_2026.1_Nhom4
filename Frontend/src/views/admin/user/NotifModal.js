@@ -22,10 +22,12 @@ import {
 } from '@chakra-ui/react';
 import { CheckIcon } from '@chakra-ui/icons';
 import axios from 'axios';
+import { useLanguage } from 'contexts/LanguageContext';
 
 const API_BASE_URL = process.env.REACT_APP_API_BASE_URL || 'http://localhost:8080';
 
 const NotificationModal = ({ isOpen, onClose }) => {
+  const { tr } = useLanguage();
   const [message, setMessage] = useState('');
   const [selectedIds, setSelectedIds] = useState([]);
   const [users, setUsers] = useState([]);
@@ -77,10 +79,10 @@ const NotificationModal = ({ isOpen, onClose }) => {
       }
     } catch (error) {
       toast({
-        title: 'Error',
+        title: tr('Lỗi', 'Error'),
         description: error.message === 'No token found'
-          ? 'Authentication token is missing. Please login again.'
-          : 'Failed to fetch users.',
+          ? tr('Thiếu mã xác thực. Vui lòng đăng nhập lại.', 'Authentication token is missing. Please login again.')
+          : tr('Không thể tải danh sách người dùng.', 'Failed to fetch users.'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -114,8 +116,8 @@ const NotificationModal = ({ isOpen, onClose }) => {
   const handleSend = async () => {
     if (!message.trim()) {
       toast({
-        title: 'Error',
-        description: 'Message is required.',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Vui lòng nhập nội dung thông báo.', 'Message is required.'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -125,8 +127,8 @@ const NotificationModal = ({ isOpen, onClose }) => {
 
     if (selectedIds.length === 0) {
       toast({
-        title: 'Error',
-        description: 'Please select at least one user.',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Vui lòng chọn ít nhất một người dùng.', 'Please select at least one user.'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -159,8 +161,8 @@ const NotificationModal = ({ isOpen, onClose }) => {
 
         setIsSent(true);
         toast({
-          title: 'Success',
-          description: 'Notification sent successfully.',
+          title: tr('Thành công', 'Success'),
+          description: tr('Gửi thông báo thành công.', 'Notification sent successfully.'),
           status: 'success',
           duration: 3000,
           isClosable: true,
@@ -176,8 +178,8 @@ const NotificationModal = ({ isOpen, onClose }) => {
       }
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Failed to send notification.',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Gửi thông báo thất bại.', 'Failed to send notification.'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -191,7 +193,7 @@ const NotificationModal = ({ isOpen, onClose }) => {
     <Modal isOpen={isOpen} onClose={onClose} size="xl">
       <ModalOverlay />
       <ModalContent>
-        <ModalHeader>Send Notification</ModalHeader>
+        <ModalHeader>{tr('Gửi thông báo', 'Send Notification')}</ModalHeader>
         <ModalCloseButton isDisabled={isFetching || isSending} />
         <ModalBody>
           <FormControl>
@@ -202,7 +204,7 @@ const NotificationModal = ({ isOpen, onClose }) => {
               fontWeight="500"
               mb="8px"
             >
-              Message<Text color="red.500">*</Text>
+              {tr('Nội dung', 'Message')}<Text color="red.500">*</Text>
             </FormLabel>
             <Textarea
               value={message}
@@ -212,7 +214,7 @@ const NotificationModal = ({ isOpen, onClose }) => {
               mb="24px"
               fontWeight="500"
               size="lg"
-              placeholder="Enter notification message"
+              placeholder={tr('Nhập nội dung thông báo', 'Enter notification message')}
               isDisabled={isFetching || isSending}
             />
             <FormLabel
@@ -222,13 +224,16 @@ const NotificationModal = ({ isOpen, onClose }) => {
               fontWeight="500"
               mb="8px"
             >
-              Recipients<Text color="red.500">*</Text>
+              {tr('Người nhận', 'Recipients')}<Text color="red.500">*</Text>
             </FormLabel>
             <Text fontSize="sm" mb="8px">
-              You will send notifications to {selectedIds.length} user(s)
+              {tr(
+                `Bạn sẽ gửi thông báo đến ${selectedIds.length} người dùng`,
+                `You will send notifications to ${selectedIds.length} user(s)`
+              )}
             </Text>
             <Input
-              placeholder="Search by name"
+              placeholder={tr('Tìm kiếm theo tên', 'Search by name')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               variant="auth"
@@ -244,7 +249,7 @@ const NotificationModal = ({ isOpen, onClose }) => {
               size="sm"
               isDisabled={isFetching || isSending}
             >
-              {isSelectAll ? 'Deselect All' : 'Select All'}
+              {isSelectAll ? tr('Bỏ chọn tất cả', 'Deselect All') : tr('Chọn tất cả', 'Select All')}
             </Button>
             {isFetching ? (
               <Flex justify="center" align="center" h="200px">
@@ -278,10 +283,10 @@ const NotificationModal = ({ isOpen, onClose }) => {
                       mr="12px"
                     />
                     <Box>
-                      <Text fontSize="sm"><strong>Name:</strong> {user.name}</Text>
-                      <Text fontSize="sm"><strong>Phone:</strong> {user.phone}</Text>
+                      <Text fontSize="sm"><strong>{tr('Tên:', 'Name:')}</strong> {user.name}</Text>
+                      <Text fontSize="sm"><strong>{tr('SĐT:', 'Phone:')}</strong> {user.phone}</Text>
                       <Text fontSize="sm"><strong>Email:</strong> {user.email || 'N/A'}</Text>
-                      <Text fontSize="sm"><strong>Role:</strong> {user.role}</Text>
+                      <Text fontSize="sm"><strong>{tr('Vai trò:', 'Role:')}</strong> {user.role}</Text>
                     </Box>
                   </Flex>
                 ))}
@@ -304,7 +309,7 @@ const NotificationModal = ({ isOpen, onClose }) => {
               isSending ? <Spinner size="sm" /> : isSent ? <CheckIcon /> : null
             }
           >
-            {isSent ? 'Sent' : 'Send'}
+            {isSent ? tr('Đã gửi', 'Sent') : tr('Gửi', 'Send')}
           </Button>
           <Button
             variant="ghost"
@@ -314,7 +319,7 @@ const NotificationModal = ({ isOpen, onClose }) => {
             size="lg"
             isDisabled={isFetching || isSending}
           >
-            Cancel
+            {tr('Hủy', 'Cancel')}
           </Button>
         </ModalFooter>
       </ModalContent>

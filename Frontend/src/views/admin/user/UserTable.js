@@ -53,11 +53,12 @@ import UserModal from './UserModal';
 import UserFilterModal from './FilterModal';
 import NotificationModal from './NotifModal';
 import columnsIcon from './IconButton';
+import { useLanguage } from 'contexts/LanguageContext';
 
 const columnHelper = createColumnHelper();
 const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
 
-const activateAccount = async (globalId, toast) => {
+const activateAccount = async (globalId, toast, tr) => {
   try {
       const token = localStorage.getItem('token');
       if (!token) {
@@ -78,8 +79,8 @@ const activateAccount = async (globalId, toast) => {
 
       if (response.status === 200) {
           toast({
-              title: 'Account activated!',
-              description: `Account with ID: ${globalId} has been successfully activated.`,
+              title: tr('Kích hoạt tài khoản thành công!', 'Account activated!'),
+              description: tr(`Tài khoản có ID: ${globalId} đã được kích hoạt thành công.`, `Account with ID: ${globalId} has been successfully activated.`),
               status: 'success',
               duration: 2000,
               isClosable: true,
@@ -88,8 +89,8 @@ const activateAccount = async (globalId, toast) => {
   } catch (error) {
       console.error('Error activating account:', error);
       toast({
-          title: 'Activation failed!',
-          description: 'An error occurred while activating the account.',
+          title: tr('Kích hoạt thất bại!', 'Activation failed!'),
+          description: tr('Đã xảy ra lỗi khi kích hoạt tài khoản.', 'An error occurred while activating the account.'),
           status: 'error',
           duration: 2000,
           isClosable: true,
@@ -97,7 +98,7 @@ const activateAccount = async (globalId, toast) => {
   }
 };
 
-const deactivateAccount = async (globalId, toast) => {
+const deactivateAccount = async (globalId, toast, tr) => {
   try {
       const token = localStorage.getItem('token');
       if (!token) {
@@ -118,8 +119,8 @@ const deactivateAccount = async (globalId, toast) => {
 
       if (response.status === 200) {
           toast({
-              title: 'Account deactivated!',
-              description: `Account with ID: ${globalId} has been successfully deactivated.`,
+              title: tr('Vô hiệu hóa tài khoản thành công!', 'Account deactivated!'),
+              description: tr(`Tài khoản có ID: ${globalId} đã được vô hiệu hóa thành công.`, `Account with ID: ${globalId} has been successfully deactivated.`),
               status: 'success',
               duration: 2000,
               isClosable: true,
@@ -128,8 +129,8 @@ const deactivateAccount = async (globalId, toast) => {
   } catch (error) {
       console.error('Error deactivating account:', error);
       toast({
-          title: 'Deactivation failed!',
-          description: 'An error occurred while deactivating the account.',
+          title: tr('Vô hiệu hóa thất bại!', 'Deactivation failed!'),
+          description: tr('Đã xảy ra lỗi khi vô hiệu hóa tài khoản.', 'An error occurred while deactivating the account.'),
           status: 'error',
           duration: 2000,
           isClosable: true,
@@ -137,7 +138,7 @@ const deactivateAccount = async (globalId, toast) => {
   }
 };
 
-const batchActivateAccounts = async (ids, toast, refreshData, tableData) => {
+const batchActivateAccounts = async (ids, toast, refreshData, tableData, tr) => {
   try {
       const token = localStorage.getItem('token');
       if (!token) {
@@ -152,8 +153,8 @@ const batchActivateAccounts = async (ids, toast, refreshData, tableData) => {
 
       if (filteredIds.length === 0) {
           toast({
-              title: 'No valid users selected!',
-              description: 'Cannot activate admin account.',
+              title: tr('Chưa chọn người dùng hợp lệ!', 'No valid users selected!'),
+              description: tr('Không thể kích hoạt tài khoản quản trị viên.', 'Cannot activate admin account.'),
               status: 'warning',
               duration: 2000,
               isClosable: true,
@@ -174,8 +175,8 @@ const batchActivateAccounts = async (ids, toast, refreshData, tableData) => {
 
       if (response.status === 200) {
           toast({
-              title: 'Accounts activated!',
-              description: `${filteredIds.length} accounts have been successfully activated.`,
+              title: tr('Kích hoạt tài khoản thành công!', 'Accounts activated!'),
+              description: tr(`${filteredIds.length} tài khoản đã được kích hoạt thành công.`, `${filteredIds.length} accounts have been successfully activated.`),
               status: 'success',
               duration: 2000,
               isClosable: true,
@@ -186,8 +187,8 @@ const batchActivateAccounts = async (ids, toast, refreshData, tableData) => {
   } catch (error) {
       console.error('Error batch activating accounts:', error);
       toast({
-          title: 'Batch activation failed!',
-          description: 'An error occurred while activating the accounts.',
+          title: tr('Kích hoạt hàng loạt thất bại!', 'Batch activation failed!'),
+          description: tr('Đã xảy ra lỗi khi kích hoạt các tài khoản.', 'An error occurred while activating the accounts.'),
           status: 'error',
           duration: 2000,
           isClosable: true,
@@ -196,7 +197,7 @@ const batchActivateAccounts = async (ids, toast, refreshData, tableData) => {
   }
 };
 
-const batchDeactivateAccounts = async (ids, toast, refreshData, tableData) => {
+const batchDeactivateAccounts = async (ids, toast, refreshData, tableData, tr) => {
   try {
       const token = localStorage.getItem('token');
       if (!token) {
@@ -211,8 +212,8 @@ const batchDeactivateAccounts = async (ids, toast, refreshData, tableData) => {
 
       if (filteredIds.length === 0) {
           toast({
-              title: 'No valid users selected!',
-              description: 'Cannot deactivate admin account.',
+              title: tr('Chưa chọn người dùng hợp lệ!', 'No valid users selected!'),
+              description: tr('Không thể vô hiệu hóa tài khoản quản trị viên.', 'Cannot deactivate admin account.'),
               status: 'warning',
               duration: 2000,
               isClosable: true,
@@ -234,10 +235,16 @@ const batchDeactivateAccounts = async (ids, toast, refreshData, tableData) => {
       if (response.status === 200) {
           const { deactivatedCount = 0, failedIds = [] } = response.data || {};
           toast({
-              title: 'Accounts deactivated!',
+              title: tr('Vô hiệu hóa tài khoản thành công!', 'Accounts deactivated!'),
               description: failedIds.length > 0
-                  ? `${deactivatedCount} accounts deactivated, ${failedIds.length} skipped (protected or not found).`
-                  : `${deactivatedCount} accounts have been successfully deactivated.`,
+                  ? tr(
+                      `Đã vô hiệu hóa ${deactivatedCount} tài khoản, bỏ qua ${failedIds.length} tài khoản (được bảo vệ hoặc không tìm thấy).`,
+                      `${deactivatedCount} accounts deactivated, ${failedIds.length} skipped (protected or not found).`
+                    )
+                  : tr(
+                      `${deactivatedCount} tài khoản đã được vô hiệu hóa thành công.`,
+                      `${deactivatedCount} accounts have been successfully deactivated.`
+                    ),
               status: failedIds.length > 0 ? 'warning' : 'success',
               duration: 3000,
               isClosable: true,
@@ -248,8 +255,8 @@ const batchDeactivateAccounts = async (ids, toast, refreshData, tableData) => {
   } catch (error) {
       console.error('Error batch deactivating accounts:', error);
       toast({
-          title: 'Batch deactivation failed!',
-          description: 'An error occurred while deactivating the accounts.',
+          title: tr('Vô hiệu hóa hàng loạt thất bại!', 'Batch deactivation failed!'),
+          description: tr('Đã xảy ra lỗi khi vô hiệu hóa các tài khoản.', 'An error occurred while deactivating the accounts.'),
           status: 'error',
           duration: 2000,
           isClosable: true,
@@ -258,7 +265,7 @@ const batchDeactivateAccounts = async (ids, toast, refreshData, tableData) => {
   }
 };
 
-const batchDeleteAccounts = async (ids, toast, refreshData, tableData) => {
+const batchDeleteAccounts = async (ids, toast, refreshData, tableData, tr) => {
   try {
       const token = localStorage.getItem('token');
       if (!token) {
@@ -273,8 +280,8 @@ const batchDeleteAccounts = async (ids, toast, refreshData, tableData) => {
 
       if (filteredIds.length === 0) {
           toast({
-              title: 'No valid users selected!',
-              description: 'Cannot delete admin account.',
+              title: tr('Chưa chọn người dùng hợp lệ!', 'No valid users selected!'),
+              description: tr('Không thể xóa tài khoản quản trị viên.', 'Cannot delete admin account.'),
               status: 'warning',
               duration: 2000,
               isClosable: true,
@@ -295,8 +302,8 @@ const batchDeleteAccounts = async (ids, toast, refreshData, tableData) => {
 
       if (response.status === 200) {
           toast({
-              title: 'Accounts deleted!',
-              description: `${filteredIds.length} accounts have been successfully deleted.`,
+              title: tr('Xóa tài khoản thành công!', 'Accounts deleted!'),
+              description: tr(`${filteredIds.length} tài khoản đã được xóa thành công.`, `${filteredIds.length} accounts have been successfully deleted.`),
               status: 'success',
               duration: 2000,
               isClosable: true,
@@ -307,8 +314,8 @@ const batchDeleteAccounts = async (ids, toast, refreshData, tableData) => {
   } catch (error) {
       console.error('Error batch deleting accounts:', error);
       toast({
-          title: 'Batch deletion failed!',
-          description: 'An error occurred while deleting the accounts.',
+          title: tr('Xóa hàng loạt thất bại!', 'Batch deletion failed!'),
+          description: tr('Đã xảy ra lỗi khi xóa các tài khoản.', 'An error occurred while deleting the accounts.'),
           status: 'error',
           duration: 2000,
           isClosable: true,
@@ -317,7 +324,7 @@ const batchDeleteAccounts = async (ids, toast, refreshData, tableData) => {
   }
 };
 
-const exportToExcel = async (toast) => {
+const exportToExcel = async (toast, tr) => {
   try {
       const token = localStorage.getItem('token');
       if (!token) {
@@ -341,8 +348,8 @@ const exportToExcel = async (toast) => {
       document.body.removeChild(link);
 
       toast({
-          title: 'Export successful!',
-          description: 'Users have been exported to Excel.',
+          title: tr('Xuất dữ liệu thành công!', 'Export successful!'),
+          description: tr('Danh sách người dùng đã được xuất ra tệp Excel.', 'Users have been exported to Excel.'),
           status: 'success',
           duration: 2000,
           isClosable: true,
@@ -350,8 +357,8 @@ const exportToExcel = async (toast) => {
   } catch (error) {
       console.error('Error exporting to Excel:', error);
       toast({
-          title: 'Export failed!',
-          description: 'An error occurred while exporting to Excel.',
+          title: tr('Xuất dữ liệu thất bại!', 'Export failed!'),
+          description: tr('Đã xảy ra lỗi khi xuất dữ liệu ra Excel.', 'An error occurred while exporting to Excel.'),
           status: 'error',
           duration: 2000,
           isClosable: true,
@@ -359,12 +366,12 @@ const exportToExcel = async (toast) => {
   }
 };
 
-const toggleStatus = (id, accessor, setOriginalData, setData, tableData, toast) => {
+const toggleStatus = (id, accessor, setOriginalData, setData, tableData, toast, tr) => {
   const user = tableData.find(user => user.id === id);
   if (user && user.name === 'admin') {
       toast({
-          title: 'Action blocked!',
-          description: 'Cannot modify admin account status.',
+          title: tr('Thao tác bị chặn!', 'Action blocked!'),
+          description: tr('Không thể thay đổi trạng thái tài khoản quản trị viên.', 'Cannot modify admin account status.'),
           status: 'warning',
           duration: 2000,
           isClosable: true,
@@ -398,13 +405,37 @@ const generateColumns = (
   selectedRows,
   setSelectedRows,
   tableData,
+  tr,
+  language,
 ) => {
+  const translateResidentStatus = (val) => {
+    switch (val) {
+      case 'THUONGTRU':
+        return tr('Thường trú', 'THUONGTRU');
+      case 'TAMTRU':
+        return tr('Tạm trú', 'TAMTRU');
+      case 'TAMVANG':
+        return tr('Tạm vắng', 'TAMVANG');
+      default:
+        return val;
+    }
+  };
+  const translateRole = (val) => {
+    switch (val) {
+      case 'ADMIN':
+        return tr('Quản trị viên', 'ADMIN');
+      case 'USER':
+        return tr('Người dùng', 'USER');
+      default:
+        return val;
+    }
+  };
   return [
       columnHelper.display({
           id: 'select',
           header: () => (
               <Text fontSize={{ sm: '10px', lg: '12px' }} color="gray.400">
-                  Select
+                  {tr('Chọn', 'Select')}
               </Text>
           ),
           cell: ({ row }) => {
@@ -417,8 +448,8 @@ const generateColumns = (
                       onChange={() => {
                           if (isAdmin) {
                               toast({
-                                  title: 'Selection blocked!',
-                                  description: 'Cannot select admin account.',
+                                  title: tr('Không thể chọn!', 'Selection blocked!'),
+                                  description: tr('Không thể chọn tài khoản quản trị viên.', 'Cannot select admin account.'),
                                   status: 'warning',
                                   duration: 2000,
                                   isClosable: true,
@@ -438,12 +469,12 @@ const generateColumns = (
               );
           },
       }),
-      ...columnsConfig.map(({ Header, accessor }) =>
+      ...columnsConfig.map(({ Header, HeaderVi, accessor }) =>
           columnHelper.accessor(accessor, {
               id: accessor,
               header: () => (
                   <Text fontSize={{ sm: '10px', lg: '12px' }} color="gray.400">
-                      {Header}
+                      {language === 'vi' && HeaderVi ? HeaderVi : Header}
                   </Text>
               ),
               cell: (info) => {
@@ -459,8 +490,8 @@ const generateColumns = (
                               onClick={() => {
                                   if (isAdmin) {
                                       toast({
-                                          title: 'Action blocked!',
-                                          description: 'Cannot modify admin account status.',
+                                          title: tr('Thao tác bị chặn!', 'Action blocked!'),
+                                          description: tr('Không thể thay đổi trạng thái tài khoản quản trị viên.', 'Cannot modify admin account status.'),
                                           status: 'warning',
                                           duration: 2000,
                                           isClosable: true,
@@ -468,15 +499,15 @@ const generateColumns = (
                                       return;
                                   }
                                   if (cellValue) {
-                                      deactivateAccount(row.id, toast);
+                                      deactivateAccount(row.id, toast, tr);
                                   } else {
-                                      activateAccount(row.id, toast);
+                                      activateAccount(row.id, toast, tr);
                                   }
-                                  toggleStatus(row.id, accessor, setOriginalData, setData, tableData, toast);
+                                  toggleStatus(row.id, accessor, setOriginalData, setData, tableData, toast, tr);
                               }}
                           >
                               <IconButton
-                                  aria-label={cellValue ? 'Activated' : 'Unactivated'}
+                                  aria-label={cellValue ? tr('Đã kích hoạt', 'Activated') : tr('Chưa kích hoạt', 'Unactivated')}
                                   icon={
                                       <Icon
                                           w="24px"
@@ -492,15 +523,19 @@ const generateColumns = (
                                   isDisabled={isAdmin}
                               />
                               <Text color={textColor} fontSize="sm" fontWeight="700">
-                                  {cellValue ? 'Activated' : 'Unactivated'}
+                                  {cellValue ? tr('Đã kích hoạt', 'Activated') : tr('Chưa kích hoạt', 'Unactivated')}
                               </Text>
                           </Flex>
                       );
                   }
 
+                  let displayValue = cellValue;
+                  if (accessor === 'status') displayValue = translateResidentStatus(cellValue);
+                  if (accessor === 'role') displayValue = translateRole(cellValue);
+
                   return (
                       <Text color={textColor} fontSize="sm" fontWeight="700">
-                          {cellValue}
+                          {displayValue}
                       </Text>
                   );
               },
@@ -511,6 +546,7 @@ const generateColumns = (
 };
 
 export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
+  const { tr, language } = useLanguage();
   const [sorting, setSorting] = React.useState([]);
   const textColor = useColorModeValue('secondaryGray.900', 'white');
   const borderColor = useColorModeValue('gray.200', 'whiteAlpha.100');
@@ -645,19 +681,19 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
               const errorMessages =
                   data && typeof data === 'object'
                       ? Object.values(data)
-                      : ['Operation failed'];
+                      : [tr('Thao tác thất bại', 'Operation failed')];
               setError(errorMessages);
               return false;
           }
           return false;
       } catch (err) {
           console.error('Fetch Error:', err);
-          let errorMessage = 'Error in server, please try later.';
+          let errorMessage = tr('Lỗi máy chủ, vui lòng thử lại sau.', 'Error in server, please try later.');
           if (
               err.message.includes('Failed to fetch') ||
               err.message.includes('NetworkError')
           ) {
-              errorMessage = 'Error in server, please try later.';
+              errorMessage = tr('Lỗi máy chủ, vui lòng thử lại sau.', 'Error in server, please try later.');
           } else {
               errorMessage = err.message;
           }
@@ -688,13 +724,13 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
               'POST',
               formattedData,
               'User created successfully',
-              'Creation Successful!',
+              tr('Tạo tài khoản thành công!', 'Creation Successful!'),
           );
       } else if (mode === 'edit') {
           if (formattedData.name === 'admin') {
               toast({
-                  title: 'Action blocked!',
-                  description: 'Cannot edit admin account.',
+                  title: tr('Thao tác bị chặn!', 'Action blocked!'),
+                  description: tr('Không thể chỉnh sửa tài khoản quản trị viên.', 'Cannot edit admin account.'),
                   status: 'warning',
                   duration: 2000,
                   isClosable: true,
@@ -706,7 +742,7 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
               'POST',
               formattedData,
               'User updated successfully',
-              'Updating Successful!',
+              tr('Cập nhật thành công!', 'Updating Successful!'),
           );
       }
       return false;
@@ -734,8 +770,8 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
       } catch (error) {
           console.error('Error viewing user:', error);
           toast({
-              title: 'Failed!',
-              description: 'An error occurred while viewing the user.',
+              title: tr('Thất bại!', 'Failed!'),
+              description: tr('Đã xảy ra lỗi khi xem thông tin người dùng.', 'An error occurred while viewing the user.'),
               status: 'error',
               duration: 2000,
               isClosable: true,
@@ -761,8 +797,8 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
           let data = rawData.resident;
           if (data.name === 'admin') {
               toast({
-                  title: 'Action blocked!',
-                  description: 'Cannot edit admin account.',
+                  title: tr('Thao tác bị chặn!', 'Action blocked!'),
+                  description: tr('Không thể chỉnh sửa tài khoản quản trị viên.', 'Cannot edit admin account.'),
                   status: 'warning',
                   duration: 2000,
                   isClosable: true,
@@ -776,8 +812,8 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
       } catch (error) {
           console.error('Error editing user:', error);
           toast({
-              title: 'Failed!',
-              description: 'An error occurred while editing the user.',
+              title: tr('Thất bại!', 'Failed!'),
+              description: tr('Đã xảy ra lỗi khi chỉnh sửa người dùng.', 'An error occurred while editing the user.'),
               status: 'error',
               duration: 2000,
               isClosable: true,
@@ -807,7 +843,7 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
   }, [tableData]);
 
   const toggleStatusHandler = (id, accessor) =>
-      toggleStatus(id, accessor, setOriginalData, setData, tableData, toast);
+      toggleStatus(id, accessor, setOriginalData, setData, tableData, toast, tr);
 
   const handleToggleSelectAll = () => {
       if (isAllSelected) {
@@ -819,8 +855,8 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
           setIsAllSelected(true);
           if (data.some(row => row.name === 'admin')) {
               toast({
-                  title: 'Selection limited!',
-                  description: 'Admin account cannot be selected.',
+                  title: tr('Giới hạn chọn!', 'Selection limited!'),
+                  description: tr('Không thể chọn tài khoản quản trị viên.', 'Admin account cannot be selected.'),
                   status: 'warning',
                   duration: 2000,
                   isClosable: true,
@@ -832,8 +868,8 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
   const handleBatchActivate = async () => {
       if (selectedRows.length === 0) {
           toast({
-              title: 'No users selected!',
-              description: 'Please select at least one user to activate.',
+              title: tr('Chưa chọn người dùng nào!', 'No users selected!'),
+              description: tr('Vui lòng chọn ít nhất một người dùng để kích hoạt.', 'Please select at least one user to activate.'),
               status: 'warning',
               duration: 2000,
               isClosable: true,
@@ -844,7 +880,7 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
   };
 
   const confirmBatchActivate = async () => {
-      const success = await batchActivateAccounts(selectedRows, toast, refreshData, tableData);
+      const success = await batchActivateAccounts(selectedRows, toast, refreshData, tableData, tr);
       if (success) {
           setSelectedRows([]);
           onActivateModalClose();
@@ -854,8 +890,8 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
   const handleBatchDeactivate = async () => {
       if (selectedRows.length === 0) {
           toast({
-              title: 'No users selected!',
-              description: 'Please select at least one user to deactivate.',
+              title: tr('Chưa chọn người dùng nào!', 'No users selected!'),
+              description: tr('Vui lòng chọn ít nhất một người dùng để vô hiệu hóa.', 'Please select at least one user to deactivate.'),
               status: 'warning',
               duration: 2000,
               isClosable: true,
@@ -866,7 +902,7 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
   };
 
   const confirmBatchDeactivate = async () => {
-      const success = await batchDeactivateAccounts(selectedRows, toast, refreshData, tableData);
+      const success = await batchDeactivateAccounts(selectedRows, toast, refreshData, tableData, tr);
       if (success) {
           setSelectedRows([]);
           onDeactivateModalClose();
@@ -876,8 +912,8 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
   const handleBatchDelete = async () => {
       if (selectedRows.length === 0) {
           toast({
-              title: 'No users selected!',
-              description: 'Please select at least one user to delete.',
+              title: tr('Chưa chọn người dùng nào!', 'No users selected!'),
+              description: tr('Vui lòng chọn ít nhất một người dùng để xóa.', 'Please select at least one user to delete.'),
               status: 'warning',
               duration: 2000,
               isClosable: true,
@@ -888,7 +924,7 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
   };
 
   const confirmBatchDelete = async () => {
-      const success = await batchDeleteAccounts(selectedRows, toast, refreshData, tableData);
+      const success = await batchDeleteAccounts(selectedRows, toast, refreshData, tableData, tr);
       if (success) {
           setSelectedRows([]);
           onDeleteModalClose();
@@ -898,8 +934,8 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
   const handleBatchNotify = async () => {
       if (selectedRows.length === 0) {
           toast({
-              title: 'No users selected!',
-              description: 'Please select at least one user to notify.',
+              title: tr('Chưa chọn người dùng nào!', 'No users selected!'),
+              description: tr('Vui lòng chọn ít nhất một người dùng để gửi thông báo.', 'Please select at least one user to notify.'),
               status: 'warning',
               duration: 2000,
               isClosable: true,
@@ -928,6 +964,8 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
       selectedRows,
       setSelectedRows,
       tableData,
+      tr,
+      language,
   );
 
   const filteredData = React.useMemo(() => {
@@ -969,7 +1007,7 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
                   fontWeight="700"
                   lineHeight="100%"
               >
-                  User Account Table
+                  {tr('Danh sách tài khoản người dùng', 'User Account Table')}
               </Text>
               <Flex align="center" gap="10px">
                   <Text
@@ -979,7 +1017,7 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
                       lineHeight="100%"
                       mr="8px"
                   >
-                      Export to
+                      {tr('Xuất dữ liệu', 'Export to')}
                   </Text>
                   <Menu />
               </Flex>
@@ -1012,7 +1050,7 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
                           });
                       }}
                   >
-                      New Account
+                      {tr('Tạo tài khoản', 'New Account')}
                   </Button>
                   <Button
                       leftIcon={<FiFilter />}
@@ -1025,7 +1063,7 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
                       py="5px"
                       onClick={onFilterOpen}
                   >
-                      Filter
+                      {tr('Bộ lọc', 'Filter')}
                   </Button>
                   <Button
                       leftIcon={isAllSelected ? <FiXSquare /> : <FiCheckSquare />}
@@ -1038,7 +1076,7 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
                       py="5px"
                       onClick={handleToggleSelectAll}
                   >
-                      {isAllSelected ? 'Deselect All' : 'Select All'}
+                      {isAllSelected ? tr('Bỏ chọn tất cả', 'Deselect All') : tr('Chọn tất cả', 'Select All')}
                   </Button>
                   <Button
                       leftIcon={<FiUserCheck />}
@@ -1051,7 +1089,7 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
                       py="5px"
                       onClick={handleBatchActivate}
                   >
-                      Activate
+                      {tr('Kích hoạt', 'Activate')}
                   </Button>
                   <Button
                       leftIcon={<FiUserX />}
@@ -1064,7 +1102,7 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
                       py="5px"
                       onClick={handleBatchDeactivate}
                   >
-                      Deactivate
+                      {tr('Vô hiệu hóa', 'Deactivate')}
                   </Button>
                   <Button
                       leftIcon={<FiTrash2 />}
@@ -1077,7 +1115,7 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
                       py="5px"
                       onClick={handleBatchDelete}
                   >
-                      Delete
+                      {tr('Xóa', 'Delete')}
                   </Button>
                   <Button
                       leftIcon={<FiBell />}
@@ -1090,7 +1128,7 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
                       py="5px"
                       onClick={handleBatchNotify}
                   >
-                      Notify
+                      {tr('Thông báo', 'Notify')}
                   </Button>
                   <Button
                       leftIcon={<FiDownload />}
@@ -1101,14 +1139,14 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
                       borderRadius="10px"
                       px="15px"
                       py="5px"
-                      onClick={() => exportToExcel(toast)}
+                      onClick={() => exportToExcel(toast, tr)}
                   >
-                      Export
+                      {tr('Xuất Excel', 'Export')}
                   </Button>
               </Flex>
               <Box w={{ base: '100%', md: '300px' }}>
                   <Input
-                      placeholder="Search by username..."
+                      placeholder={tr('Tìm kiếm theo tên đăng nhập...', 'Search by username...')}
                       onChange={(e) => debouncedSetSearch(e.target.value)}
                       size="sm"
                       bg="whiteAlpha.800"
@@ -1188,7 +1226,7 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
                                   size="sm"
                                   variant="outline"
                               >
-                                  Previous
+                                  {tr('Trước', 'Previous')}
                               </Button>
                               {[...Array(totalPages)].map((_, index) => (
                                   <Button
@@ -1210,7 +1248,7 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
                                   size="sm"
                                   variant="outline"
                               >
-                                  Next
+                                  {tr('Sau', 'Next')}
                               </Button>
                           </Flex>
                       </>
@@ -1236,21 +1274,24 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
           <Modal isOpen={isActivateModalOpen} onClose={onActivateModalClose}>
               <ModalOverlay />
               <ModalContent>
-                  <ModalHeader>Confirm Activation</ModalHeader>
+                  <ModalHeader>{tr('Xác nhận kích hoạt', 'Confirm Activation')}</ModalHeader>
                   <ModalCloseButton />
                   <ModalBody>
-                      Are you sure you want to activate {selectedRows.length} users?
+                      {tr(
+                        `Bạn có chắc chắn muốn kích hoạt ${selectedRows.length} người dùng không?`,
+                        `Are you sure you want to activate ${selectedRows.length} users?`
+                      )}
                   </ModalBody>
                   <ModalFooter>
                       <Button variant="ghost" mr={3} onClick={onActivateModalClose}>
-                          Cancel
+                          {tr('Hủy', 'Cancel')}
                       </Button>
                       <Button
                           bg="gray.700"
                           color="white"
                           onClick={confirmBatchActivate}
                       >
-                          Activate
+                          {tr('Kích hoạt', 'Activate')}
                       </Button>
                   </ModalFooter>
               </ModalContent>
@@ -1259,22 +1300,24 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
           <Modal isOpen={isDeactivateModalOpen} onClose={onDeactivateModalClose}>
               <ModalOverlay />
               <ModalContent>
-                  <ModalHeader>Confirm Deactivation</ModalHeader>
+                  <ModalHeader>{tr('Xác nhận vô hiệu hóa', 'Confirm Deactivation')}</ModalHeader>
                   <ModalCloseButton />
                   <ModalBody>
-                      Are you sure you want to deactivate {selectedRows.length} users?
-                      Deactivated accounts cannot sign in and are removed from their apartments.
+                      {tr(
+                        `Bạn có chắc chắn muốn vô hiệu hóa ${selectedRows.length} người dùng không? Các tài khoản bị vô hiệu hóa sẽ không thể đăng nhập và sẽ bị gỡ khỏi căn hộ.`,
+                        `Are you sure you want to deactivate ${selectedRows.length} users? Deactivated accounts cannot sign in and are removed from their apartments.`
+                      )}
                   </ModalBody>
                   <ModalFooter>
                       <Button variant="ghost" mr={3} onClick={onDeactivateModalClose}>
-                          Cancel
+                          {tr('Hủy', 'Cancel')}
                       </Button>
                       <Button
                           bg="gray.700"
                           color="white"
                           onClick={confirmBatchDeactivate}
                       >
-                          Deactivate
+                          {tr('Vô hiệu hóa', 'Deactivate')}
                       </Button>
                   </ModalFooter>
               </ModalContent>
@@ -1283,21 +1326,24 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
           <Modal isOpen={isDeleteModalOpen} onClose={onDeleteModalClose}>
               <ModalOverlay />
               <ModalContent>
-                  <ModalHeader>Confirm Deletion</ModalHeader>
+                  <ModalHeader>{tr('Xác nhận xóa', 'Confirm Deletion')}</ModalHeader>
                   <ModalCloseButton />
                   <ModalBody>
-                      Are you sure you want to delete {selectedRows.length} users?
+                      {tr(
+                        `Bạn có chắc chắn muốn xóa ${selectedRows.length} người dùng không?`,
+                        `Are you sure you want to delete ${selectedRows.length} users?`
+                      )}
                   </ModalBody>
                   <ModalFooter>
                       <Button variant="ghost" mr={3} onClick={onDeleteModalClose}>
-                          Cancel
+                          {tr('Hủy', 'Cancel')}
                       </Button>
                       <Button
                           bg="gray.700"
                           color="white"
                           onClick={confirmBatchDelete}
                       >
-                          Delete
+                          {tr('Xóa', 'Delete')}
                       </Button>
                   </ModalFooter>
               </ModalContent>
@@ -1306,21 +1352,24 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
           <Modal isOpen={isNotifyModalOpen} onClose={onNotifyModalClose}>
               <ModalOverlay />
               <ModalContent>
-                  <ModalHeader>Confirm Notification</ModalHeader>
+                  <ModalHeader>{tr('Xác nhận gửi thông báo', 'Confirm Notification')}</ModalHeader>
                   <ModalCloseButton />
                   <ModalBody>
-                      Are you sure you want to send notifications to {selectedRows.length} users?
+                      {tr(
+                        `Bạn có chắc chắn muốn gửi thông báo đến ${selectedRows.length} người dùng không?`,
+                        `Are you sure you want to send notifications to ${selectedRows.length} users?`
+                      )}
                   </ModalBody>
                   <ModalFooter>
                       <Button variant="ghost" mr={3} onClick={onNotifyModalClose}>
-                          Cancel
+                          {tr('Hủy', 'Cancel')}
                       </Button>
                       <Button
                           bg="gray.700"
                           color="white"
                           onClick={handleConfirmNotify}
                       >
-                          Notify
+                          {tr('Gửi thông báo', 'Notify')}
                       </Button>
                   </ModalFooter>
               </ModalContent>

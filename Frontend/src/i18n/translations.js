@@ -1,0 +1,128 @@
+const translations = {
+  vi: {
+    // Route names - Admin
+    'route.admin.dashboard': 'Trang chủ Quản trị',
+    'route.admin.profile': 'Hồ sơ cá nhân',
+    'route.admin.complaints': 'Khiếu nại cư dân',
+    'route.admin.apartments': 'Quản lý căn hộ',
+    'route.admin.residents': 'Quản lý cư dân',
+    'route.admin.bills': 'Quản lý hóa đơn',
+    'route.admin.contributions': 'Quản lý đóng góp',
+    'route.admin.invoices': 'Quản lý phiếu thu',
+    'route.admin.feeUnits': 'Quản lý đơn giá phí',
+    'route.admin.utilityBills': 'Tạo hóa đơn tiện ích',
+    'route.admin.notifications': 'Dịch vụ thông báo',
+    'route.admin.parking': 'Quản lý bãi đỗ xe',
+
+    // Route names - User
+    'route.user.profile': 'Hồ sơ cư dân',
+    'route.user.homepage': 'Trang chủ',
+    'route.user.complaints': 'Gửi khiếu nại',
+    'route.user.parking': 'Đăng ký gửi xe',
+    'route.user.payment': 'Thanh toán hóa đơn',
+    'route.user.contributions': 'Đóng góp thiện nguyện',
+    'route.user.invoices': 'Hóa đơn của tôi',
+
+    // Route names - Auth
+    'route.auth.signIn': 'Đăng nhập',
+    'route.auth.signUp': 'Đăng ký',
+    'route.auth.verify': 'Xác thực tài khoản',
+    'route.auth.forgotPassword': 'Quên mật khẩu',
+    'route.auth.verifyForgot': 'Đặt lại mật khẩu',
+
+    // Navbar & Search
+    'navbar.pages': 'Trang',
+    'navbar.defaultBrand': 'BlueMoon',
+    'navbar.searchPlaceholder': 'Tìm kiếm trang...',
+    'navbar.noSearchResults': 'Không tìm thấy trang phù hợp',
+    'navbar.notifications': 'Thông báo',
+    'navbar.markAllRead': 'Đánh dấu tất cả đã đọc',
+    'navbar.noNotifications': 'Không có thông báo nào',
+    'navbar.newNotifications': 'Bạn có {count} thông báo mới',
+    'navbar.markedAllRead': 'Đã đánh dấu tất cả thông báo là đã đọc',
+    'navbar.markAllReadError': 'Lỗi khi đánh dấu thông báo đã đọc',
+    'navbar.notificationDeleted': 'Đã xóa thông báo',
+    'navbar.notificationDeleteError': 'Lỗi khi xóa thông báo',
+    'navbar.notificationReadError': 'Lỗi khi đánh dấu thông báo đã đọc',
+    'navbar.redirectingTo': 'Đang chuyển đến {target}...',
+    'navbar.language': 'Ngôn ngữ',
+    'navbar.profileSettings': 'Cài đặt hồ sơ',
+    'navbar.newsletterSettings': 'Cài đặt thông báo tin tức',
+    'navbar.logout': 'Đăng xuất',
+    'navbar.logoutSuccess': 'Đăng xuất thành công!',
+    'navbar.logoutRedirect': 'Bạn sẽ được chuyển hướng trong giây lát...',
+    'navbar.guest': 'Người dùng',
+
+    // Footer
+    'footer.rights': 'BlueMoon UI. Bảo lưu mọi quyền. Phát triển bởi',
+    'footer.team': 'Nhóm SE04',
+    'footer.support': 'Hỗ trợ',
+    'footer.license': 'Giấy phép',
+    'footer.terms': 'Điều khoản sử dụng',
+    'footer.blog': 'Tin tức',
+  },
+  en: {
+    // Route names - Admin
+    'route.admin.dashboard': 'Admin Main Dashboard',
+    'route.admin.profile': 'Profile',
+    'route.admin.complaints': 'Resident Complaints',
+    'route.admin.apartments': 'Apartment Management',
+    'route.admin.residents': 'Resident Management',
+    'route.admin.bills': 'Bill Management',
+    'route.admin.contributions': 'Contributions Management',
+    'route.admin.invoices': 'Invoice Management',
+    'route.admin.feeUnits': 'Fee Unit Management',
+    'route.admin.utilityBills': 'Utility Bills Creation',
+    'route.admin.notifications': 'Notification Service',
+    'route.admin.parking': 'Parking Booking Service',
+
+    // Route names - User
+    'route.user.profile': 'User Profile',
+    'route.user.homepage': 'User Homepage',
+    'route.user.complaints': 'Resident Complaint Service',
+    'route.user.parking': 'Parking Booking Service',
+    'route.user.payment': 'Bill Payment Service',
+    'route.user.contributions': 'Contribution Service',
+    'route.user.invoices': 'Invoices',
+
+    // Route names - Auth
+    'route.auth.signIn': 'Sign In',
+    'route.auth.signUp': 'Sign Up',
+    'route.auth.verify': 'Verify Account',
+    'route.auth.forgotPassword': 'Forgot Password',
+    'route.auth.verifyForgot': 'Reset Password',
+
+    // Navbar & Search
+    'navbar.pages': 'Pages',
+    'navbar.defaultBrand': 'BlueMoon',
+    'navbar.searchPlaceholder': 'Search...',
+    'navbar.noSearchResults': 'No matching pages found',
+    'navbar.notifications': 'Notifications',
+    'navbar.markAllRead': 'Mark all read',
+    'navbar.noNotifications': 'No notifications',
+    'navbar.newNotifications': 'You have {count} new notification(s)',
+    'navbar.markedAllRead': 'Notifications marked as read',
+    'navbar.markAllReadError': 'Error marking notifications as read',
+    'navbar.notificationDeleted': 'Notification deleted',
+    'navbar.notificationDeleteError': 'Error deleting notification',
+    'navbar.notificationReadError': 'Error marking notification as read',
+    'navbar.redirectingTo': 'Redirecting to {target}...',
+    'navbar.language': 'Language',
+    'navbar.profileSettings': 'Profile Settings',
+    'navbar.newsletterSettings': 'Newsletter Settings',
+    'navbar.logout': 'Log out',
+    'navbar.logoutSuccess': 'Logout successful!',
+    'navbar.logoutRedirect': 'You will be redirected shortly...',
+    'navbar.guest': 'User',
+
+    // Footer
+    'footer.rights': 'BlueMoon UI. All Rights Reserved. Made with love by',
+    'footer.team': 'SE04 Team',
+    'footer.support': 'Support',
+    'footer.license': 'License',
+    'footer.terms': 'Terms of Use',
+    'footer.blog': 'Blog',
+  },
+};
+
+export default translations;

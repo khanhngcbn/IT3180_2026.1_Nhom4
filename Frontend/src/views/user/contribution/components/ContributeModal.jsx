@@ -28,8 +28,10 @@ import {
   getContributeFormData,
   contributeToContribution,
 } from 'views/admin/contributions/services/contributionService';
+import { useLanguage } from 'contexts/LanguageContext';
 
 const ContributeModal = ({ isOpen, onClose, contribution, onRefresh }) => {
+  const { tr, language } = useLanguage();
   const [isLoading, setIsLoading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [contributionFormData, setContributionFormData] = useState(null);
@@ -64,22 +66,30 @@ const ContributeModal = ({ isOpen, onClose, contribution, onRefresh }) => {
       }
     } catch (error) {
       console.error('Error fetching form data:', error);
+      const noAptMsg = tr(
+        'Không tìm thấy căn hộ. Bạn cần thuộc ít nhất một căn hộ để đóng góp.',
+        'No apartment found. You need to be associated with at least one apartment to contribute.'
+      );
+      const fallbackMsg = tr(
+        'Không thể tải dữ liệu biểu mẫu, vui lòng thử lại sau.',
+        'Failed to load form data, please try again later.'
+      );
       if (error.response && error.response.data) {
         // Handle specific errors from backend
         if (error.response.data === "Không tìm thấy thông tin căn hộ" || error.response.data === "No apartment information found") {
-          setError("No apartment found. You need to be associated with at least one apartment to contribute.");
+          setError(noAptMsg);
         } else {
-          setError(error.response.data || "Failed to load form data, please try again later.");
+          setError(error.response.data || fallbackMsg);
         }
       } else {
-        setError("Failed to load form data, please try again later.");
+        setError(fallbackMsg);
       }
 
       toast({
-        title: 'Error',
+        title: tr('Lỗi', 'Error'),
         description: error.response?.data === "Không tìm thấy thông tin căn hộ" || error.response?.data === "No apartment information found"
-          ? "No apartment found. You need to be associated with at least one apartment to contribute."
-          : error.response?.data || 'Failed to load form data, please try again later.',
+          ? noAptMsg
+          : error.response?.data || fallbackMsg,
         status: 'error',
         duration: 5000,
         isClosable: true,
@@ -101,8 +111,8 @@ const ContributeModal = ({ isOpen, onClose, contribution, onRefresh }) => {
     // Validate
     if (!formValues.amount || formValues.amount <= 0) {
       toast({
-        title: 'Error',
-        description: 'Please enter a valid contribution amount',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Vui lòng nhập số tiền đóng góp hợp lệ', 'Please enter a valid contribution amount'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -112,8 +122,8 @@ const ContributeModal = ({ isOpen, onClose, contribution, onRefresh }) => {
 
     if (!formValues.apartmentNumber && contributionFormData?.apartments?.length > 0) {
       toast({
-        title: 'Error',
-        description: 'Please select an apartment',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Vui lòng chọn căn hộ', 'Please select an apartment'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -139,16 +149,16 @@ const ContributeModal = ({ isOpen, onClose, contribution, onRefresh }) => {
       });
 
       toast({
-        title: 'Success',
-        description: 'Your contribution was successful!',
+        title: tr('Thành công', 'Success'),
+        description: tr('Đóng góp của bạn đã được ghi nhận thành công!', 'Your contribution was successful!'),
         status: 'success',
         duration: 3000,
         isClosable: true,
       });
     } catch (error) {
       toast({
-        title: 'Error',
-        description: error.response?.data || 'Failed to process contribution, please try again later.',
+        title: tr('Lỗi', 'Error'),
+        description: error.response?.data || tr('Không thể xử lý đóng góp, vui lòng thử lại sau.', 'Failed to process contribution, please try again later.'),
         status: 'error',
         duration: 5000,
         isClosable: true,
@@ -171,13 +181,13 @@ const ContributeModal = ({ isOpen, onClose, contribution, onRefresh }) => {
   };
 
   const formatMoney = (amount) => {
-    return amount.toLocaleString('en-US') + ' USD';
+    return amount.toLocaleString(language === 'vi' ? 'vi-VN' : 'en-US') + ' USD';
   };
 
   // Format date
   const formatDate = (dateString) => {
-    if (!dateString) return 'Unlimited';
-    return new Date(dateString).toLocaleDateString('en-US');
+    if (!dateString) return tr('Không giới hạn', 'Unlimited');
+    return new Date(dateString).toLocaleDateString(language === 'vi' ? 'vi-VN' : 'en-US');
   };
 
   return (
@@ -185,7 +195,9 @@ const ContributeModal = ({ isOpen, onClose, contribution, onRefresh }) => {
       <ModalOverlay />
       <ModalContent>
         <ModalHeader>
-          {invoice ? 'Contribution Receipt' : `Contribute: ${contribution?.title || contribution?.name}`}
+          {invoice
+            ? tr('Biên lai đóng góp', 'Contribution Receipt')
+            : tr(`Đóng góp: ${contribution?.title || contribution?.name}`, `Contribute: ${contribution?.title || contribution?.name}`)}
         </ModalHeader>
         <ModalCloseButton />
         <ModalBody pb={6}>
@@ -200,39 +212,42 @@ const ContributeModal = ({ isOpen, onClose, contribution, onRefresh }) => {
             <Box>
               <Alert status="success" mb={4}>
                 <AlertIcon />
-                Contribution successful! Please make payment using the information below.
+                {tr(
+                  'Đóng góp thành công! Vui lòng thanh toán theo thông tin bên dưới.',
+                  'Contribution successful! Please make payment using the information below.'
+                )}
               </Alert>
 
               <Flex direction="column" gap={3}>
                 <Flex justify="space-between">
-                  <Text fontWeight="bold">Invoice ID:</Text>
+                  <Text fontWeight="bold">{tr('Mã hóa đơn:', 'Invoice ID:')}</Text>
                   <Text>{invoice.id}</Text>
                 </Flex>
                 <Flex justify="space-between">
-                  <Text fontWeight="bold">Contribution:</Text>
+                  <Text fontWeight="bold">{tr('Khoản đóng góp:', 'Contribution:')}</Text>
                   <Text>{invoice.contributionName}</Text>
                 </Flex>
                 <Flex justify="space-between">
-                  <Text fontWeight="bold">Amount:</Text>
+                  <Text fontWeight="bold">{tr('Số tiền:', 'Amount:')}</Text>
                   <Text>{formatMoney(invoice.amount)}</Text>
                 </Flex>
                 <Flex justify="space-between">
-                  <Text fontWeight="bold">Created:</Text>
+                  <Text fontWeight="bold">{tr('Ngày tạo:', 'Created:')}</Text>
                   <Text>{formatDate(invoice.createdDate)}</Text>
                 </Flex>
                 <Flex justify="space-between">
-                  <Text fontWeight="bold">Status:</Text>
-                  <Text color="orange.500">Pending Payment</Text>
+                  <Text fontWeight="bold">{tr('Trạng thái:', 'Status:')}</Text>
+                  <Text color="orange.500">{tr('Chờ thanh toán', 'Pending Payment')}</Text>
                 </Flex>
 
                 <Divider my={2} />
 
-                <Text fontWeight="bold" mb={2}>Payment Information:</Text>
+                <Text fontWeight="bold" mb={2}>{tr('Thông tin thanh toán:', 'Payment Information:')}</Text>
                 <Box bg={infoBg} p={3} borderRadius="md">
-                  <Text>Bank: {invoice.bankInfo?.bankName || 'Vietcombank'}</Text>
-                  <Text>Account Number: {invoice.bankInfo?.accountNumber || '1234567890'}</Text>
-                  <Text>Account Name: {invoice.bankInfo?.accountName || 'BLUEMOON APARTMENT'}</Text>
-                  <Text fontWeight="semibold">Payment Reference: {invoice.transferContent}</Text>
+                  <Text>{tr('Ngân hàng:', 'Bank:')} {invoice.bankInfo?.bankName || 'Vietcombank'}</Text>
+                  <Text>{tr('Số tài khoản:', 'Account Number:')} {invoice.bankInfo?.accountNumber || '1234567890'}</Text>
+                  <Text>{tr('Tên tài khoản:', 'Account Name:')} {invoice.bankInfo?.accountName || 'BLUEMOON APARTMENT'}</Text>
+                  <Text fontWeight="semibold">{tr('Nội dung chuyển khoản:', 'Payment Reference:')} {invoice.transferContent}</Text>
                 </Box>
               </Flex>
             </Box>
@@ -241,26 +256,26 @@ const ContributeModal = ({ isOpen, onClose, contribution, onRefresh }) => {
               <Box>
                 <Flex direction="column" gap={3} mb={4}>
                   <Flex justify="space-between">
-                    <Text fontWeight="bold">Contribution Name:</Text>
+                    <Text fontWeight="bold">{tr('Tên khoản đóng góp:', 'Contribution Name:')}</Text>
                     <Text>{contribution?.title || contribution?.name}</Text>
                   </Flex>
                   <Flex justify="space-between">
-                    <Text fontWeight="bold">Type:</Text>
-                    <Text>{contribution?.contributionTypeName || contribution?.type?.name || 'General Contribution'}</Text>
+                    <Text fontWeight="bold">{tr('Loại:', 'Type:')}</Text>
+                    <Text>{contribution?.contributionTypeName || contribution?.type?.name || tr('Đóng góp chung', 'General Contribution')}</Text>
                   </Flex>
                   <Flex justify="space-between">
-                    <Text fontWeight="bold">Collected:</Text>
+                    <Text fontWeight="bold">{tr('Đã thu:', 'Collected:')}</Text>
                     <Text>{formatMoney(contribution?.totalAmount || contribution?.collected || 0)}</Text>
                   </Flex>
                   {(contribution?.targetAmount || contribution?.target) && (
                     <Flex justify="space-between">
-                      <Text fontWeight="bold">Target:</Text>
+                      <Text fontWeight="bold">{tr('Mục tiêu:', 'Target:')}</Text>
                       <Text>{formatMoney(contribution?.targetAmount || contribution?.target)}</Text>
                     </Flex>
                   )}
                   {(contribution?.targetAmount || contribution?.target) && (
                     <Flex justify="space-between">
-                      <Text fontWeight="bold">Remaining:</Text>
+                      <Text fontWeight="bold">{tr('Còn lại:', 'Remaining:')}</Text>
                       <Text>{formatMoney(Math.max(0, (contribution?.targetAmount || contribution?.target) - (contribution?.totalAmount || contribution?.collected || 0)))}</Text>
                     </Flex>
                   )}
@@ -270,12 +285,12 @@ const ContributeModal = ({ isOpen, onClose, contribution, onRefresh }) => {
 
                 {contributionFormData?.apartments && contributionFormData.apartments.length > 0 && (
                   <FormControl isRequired mb={4}>
-                    <FormLabel>Select Apartment</FormLabel>
+                    <FormLabel>{tr('Chọn căn hộ', 'Select Apartment')}</FormLabel>
                     <Select
                       name="apartmentNumber"
                       value={formValues.apartmentNumber}
                       onChange={handleInputChange}
-                      placeholder="Select apartment"
+                      placeholder={tr('Chọn căn hộ', 'Select apartment')}
                     >
                       {contributionFormData.apartments.map((apt) => (
                         <option key={apt.id} value={apt.apartmentNumber}>
@@ -287,12 +302,12 @@ const ContributeModal = ({ isOpen, onClose, contribution, onRefresh }) => {
                 )}
 
                 <FormControl isRequired>
-                  <FormLabel>Contribution Amount</FormLabel>
+                  <FormLabel>{tr('Số tiền đóng góp', 'Contribution Amount')}</FormLabel>
                   <InputGroup>
                     <Input
                       name="amount"
                       type="number"
-                      placeholder="Enter contribution amount"
+                      placeholder={tr('Nhập số tiền đóng góp', 'Enter contribution amount')}
                       value={formValues.amount}
                       onChange={handleInputChange}
                     />
@@ -307,7 +322,7 @@ const ContributeModal = ({ isOpen, onClose, contribution, onRefresh }) => {
         <ModalFooter>
           {invoice ? (
             <Button variant="brand" onClick={handleClose}>
-              Close
+              {tr('Đóng', 'Close')}
             </Button>
           ) : (
             !error && (
@@ -317,18 +332,18 @@ const ContributeModal = ({ isOpen, onClose, contribution, onRefresh }) => {
                   mr={3}
                   onClick={handleSubmit}
                   isLoading={isSubmitting}
-                  loadingText="Processing"
+                  loadingText={tr('Đang xử lý', 'Processing')}
                   isDisabled={isLoading}
                 >
-                  Contribute
+                  {tr('Đóng góp', 'Contribute')}
                 </Button>
-                <Button onClick={handleClose}>Cancel</Button>
+                <Button onClick={handleClose}>{tr('Hủy', 'Cancel')}</Button>
               </>
             )
           )}
           {error && (
             <Button variant="ghost" onClick={handleClose}>
-              Close
+              {tr('Đóng', 'Close')}
             </Button>
           )}
         </ModalFooter>

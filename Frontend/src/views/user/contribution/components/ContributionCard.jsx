@@ -14,9 +14,11 @@ import {
 import { MdPayment } from 'react-icons/md';
 
 import ContributeModal from './ContributeModal';
+import { useLanguage } from 'contexts/LanguageContext';
 
 // Card displaying information about a contribution
 const ContributionCard = ({ contribution, onRefresh }) => {
+  const { tr, language } = useLanguage();
   const { isOpen, onOpen, onClose } = useDisclosure();
   const textColor = useColorModeValue('secondaryGray.900', 'white');
   const secondaryTextColor = useColorModeValue('gray.500', 'gray.300');
@@ -34,8 +36,8 @@ const ContributionCard = ({ contribution, onRefresh }) => {
 
   // Format date
   const formatDate = (dateString) => {
-    if (!dateString) return 'No limit';
-    return new Date(dateString).toLocaleDateString('vi-VN', { 
+    if (!dateString) return tr('Không giới hạn', 'No limit');
+    return new Date(dateString).toLocaleDateString(language === 'vi' ? 'vi-VN' : 'en-US', { 
       year: 'numeric', 
       month: 'short', 
       day: 'numeric' 
@@ -58,18 +60,18 @@ const ContributionCard = ({ contribution, onRefresh }) => {
                 {contribution.name}
               </Text>
               <Badge colorScheme="green" borderRadius="full" px="2">
-                Active
+                {tr('Đang mở', 'Active')}
               </Badge>
             </Flex>
 
             {/* Information about contribution type */}
             <Text fontSize="md" color={secondaryTextColor} mb="10px">
-              {contribution.type?.name || 'General Contribution'}
+              {contribution.type?.name || tr('Đóng góp chung', 'General Contribution')}
             </Text>
 
             {/* Description */}
             <Text fontSize="sm" color={textColor} mb="15px" height="60px" overflow="hidden">
-              {contribution.description || 'No description.'}
+              {contribution.description || tr('Không có mô tả.', 'No description.')}
             </Text>
 
             {/* Progress bar */}
@@ -88,7 +90,7 @@ const ContributionCard = ({ contribution, onRefresh }) => {
                   <Flex justifyContent="space-between" fontSize="sm">
                     <Text fontWeight="medium">{formatMoney(contribution.totalPaidAmount || contribution.currentAmount || contribution.collectedAmount || 0)}</Text>
                     <Text color="gray.500">
-                      Target: {formatMoney(contribution.targetAmount || 0)}
+                      {tr('Mục tiêu:', 'Target:')} {formatMoney(contribution.targetAmount || 0)}
                       {contribution.targetAmount > 0 && ` (${Math.min(Math.round(((contribution.totalPaidAmount || contribution.currentAmount || contribution.collectedAmount || 0) / contribution.targetAmount) * 100), 100)}%)`}
                     </Text>
                   </Flex>
@@ -98,8 +100,8 @@ const ContributionCard = ({ contribution, onRefresh }) => {
 
             {/* Time */}
             <Flex justify="space-between" fontSize="sm" color={secondaryTextColor} mb="20px">
-              <Text>Start: {formatDate(contribution.startDate)}</Text>
-              <Text>End: {formatDate(contribution.endDate)}</Text>
+              <Text>{tr('Bắt đầu:', 'Start:')} {formatDate(contribution.startDate)}</Text>
+              <Text>{tr('Kết thúc:', 'End:')} {formatDate(contribution.endDate)}</Text>
             </Flex>
 
             {/* Action button */}
@@ -110,7 +112,7 @@ const ContributionCard = ({ contribution, onRefresh }) => {
               leftIcon={<MdPayment />}
               onClick={onOpen}
             >
-              Contribute Now
+              {tr('Đóng góp ngay', 'Contribute Now')}
             </Button>
           </Flex>
         </CardBody>

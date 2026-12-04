@@ -3,10 +3,12 @@ import ColumnsTable from "./ColumnsTable";
 import { useEffect, useState, useCallback } from "react";
 import axios from "axios";
 import { columnsBillDataColumns } from "./columnsData";
+import { useLanguage } from "contexts/LanguageContext";
 
 const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
 
 export default function Settings() {
+  const { tr } = useLanguage();
   const [apartments, setApartments] = useState([]);
   const [selectedApartment, setSelectedApartment] = useState("");
   const [tableBillData, setTableBillData] = useState([]);
@@ -30,13 +32,13 @@ export default function Settings() {
       if (apartmentList.length > 0) {
         setSelectedApartment(apartmentList[0]); // Select first apartment by default
       } else {
-        setError("No apartments found for this user.");
+        setError(tr("Không tìm thấy căn hộ nào cho tài khoản này.", "No apartments found for this user."));
       }
     } catch (error) {
       console.error("Error fetching apartments:", error);
-      setError("Failed to load apartments. Please try again.");
+      setError(tr("Không thể tải danh sách căn hộ. Vui lòng thử lại.", "Failed to load apartments. Please try again."));
     }
-  }, []);
+  }, [tr]);
 
   const fetchBillData = useCallback(async () => {
     if (!selectedApartment) return;
@@ -62,9 +64,9 @@ export default function Settings() {
       setError("");
     } catch (error) {
       console.error("Error fetching bills:", error);
-      setError("Failed to load bills for the selected apartment.");
+      setError(tr("Không thể tải hóa đơn cho căn hộ đã chọn.", "Failed to load bills for the selected apartment."));
     }
-  }, [selectedApartment]);
+  }, [selectedApartment, tr]);
 
   useEffect(() => {
     fetchApartments();
@@ -78,10 +80,10 @@ export default function Settings() {
     <Box pt={{ base: "130px", md: "80px", xl: "80px" }}>
       <Flex mb="20px" align="center" direction="column">
         <Text fontSize="xl" fontWeight="bold" mb="10px">
-          Select Your Apartment
+          {tr("Chọn căn hộ của bạn", "Select Your Apartment")}
         </Text>
         <Select
-          placeholder="Choose an apartment"
+          placeholder={tr("Chọn một căn hộ", "Choose an apartment")}
           value={selectedApartment}
           onChange={(e) => setSelectedApartment(e.target.value)}
           width={{ base: "100%", md: "300px" }}

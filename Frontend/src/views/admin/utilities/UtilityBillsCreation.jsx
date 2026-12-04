@@ -37,8 +37,10 @@ import {
 } from '@chakra-ui/react';
 import api from 'services/apiConfig';
 import { MdAdd, MdSave, MdRefresh, MdSearch, MdWaterDrop, MdElectricBolt, MdFilterAlt, MdCalculate } from 'react-icons/md';
+import { useLanguage } from 'contexts/LanguageContext';
 
 const UtilityBillsCreation = () => {
+  const { tr } = useLanguage();
   const textColor = useColorModeValue('secondaryGray.900', 'white');
   const borderColor = useColorModeValue('gray.200', 'whiteAlpha.100');
   const toast = useToast();
@@ -118,8 +120,8 @@ const UtilityBillsCreation = () => {
     } catch (error) {
       console.error("Error fetching data:", error);
       toast({
-        title: 'Error',
-        description: 'Unable to load initial data. Please check if the server is running.',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Không thể tải dữ liệu ban đầu. Vui lòng kiểm tra xem máy chủ có đang chạy không.', 'Unable to load initial data. Please check if the server is running.'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -304,8 +306,8 @@ const UtilityBillsCreation = () => {
   const validateForm = () => {
     if (!formData.dueDate) {
       toast({
-        title: 'Error',
-        description: 'Please set a due date',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Vui lòng chọn hạn thanh toán', 'Please set a due date'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -325,8 +327,8 @@ const UtilityBillsCreation = () => {
     
     if (!hasAtLeastOneReading) {
       toast({
-        title: 'Error',
-        description: 'Please enter at least one meter reading',
+        title: tr('Lỗi', 'Error'),
+        description: tr('Vui lòng nhập ít nhất một chỉ số công tơ', 'Please enter at least one meter reading'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -352,8 +354,8 @@ const UtilityBillsCreation = () => {
       
       // Show success message
       toast({
-        title: 'Success',
-        description: 'Utility bills created successfully',
+        title: tr('Thành công', 'Success'),
+        description: tr('Tạo hóa đơn điện nước thành công', 'Utility bills created successfully'),
         status: 'success',
         duration: 3000,
         isClosable: true,
@@ -372,8 +374,8 @@ const UtilityBillsCreation = () => {
       }, 5000);
     } catch (error) {
       toast({
-        title: 'Error',
-        description: error.response?.data?.message || 'Failed to create utility bills',
+        title: tr('Lỗi', 'Error'),
+        description: error.response?.data?.message || tr('Không thể tạo hóa đơn điện nước', 'Failed to create utility bills'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -389,7 +391,7 @@ const UtilityBillsCreation = () => {
   };
 
   const formatCurrency = (amount) => {
-    return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'VND' }).format(amount);
+    return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
   };
 
   // Calculate estimated amount for electricity
@@ -407,15 +409,15 @@ const UtilityBillsCreation = () => {
       {/* Header */}
       <Flex mb='20px' justify='space-between' align='center'>
         <Text color={textColor} fontSize='2xl' fontWeight='700'>
-          Utility Bills Creation
+          {tr('Tạo hóa đơn điện nước', 'Utility Bills Creation')}
         </Text>
       </Flex>
       
       {success && (
         <Alert status='success' mb={4}>
           <AlertIcon />
-          <AlertTitle mr={2}>Success!</AlertTitle>
-          <AlertDescription>Utility bills have been created successfully.</AlertDescription>
+          <AlertTitle mr={2}>{tr('Thành công!', 'Success!')}</AlertTitle>
+          <AlertDescription>{tr('Các hóa đơn điện nước đã được tạo thành công.', 'Utility bills have been created successfully.')}</AlertDescription>
         </Alert>
       )}
       
@@ -423,12 +425,12 @@ const UtilityBillsCreation = () => {
       <Card mb='20px'>
         <Flex p='20px' direction='column'>
           <Text color={textColor} fontSize='xl' fontWeight='600' mb='20px'>
-            Bill Configuration
+            {tr('Cấu hình hóa đơn', 'Bill Configuration')}
           </Text>
           
           <SimpleGrid columns={{ base: 1, md: 2, xl: 3 }} spacing='20px'>
             <FormControl isRequired>
-              <FormLabel>Due Date</FormLabel>
+              <FormLabel>{tr('Hạn thanh toán', 'Due Date')}</FormLabel>
               <Input
                 type='date'
                 name="dueDate"
@@ -438,7 +440,7 @@ const UtilityBillsCreation = () => {
             </FormControl>
             
             <FormControl>
-              <FormLabel>Period</FormLabel>
+              <FormLabel>{tr('Kỳ thanh toán', 'Period')}</FormLabel>
               <Input
                 type='month'
                 defaultValue={getCurrentMonth()}
@@ -452,13 +454,13 @@ const UtilityBillsCreation = () => {
                   <Box mr={2} color="blue.500">
                     <MdWaterDrop size={20} />
                   </Box>
-                  <Text fontSize="sm" fontWeight="medium">Water: {formatCurrency(utilityRates.waterFeePerM3)}/m³</Text>
+                  <Text fontSize="sm" fontWeight="medium">{tr('Nước:', 'Water:')} {formatCurrency(utilityRates.waterFeePerM3)}/m³</Text>
                 </Flex>
                 <Flex align="center">
                   <Box mr={2} color="yellow.500">
                     <MdElectricBolt size={20} />
                   </Box>
-                  <Text fontSize="sm" fontWeight="medium">Electricity: {formatCurrency(utilityRates.electricityFeePerKWh)}/kWh</Text>
+                  <Text fontSize="sm" fontWeight="medium">{tr('Điện:', 'Electricity:')} {formatCurrency(utilityRates.electricityFeePerKWh)}/kWh</Text>
                 </Flex>
               </HStack>
             </Flex>
@@ -471,7 +473,7 @@ const UtilityBillsCreation = () => {
         <Flex p='20px' direction='column'>
           <Flex justify="space-between" align="center" mb={4}>
             <Text color={textColor} fontSize='xl' fontWeight='600'>
-              Utility Readings Input
+              {tr('Nhập chỉ số điện nước', 'Utility Readings Input')}
             </Text>
             
             <Button
@@ -480,7 +482,7 @@ const UtilityBillsCreation = () => {
               size="sm"
               onClick={toggleFilters}
             >
-              Filters
+              {tr('Bộ lọc', 'Filters')}
             </Button>
           </Flex>
           
@@ -488,13 +490,13 @@ const UtilityBillsCreation = () => {
             <Box mb={4}>
               <SimpleGrid columns={{ base: 1, md: 2, xl: 4 }} spacing='20px' mb={4}>
                 <FormControl>
-                  <FormLabel>Floor</FormLabel>
+                  <FormLabel>{tr('Tầng', 'Floor')}</FormLabel>
                   <Select
                     name="floor"
                     value={filterParams.floor}
                     onChange={handleFilterChange}
                   >
-                    <option value="">All Floors</option>
+                    <option value="">{tr('Tất cả các tầng', 'All Floors')}</option>
                     {availableFloors.map(floor => (
                       <option key={floor} value={floor}>{floor}</option>
                     ))}
@@ -502,13 +504,13 @@ const UtilityBillsCreation = () => {
                 </FormControl>
                 
                 <FormControl>
-                  <FormLabel>Apartment Number</FormLabel>
+                  <FormLabel>{tr('Số căn hộ', 'Apartment Number')}</FormLabel>
                   <InputGroup>
                     <InputLeftElement pointerEvents='none'>
                       <MdSearch color='gray.300' />
                     </InputLeftElement>
                     <Input 
-                      placeholder='Search by apartment number'
+                      placeholder={tr('Tìm theo số căn hộ', 'Search by apartment number')}
                       name="apartmentNumber"
                       value={filterParams.apartmentNumber}
                       onChange={handleFilterChange}
@@ -517,13 +519,13 @@ const UtilityBillsCreation = () => {
                 </FormControl>
                 
                 <FormControl>
-                  <FormLabel>Resident Name</FormLabel>
+                  <FormLabel>{tr('Tên cư dân', 'Resident Name')}</FormLabel>
                   <InputGroup>
                     <InputLeftElement pointerEvents='none'>
                       <MdSearch color='gray.300' />
                     </InputLeftElement>
                     <Input 
-                      placeholder='Search by resident name'
+                      placeholder={tr('Tìm theo tên cư dân', 'Search by resident name')}
                       name="residentName"
                       value={filterParams.residentName}
                       onChange={handleFilterChange}
@@ -532,17 +534,17 @@ const UtilityBillsCreation = () => {
                 </FormControl>
                 
                 <FormControl>
-                  <FormLabel>Status</FormLabel>
+                  <FormLabel>{tr('Trạng thái', 'Status')}</FormLabel>
                   <Select
                     name="status"
                     value={filterParams.status}
                     onChange={handleFilterChange}
                   >
-                    <option value="all">All</option>
-                    <option value="OCCUPIED">Occupied</option>
-                    <option value="VACANT">Vacant</option>
-                    <option value="PENDING">Pending</option>
-                    <option value="MAINTENANCE">Maintenance</option>
+                    <option value="all">{tr('Tất cả', 'All')}</option>
+                    <option value="OCCUPIED">{tr('Đang ở', 'Occupied')}</option>
+                    <option value="VACANT">{tr('Còn trống', 'Vacant')}</option>
+                    <option value="PENDING">{tr('Đang chờ', 'Pending')}</option>
+                    <option value="MAINTENANCE">{tr('Bảo trì', 'Maintenance')}</option>
                   </Select>
                 </FormControl>
               </SimpleGrid>
@@ -554,7 +556,7 @@ const UtilityBillsCreation = () => {
                   onClick={resetFilters}
                   size="sm"
                 >
-                  Reset Filters
+                  {tr('Đặt lại bộ lọc', 'Reset Filters')}
                 </Button>
                 
                 <Button 
@@ -564,7 +566,7 @@ const UtilityBillsCreation = () => {
                   onClick={fetchInitialData}
                   size="sm"
                 >
-                  Refresh Data
+                  {tr('Làm mới dữ liệu', 'Refresh Data')}
                 </Button>
               </Flex>
             </Box>
@@ -588,33 +590,33 @@ const UtilityBillsCreation = () => {
                           onChange={handleSelectAllApartments}
                         />
                       </Th>
-                      <Th>Apartment</Th>
-                      <Th>Floor</Th>
-                      <Th>Area (m²)</Th>
-                      <Th>Type</Th>
-                      <Th>Resident</Th>
+                      <Th>{tr('Căn hộ', 'Apartment')}</Th>
+                      <Th>{tr('Tầng', 'Floor')}</Th>
+                      <Th>{tr('Diện tích (m²)', 'Area (m²)')}</Th>
+                      <Th>{tr('Loại', 'Type')}</Th>
+                      <Th>{tr('Cư dân', 'Resident')}</Th>
                       <Th>
                         <Flex align="center">
                           <MdWaterDrop color="blue" />
-                          <Text ml={1}>Water (m³)</Text>
+                          <Text ml={1}>{tr('Nước (m³)', 'Water (m³)')}</Text>
                         </Flex>
                       </Th>
-                      <Th>Water Amount</Th>
+                      <Th>{tr('Tiền nước', 'Water Amount')}</Th>
                       <Th>
                         <Flex align="center">
                           <MdElectricBolt color="orange" />
-                          <Text ml={1}>Electricity (kWh)</Text>
+                          <Text ml={1}>{tr('Điện (kWh)', 'Electricity (kWh)')}</Text>
                         </Flex>
                       </Th>
-                      <Th>Electricity Amount</Th>
-                      <Th>Total Amount</Th>
+                      <Th>{tr('Tiền điện', 'Electricity Amount')}</Th>
+                      <Th>{tr('Tổng tiền', 'Total Amount')}</Th>
                     </Tr>
                   </Thead>
                   <Tbody>
                     {filteredApartments.length === 0 ? (
                       <Tr>
                         <Td colSpan={11} textAlign='center' py='20px'>
-                          <Text>No apartments match the filter criteria</Text>
+                          <Text>{tr('Không có căn hộ nào phù hợp với điều kiện lọc', 'No apartments match the filter criteria')}</Text>
                         </Td>
                       </Tr>
                     ) : (
@@ -645,7 +647,7 @@ const UtilityBillsCreation = () => {
                                 precision={2}
                               >
                                 <NumberInputField
-                                  placeholder="Water reading"
+                                  placeholder={tr('Chỉ số nước', 'Water reading')}
                                   value={waterReading}
                                   onChange={(e) => handleReadingChange(apartment.apartmentNumber, 'water', e.target.value)}
                                 />
@@ -662,7 +664,7 @@ const UtilityBillsCreation = () => {
                                 precision={2}
                               >
                                 <NumberInputField
-                                  placeholder="Electricity reading"
+                                  placeholder={tr('Chỉ số điện', 'Electricity reading')}
                                   value={electricityReading}
                                   onChange={(e) => handleReadingChange(apartment.apartmentNumber, 'electricity', e.target.value)}
                                 />
@@ -683,7 +685,7 @@ const UtilityBillsCreation = () => {
                   </Tbody>
                   <Thead>
                     <Tr>
-                      <Th colSpan={7} textAlign="right">Total:</Th>
+                      <Th colSpan={7} textAlign="right">{tr('Tổng cộng:', 'Total:')}</Th>
                       <Th>{formatCurrency(totals.waterTotal)}</Th>
                       <Th></Th>
                       <Th>{formatCurrency(totals.electricityTotal)}</Th>
@@ -695,9 +697,9 @@ const UtilityBillsCreation = () => {
               
               <Flex mt={4} justify="space-between" align="center">
                 <HStack spacing={4}>
-                  <Text fontWeight="bold">Water Total: {formatCurrency(totals.waterTotal)}</Text>
-                  <Text fontWeight="bold">Electricity Total: {formatCurrency(totals.electricityTotal)}</Text>
-                  <Text fontWeight="bold" fontSize="lg" color="brand.500">Grand Total: {formatCurrency(totals.grandTotal)}</Text>
+                  <Text fontWeight="bold">{tr('Tổng tiền nước:', 'Water Total:')} {formatCurrency(totals.waterTotal)}</Text>
+                  <Text fontWeight="bold">{tr('Tổng tiền điện:', 'Electricity Total:')} {formatCurrency(totals.electricityTotal)}</Text>
+                  <Text fontWeight="bold" fontSize="lg" color="brand.500">{tr('Tổng cộng:', 'Grand Total:')} {formatCurrency(totals.grandTotal)}</Text>
                 </HStack>
                 
                 <Button
@@ -706,7 +708,7 @@ const UtilityBillsCreation = () => {
                   onClick={handleCreateBills}
                   isLoading={isSubmitting}
                 >
-                  Generate Utility Bills
+                  {tr('Tạo hóa đơn điện nước', 'Generate Utility Bills')}
                 </Button>
               </Flex>
             </>

@@ -56,6 +56,7 @@ import AdminHomePage from 'views/admin/homepage';
 export const adminRoutes = [
   {
     name: 'Admin Main Dashboard',
+    nameKey: 'route.admin.dashboard',
     layout: '/admin',
     path: '/data-tables',
     icon: (
@@ -71,6 +72,7 @@ export const adminRoutes = [
   },
   {
     name: 'Profile',
+    nameKey: 'route.admin.profile',
     layout: '/admin',
     path: '/profile',
     icon: <Icon as={MdPerson} width="20px" height="20px" color="inherit" />,
@@ -78,6 +80,7 @@ export const adminRoutes = [
   },
   {
     name: 'Resident Complaints',
+    nameKey: 'route.admin.complaints',
     layout: '/admin',
     path: '/complaint',
     icon: <Icon as={MdFeedback} width="20px" height="20px" color="inherit" />,
@@ -85,6 +88,7 @@ export const adminRoutes = [
   },
   {
     name: 'Apartment Management',
+    nameKey: 'route.admin.apartments',
     layout: '/admin',
     path: '/apartment',
     icon: <Icon as={MdHome} width="20px" height="20px" color="inherit" />,
@@ -92,6 +96,7 @@ export const adminRoutes = [
   },
   {
     name: 'Resident Management',
+    nameKey: 'route.admin.residents',
     layout: '/admin',
     path: '/resident',
     icon: <Icon as={MdPeople} width="20px" height="20px" color="inherit" />,
@@ -99,6 +104,7 @@ export const adminRoutes = [
   },
   {
     name: 'Bill Management',
+    nameKey: 'route.admin.bills',
     layout: '/admin',
     path: '/bill',
     icon: <Icon as={MdReceiptLong} width="20px" height="20px" color="inherit" />,
@@ -106,6 +112,7 @@ export const adminRoutes = [
   },
   {
     name: 'Contributions Management',
+    nameKey: 'route.admin.contributions',
     layout: '/admin',
     path: '/contributions',
     icon: <Icon as={MdAttachMoney} width="20px" height="20px" color="inherit" />,
@@ -113,6 +120,7 @@ export const adminRoutes = [
   },
   {
     name: 'Invoice Management',
+    nameKey: 'route.admin.invoices',
     layout: '/admin',
     path: '/invoices',
     icon: <Icon as={MdLibraryBooks} width="20px" height="20px" color="inherit" />,
@@ -120,6 +128,7 @@ export const adminRoutes = [
   },
   {
     name: 'Fee Unit Management',
+    nameKey: 'route.admin.feeUnits',
     layout: '/admin',
     path: '/fee-units',
     icon: <Icon as={MdSell} width="20px" height="20px" color="inherit" />,
@@ -134,6 +143,7 @@ export const adminRoutes = [
   // },
   {
     name: 'Utility Bills Creation',
+    nameKey: 'route.admin.utilityBills',
     layout: '/admin',
     path: '/utility-bills',
     icon: <Icon as={MdElectricalServices} width="20px" height="20px" color="inherit" />,
@@ -141,6 +151,7 @@ export const adminRoutes = [
   },
   {
     name: 'Notification Service',
+    nameKey: 'route.admin.notifications',
     layout: '/admin',
     path: '/notifications',
     icon: <Icon as={MdNotifications} width="20px" height="20px" color="inherit" />,
@@ -148,6 +159,7 @@ export const adminRoutes = [
   },
   {
     name: 'Parking Booking Service',
+    nameKey: 'route.admin.parking',
     layout: '/admin',
     path: '/car',
     icon: <Icon as={MdLocalParking} width="20px" height="20px" color="inherit" />,
@@ -159,6 +171,7 @@ export const adminRoutes = [
 export const userRoutes = [
     {
     name: 'User Profile',
+    nameKey: 'route.user.profile',
     layout: '/user',
     path: '/profile-user',
     icon: <Icon as={MdPerson} width="20px" height="20px" color="inherit" />,
@@ -166,6 +179,7 @@ export const userRoutes = [
   },
   {
     name: 'User Homepage',
+    nameKey: 'route.user.homepage',
     layout: '/user',
     path: '/profile',
     icon: <Icon as={MdPerson} width="20px" height="20px" color="inherit" />,
@@ -173,6 +187,7 @@ export const userRoutes = [
   },
   {
     name: 'Resident Complaint Service',
+    nameKey: 'route.user.complaints',
     layout: '/user',
     path: '/complaint',
     icon: <Icon as={MdFeedback} width="20px" height="20px" color="inherit" />,
@@ -180,6 +195,7 @@ export const userRoutes = [
   },
   {
     name: 'Parking Booking Service',
+    nameKey: 'route.user.parking',
     layout: '/user',
     path: '/car',
     icon: <Icon as={MdLocalParking} width="20px" height="20px" color="inherit" />,
@@ -187,6 +203,7 @@ export const userRoutes = [
   },
   {
     name: 'Bill Payment Service',
+    nameKey: 'route.user.payment',
     layout: '/user',
     path: '/payment',
     icon: <Icon as={MdPayment} width="20px" height="20px" color="inherit" />,
@@ -194,6 +211,7 @@ export const userRoutes = [
   },
   {
     name: 'Contribution Service',
+    nameKey: 'route.user.contributions',
     layout: '/user',
     path: '/contribution',
     icon: <Icon as={MdAttachMoney} width="20px" height="20px" color="inherit" />,
@@ -201,6 +219,7 @@ export const userRoutes = [
   },
   {
     name: 'Invoices',
+    nameKey: 'route.user.invoices',
     layout: '/user',
     path: '/invoice',
     icon: <Icon as={MdReceiptLong} width="20px" height="20px" color="inherit" />,
@@ -212,27 +231,32 @@ export const userRoutes = [
 export const authRoutes = [
   {
     name: 'Sign In',
+    nameKey: 'route.auth.signIn',
     layout: '/auth',
     path: '/sign-in',
     icon: <Icon as={MdLock} width="20px" height="20px" color="inherit" />,
     component: <SignInCentered />,
   },
   {
+    nameKey: 'route.auth.signUp',
     layout: '/auth',
     path: '/sign-up',
     component: <SignUpCentered />,
   },
   {
+    nameKey: 'route.auth.verify',
     layout: '/auth',
     path: '/verify',
     component: <VerifySignUpCentered />,
   },
   {
+    nameKey: 'route.auth.forgotPassword',
     layout: '/auth',
     path: '/forgot-password',
     component: <ForgotSignUpCentered />,
   },
   {
+    nameKey: 'route.auth.verifyForgot',
     layout: '/auth',
     path: '/verify-forgot-password',
     component: <VerifyForgotSignUpCentered />,

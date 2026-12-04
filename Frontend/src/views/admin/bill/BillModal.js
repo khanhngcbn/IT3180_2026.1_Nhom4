@@ -19,14 +19,15 @@ import {
   import { useState, useEffect } from 'react';
   import { WarningIcon } from '@chakra-ui/icons'; 
   import api from 'services/apiConfig';
+  import { useLanguage } from 'contexts/LanguageContext';
 
   // Các loại khoản thu (khớp enum BillType ở backend)
   const BILL_TYPES = [
-    { value: 'FIXED_COST', label: 'FIXED_COST - Phí cố định' },
-    { value: 'SERVICE_COST', label: 'SERVICE_COST - Phí dịch vụ' },
-    { value: 'ELECTRICITY', label: 'ELECTRICITY - Tiền điện' },
-    { value: 'WATER', label: 'WATER - Tiền nước' },
-    { value: 'OTHER', label: 'OTHER - Khoản thu khác' },
+    { value: 'FIXED_COST', labelVi: 'Phí cố định', labelEn: 'FIXED_COST - Fixed Cost' },
+    { value: 'SERVICE_COST', labelVi: 'Phí dịch vụ', labelEn: 'SERVICE_COST - Service Cost' },
+    { value: 'ELECTRICITY', labelVi: 'Tiền điện', labelEn: 'ELECTRICITY - Electricity' },
+    { value: 'WATER', labelVi: 'Tiền nước', labelEn: 'WATER - Water' },
+    { value: 'OTHER', labelVi: 'Khoản thu khác', labelEn: 'OTHER - Other' },
   ];
 
   // Ngày hôm nay theo giờ máy, dạng yyyy-MM-dd (dùng cho ô chọn hạn đóng)
@@ -37,6 +38,7 @@ import {
   };
   
   const BillModal = ({ isOpen, onClose, mode, userData, onSubmit, error }) => {
+    const { tr } = useLanguage();
     const brandStars = useColorModeValue('brand.500', 'brand.400');
     const textColor = useColorModeValue('secondaryGray.900', 'white');
     const [formData, setFormData] = useState({
@@ -85,10 +87,10 @@ import {
         <ModalContent>
           <ModalHeader>
             {mode === 'create'
-              ? 'Create Bill'
+              ? tr('Tạo hóa đơn', 'Create Bill')
               : mode === 'edit'
-                ? 'Edit Bill'
-                : 'Bill Details'}
+                ? tr('Chỉnh sửa hóa đơn', 'Edit Bill')
+                : tr('Chi tiết hóa đơn', 'Bill Details')}
           </ModalHeader>
           <ModalCloseButton />
           <ModalBody>
@@ -105,12 +107,12 @@ import {
                         color={textColor}
                         mb="8px"
                       >
-                        Apartment Number<Text color={brandStars}>*</Text>
+                        {tr('Số căn hộ', 'Apartment Number')}<Text color={brandStars}>*</Text>
                       </FormLabel>
                       <Input
                         type="text"
                         name="apartmentNumber"
-                        placeholder="VD: A0001"
+                        placeholder={tr('VD: A0001', 'e.g., A0001')}
                         list="bill-apartment-options"
                         autoComplete="off"
                         isRequired={true}
@@ -142,7 +144,7 @@ import {
                       color={textColor}
                       mb="8px"
                     >
-                      Bill Type<Text color={brandStars}>*</Text>
+                      {tr('Loại hóa đơn', 'Bill Type')}<Text color={brandStars}>*</Text>
                     </FormLabel>
                     <Select
                       name="billType"
@@ -159,7 +161,7 @@ import {
                     >
                       {BILL_TYPES.map((type) => (
                         <option key={type.value} value={type.value}>
-                          {type.label}
+                          {tr(type.labelVi, type.labelEn)}
                         </option>
                       ))}
                     </Select>
@@ -176,7 +178,7 @@ import {
                         color={textColor}
                         mb="8px"
                       >
-                        Bill Type<Text color={brandStars}>*</Text>
+                        {tr('Loại hóa đơn', 'Bill Type')}<Text color={brandStars}>*</Text>
                       </FormLabel>
                       <Input
                         name="billType"
@@ -204,7 +206,7 @@ import {
                         color={textColor}
                         mb="8px"
                       >
-                        Due Date<Text color={brandStars}>*</Text>
+                        {tr('Hạn thanh toán', 'Due Date')}<Text color={brandStars}>*</Text>
                       </FormLabel>
                       <Input
                         type={mode === 'view' ? 'text' : 'date'}
@@ -237,7 +239,7 @@ import {
                     color={textColor}
                     mb="8px"
                   >
-                    Description<Text color={brandStars}>*</Text>
+                    {tr('Mô tả', 'Description')}<Text color={brandStars}>*</Text>
                   </FormLabel>
                   <Input
                     name="description"
@@ -261,12 +263,12 @@ import {
                     color={textColor}
                     mb="8px"
                   >
-                    Amount (VND)<Text color={brandStars}>*</Text>
+                    {tr('Số tiền (VNĐ)', 'Amount (VND)')}<Text color={brandStars}>*</Text>
                   </FormLabel>
                   <Input
                     type={mode === 'view' ? 'text' : 'number'}
                     min={1}
-                    placeholder="VD: 150000"
+                    placeholder={tr('VD: 150000', 'e.g., 150000')}
                     name="amount"
                     isRequired={true}
                     variant="auth"
@@ -315,7 +317,7 @@ import {
                 py="5px"
                 onClick={() => onSubmit(formData)}
               >
-                Save
+                {tr('Lưu', 'Save')}
               </Button>
             )}
             <Button
@@ -328,7 +330,7 @@ import {
               py="5px"
               onClick={onClose}
             >
-              Close
+              {tr('Đóng', 'Close')}
             </Button>
           </ModalFooter>
         </ModalContent>

@@ -1,11 +1,9 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useMemo } from 'react';
 import {
   Avatar,
   Button,
   Flex,
   Icon,
-  Image,
-  Link,
   Menu,
   MenuButton,
   MenuItem,
@@ -15,25 +13,27 @@ import {
   useColorMode,
 } from '@chakra-ui/react';
 import { jwtDecode } from 'jwt-decode';
-import { FaTrash, FaCheckCircle } from 'react-icons/fa';
+import { FaTrash, FaCheckCircle, FaCheck } from 'react-icons/fa';
 import { CgSpinner } from 'react-icons/cg';
 // Custom Components
 import { SearchBar } from 'components/navbar/searchBar/SearchBar';
 import { SidebarResponsive } from 'components/sidebar/Sidebar';
+import { VietnamFlag, UkFlag } from 'components/icons/FlagIcons';
 import PropTypes from 'prop-types';
 // Assets
-import navImage from 'assets/img/layout/Navbar.png';
-import { MdNotificationsNone, MdInfoOutline } from 'react-icons/md';
+import { MdNotificationsNone } from 'react-icons/md';
 import { IoMdMoon, IoMdSunny } from 'react-icons/io';
-import { FaEthereum } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 import { useToast } from '@chakra-ui/react';
 import routes from 'routes';
+import { useLanguage } from 'contexts/LanguageContext';
+
 const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
 
 export default function HeaderLinks(props) {
   const { secondary } = props;
   const { colorMode, toggleColorMode } = useColorMode();
+  const { language, setLanguage, t } = useLanguage();
   const navigate = useNavigate();
   const toast = useToast();
 
@@ -48,11 +48,31 @@ export default function HeaderLinks(props) {
     '14px 17px 40px 4px rgba(112, 144, 176, 0.18)',
     '14px 17px 40px 4px rgba(112, 144, 176, 0.06)',
   );
-  const borderButton = useColorModeValue('secondaryGray.500', 'whiteAlpha.200');
   const unreadNotifBg = useColorModeValue('gray.100', 'navy.700');
   const notifHoverBg = useColorModeValue('gray.50', 'whiteAlpha.200');
   const readNotifTextColor = useColorModeValue('gray.600', 'gray.300');
   const notifDateColor = useColorModeValue('gray.500', 'gray.400');
+  const activeLangBg = useColorModeValue('gray.100', 'whiteAlpha.200');
+
+  // Extract current user info from JWT token
+  const { currentUser, userRole } = useMemo(() => {
+    try {
+      const token = localStorage.getItem('token');
+      if (token) {
+        const decoded = jwtDecode(token);
+        const username =
+          decoded.sub || decoded.username || decoded.name || '';
+        const role =
+          decoded.role || decoded?.authorities?.[0]?.authority || null;
+        return { currentUser: username, userRole: role };
+      }
+    } catch (error) {
+      console.error('Invalid token:', error);
+    }
+    return { currentUser: '', userRole: null };
+  }, []);
+
+  const displayName = currentUser || t('navbar.guest');
 
   // Notification state
   const [notifications, setNotifications] = useState({
@@ -61,7 +81,7 @@ export default function HeaderLinks(props) {
     unreadCount: 0,
   });
   const [deletingIds, setDeletingIds] = useState({});
-  const [markAllStatus, setMarkAllStatus] = useState('idle'); // Thêm state cho Mark all read
+  const [markAllStatus, setMarkAllStatus] = useState('idle');
 
   // Fetch notifications
   const fetchNotifications = useCallback(async () => {
@@ -79,13 +99,14 @@ export default function HeaderLinks(props) {
 
       // Check for new notifications
       const newUnread = data.unreadNotifications.filter(
-        (newNotif) => !notifications.unreadNotifications.some(
-          (oldNotif) => oldNotif.id === newNotif.id
-        )
+        (newNotif) =>
+          !notifications.unreadNotifications.some(
+            (oldNotif) => oldNotif.id === newNotif.id,
+          ),
       );
       if (newUnread.length > 0) {
         toast({
-          title: `You have ${newUnread.length} new notification${newUnread.length > 1 ? 's' : ''}`,
+          title: t('navbar.newNotifications', { count: newUnread.length }),
           status: 'info',
           duration: 3000,
           isClosable: true,
@@ -96,7 +117,7 @@ export default function HeaderLinks(props) {
     } catch (error) {
       console.error('Error fetching notifications:', error);
     }
-  }, [notifications.unreadNotifications, toast]);
+  }, [notifications.unreadNotifications, toast, t]);
 
   // Initial fetch and polling
   useEffect(() => {
@@ -105,7 +126,7 @@ export default function HeaderLinks(props) {
     // Poll every 3 minutes (180,000 ms)
     const interval = setInterval(fetchNotifications, 180000);
 
-    return () => clearInterval(interval); // Cleanup on unmount
+    return () => clearInterval(interval);
   }, [fetchNotifications]);
 
   // Handle mark all read
@@ -134,13 +155,12 @@ export default function HeaderLinks(props) {
 
       setMarkAllStatus('success');
       toast({
-        title: 'Notifications marked as read',
+        title: t('navbar.markedAllRead'),
         status: 'success',
         duration: 2000,
         isClosable: true,
       });
 
-      // Reset status sau 2 giây
       setTimeout(() => {
         setMarkAllStatus('idle');
       }, 2000);
@@ -148,7 +168,7 @@ export default function HeaderLinks(props) {
       console.error('Error marking notifications as read:', error);
       setMarkAllStatus('idle');
       toast({
-        title: 'Error marking notifications as read',
+        title: t('navbar.markAllReadError'),
         status: 'error',
         duration: 2000,
         isClosable: true,
@@ -158,27 +178,31 @@ export default function HeaderLinks(props) {
 
   // Handle delete notification
   const handleDeleteNotification = async (id, event) => {
-    event.stopPropagation(); // Prevent menu from closing
+    event.stopPropagation();
     setDeletingIds((prev) => ({ ...prev, [id]: 'deleting' }));
 
     try {
       const token = localStorage.getItem('token');
       if (!token) return;
 
-      const response = await fetch(`${API_BASE_URL}/api/notifications/delete/${id}`, {
-        method: 'DELETE',
-        headers: {
-          Authorization: `Bearer ${token}`,
+      const response = await fetch(
+        `${API_BASE_URL}/api/notifications/delete/${id}`,
+        {
+          method: 'DELETE',
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
         },
-      });
+      );
 
       if (!response.ok) throw new Error('Failed to delete notification');
 
-      // Show checkmark briefly before removing
       setDeletingIds((prev) => ({ ...prev, [id]: 'success' }));
       setTimeout(() => {
         setNotifications((prev) => ({
-          unreadNotifications: prev.unreadNotifications.filter((n) => n.id !== id),
+          unreadNotifications: prev.unreadNotifications.filter(
+            (n) => n.id !== id,
+          ),
           readNotifications: prev.readNotifications.filter((n) => n.id !== id),
           unreadCount: prev.unreadNotifications.some((n) => n.id === id)
             ? prev.unreadCount - 1
@@ -192,7 +216,7 @@ export default function HeaderLinks(props) {
       }, 1000);
 
       toast({
-        title: 'Notification deleted',
+        title: t('navbar.notificationDeleted'),
         status: 'success',
         duration: 2000,
         isClosable: true,
@@ -205,7 +229,7 @@ export default function HeaderLinks(props) {
         return newState;
       });
       toast({
-        title: 'Error deleting notification',
+        title: t('navbar.notificationDeleteError'),
         status: 'error',
         duration: 2000,
         isClosable: true,
@@ -214,45 +238,43 @@ export default function HeaderLinks(props) {
   };
 
   const handleNotificationClick = async (notification, event) => {
-    event.stopPropagation(); // Prevent menu from closing
-  
+    event.stopPropagation();
+
     const { id, linkHeader, linkAPI } = notification;
     const token = localStorage.getItem('token');
     if (!token) return;
-  
-    let role = null;
 
     try {
-      const decoded = jwtDecode(token);
-      role = decoded.role || decoded?.authorities?.[0]?.authority || null;
-    } catch (error) {
-      console.error('Invalid token:', error);
-    }
-
-    try {
-      const response = await fetch(`${API_BASE_URL}/api/notifications/mark-as-read/${id}`, {
-        method: 'PUT',
-        headers: {
-          Authorization: `Bearer ${token}`,
+      const response = await fetch(
+        `${API_BASE_URL}/api/notifications/mark-as-read/${id}`,
+        {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
         },
-      });
-  
+      );
+
       if (!response.ok) throw new Error('Failed to mark notification as read');
-  
-      // Update UI
+
       setNotifications((prev) => {
         const notif = prev.unreadNotifications.find((n) => n.id === id);
         if (!notif) return prev;
         return {
-          unreadNotifications: prev.unreadNotifications.filter((n) => n.id !== id),
-          readNotifications: [...prev.readNotifications, { ...notif, read: true }],
+          unreadNotifications: prev.unreadNotifications.filter(
+            (n) => n.id !== id,
+          ),
+          readNotifications: [
+            ...prev.readNotifications,
+            { ...notif, read: true },
+          ],
           unreadCount: prev.unreadCount - 1,
         };
       });
-  
+
       if (linkHeader && linkAPI) {
         toast({
-          title: `Redirecting to ${linkHeader}...`,
+          title: t('navbar.redirectingTo', { target: linkHeader }),
           status: 'info',
           duration: 2000,
           isClosable: true,
@@ -260,13 +282,12 @@ export default function HeaderLinks(props) {
 
         setTimeout(() => {
           navigate(linkAPI);
-        }, 2000); // Delay đúng bằng thời gian toast
+        }, 2000);
       }
-  
     } catch (error) {
       console.error('Error marking notification as read:', error);
       toast({
-        title: 'Error marking notification as read',
+        title: t('navbar.notificationReadError'),
         status: 'error',
         duration: 2000,
         isClosable: true,
@@ -274,7 +295,7 @@ export default function HeaderLinks(props) {
 
       if (linkHeader && linkAPI) {
         toast({
-          title: `Redirecting to ${linkHeader}...`,
+          title: t('navbar.redirectingTo', { target: linkHeader }),
           status: 'info',
           duration: 2000,
           isClosable: true,
@@ -287,17 +308,29 @@ export default function HeaderLinks(props) {
     }
   };
 
+  const handleProfileClick = () => {
+    if (userRole === 'ROLE_ADMIN') {
+      navigate('/admin/profile');
+    } else {
+      navigate('/user/profile-user');
+    }
+  };
+
   const handleLogout = async () => {
     try {
       toast({
-        title: 'Logout successful!',
-        description: 'You will be redirected shortly...',
+        title: t('navbar.logoutSuccess'),
+        description: t('navbar.logoutRedirect'),
         status: 'success',
         duration: 2000,
         isClosable: true,
       });
       setTimeout(() => {
+        const savedLang = localStorage.getItem('app_language');
         localStorage.clear();
+        if (savedLang) {
+          localStorage.setItem('app_language', savedLang);
+        }
         navigate('/auth/sign-in');
       }, 2000);
     } catch (error) {
@@ -337,9 +370,16 @@ export default function HeaderLinks(props) {
       ></Flex>
       <SidebarResponsive routes={routes} />
       <Menu>
-        <MenuButton p="0px" position="relative">
+        <MenuButton
+          p="0px"
+          position="relative"
+          display="inline-flex"
+          alignItems="center"
+          justifyContent="center"
+          h="24px"
+          lineHeight="0"
+        >
           <Icon
-            mt="6px"
             as={MdNotificationsNone}
             color={navbarIcon}
             w="18px"
@@ -349,8 +389,8 @@ export default function HeaderLinks(props) {
           {notifications.unreadCount > 0 && (
             <Flex
               position="absolute"
-              top="-2px"
-              right="5px"
+              top="-3px"
+              right="4px"
               bg="red.500"
               borderRadius="full"
               w="16px"
@@ -377,7 +417,7 @@ export default function HeaderLinks(props) {
         >
           <Flex w="100%" mb="20px" justify="space-between" align="center">
             <Text fontSize="md" fontWeight="600" color={textColor}>
-              Notifications
+              {t('navbar.notifications')}
             </Text>
             {notifications.unreadCount > 0 && (
               <Flex align="center" onClick={handleMarkAllRead} cursor="pointer">
@@ -387,7 +427,7 @@ export default function HeaderLinks(props) {
                   color={textColorBrand}
                   mr="8px"
                 >
-                  Mark all read
+                  {t('navbar.markAllRead')}
                 </Text>
                 <Icon
                   as={
@@ -413,7 +453,7 @@ export default function HeaderLinks(props) {
             {notifications.unreadNotifications.length === 0 &&
               notifications.readNotifications.length === 0 && (
                 <Text fontSize="sm" color="gray.500">
-                  No notifications
+                  {t('navbar.noNotifications')}
                 </Text>
               )}
             {notifications.unreadNotifications.map((notification) => (
@@ -520,64 +560,101 @@ export default function HeaderLinks(props) {
         </MenuList>
       </Menu>
 
+      {/* Language Switcher Menu (replaces Horizon Info menu) */}
       <Menu>
-        <MenuButton p="0px">
-          <Icon
-            mt="6px"
-            as={MdInfoOutline}
-            color={navbarIcon}
-            w="18px"
-            h="18px"
-            me="10px"
-          />
+        <MenuButton
+          p="0px"
+          me="10px"
+          h="24px"
+          lineHeight="0"
+          display="inline-flex"
+          alignItems="center"
+          justifyContent="center"
+          aria-label={t('navbar.language')}
+        >
+          {language === 'vi' ? (
+            <VietnamFlag h="14px" w="21px" />
+          ) : (
+            <UkFlag h="14px" w="21px" />
+          )}
         </MenuButton>
         <MenuList
           boxShadow={shadow}
-          p="20px"
+          p="0px"
+          mt="22px"
           me={{ base: '30px', md: 'unset' }}
           borderRadius="20px"
           bg={menuBg}
           border="none"
-          mt="22px"
-          minW={{ base: 'unset' }}
-          maxW={{ base: '360px', md: 'unset' }}
+          minW="200px"
         >
-          <Image src={navImage} borderRadius="16px" mb="28px" />
-          <Flex flexDirection="column">
-            <Link w="100%" href="https://horizon-ui.com/pro">
-              <Button w="100%" h="44px" mb="10px" variant="brand">
-                Buy Horizon UI PRO
-              </Button>
-            </Link>
-            <Link
+          <Flex w="100%" mb="0px">
+            <Text
+              ps="20px"
+              pt="16px"
+              pb="10px"
               w="100%"
-              href="https://horizon-ui.com/documentation/docs/introduction"
+              borderBottom="1px solid"
+              borderColor={borderColor}
+              fontSize="sm"
+              fontWeight="700"
+              color={textColor}
             >
-              <Button
-                w="100%"
-                h="44px"
-                mb="10px"
-                border="1px solid"
-                bg="transparent"
-                borderColor={borderButton}
-              >
-                See Documentation
-              </Button>
-            </Link>
-            <Link
-              w="100%"
-              href="https://github.com/horizon-ui/horizon-ui-chakra-ts"
+              {t('navbar.language')}
+            </Text>
+          </Flex>
+          <Flex flexDirection="column" p="10px">
+            <MenuItem
+              _hover={{ bg: notifHoverBg }}
+              _focus={{ bg: notifHoverBg }}
+              bg={language === 'vi' ? activeLangBg : 'transparent'}
+              borderRadius="8px"
+              px="14px"
+              py="8px"
+              mb="4px"
+              onClick={() => setLanguage('vi')}
             >
-              <Button
-                w="100%"
-                h="44px"
-                variant="no-hover"
-                color={textColor}
-                bg="transparent"
-              >
-                Try Horizon Free
-              </Button>
-            </Link>
+              <Flex w="100%" align="center" justify="space-between">
+                <Flex align="center">
+                  <VietnamFlag h="16px" w="24px" me="10px" />
+                  <Text
+                    fontSize="sm"
+                    fontWeight={language === 'vi' ? '700' : '500'}
+                    color={textColor}
+                  >
+                    Tiếng Việt
+                  </Text>
+                </Flex>
+                {language === 'vi' && (
+                  <Icon as={FaCheck} w="12px" h="12px" color={textColorBrand} />
+                )}
+              </Flex>
+            </MenuItem>
+            <MenuItem
+              _hover={{ bg: notifHoverBg }}
+              _focus={{ bg: notifHoverBg }}
+              bg={language === 'en' ? activeLangBg : 'transparent'}
+              borderRadius="8px"
+              px="14px"
+              py="8px"
+              onClick={() => setLanguage('en')}
+            >
+              <Flex w="100%" align="center" justify="space-between">
+                <Flex align="center">
+                  <UkFlag h="16px" w="24px" me="10px" />
+                  <Text
+                    fontSize="sm"
+                    fontWeight={language === 'en' ? '700' : '500'}
+                    color={textColor}
+                  >
+                    English
+                  </Text>
+                </Flex>
+                {language === 'en' && (
+                  <Icon as={FaCheck} w="12px" h="12px" color={textColorBrand} />
+                )}
+              </Flex>
+            </MenuItem>
           </Flex>
         </MenuList>
       </Menu>
@@ -588,8 +665,11 @@ export default function HeaderLinks(props) {
         p="0px"
         minW="unset"
         minH="unset"
-        h="18px"
+        h="24px"
         w="max-content"
+        display="inline-flex"
+        alignItems="center"
+        justifyContent="center"
         onClick={toggleColorMode}
       >
         <Icon
@@ -605,7 +685,7 @@ export default function HeaderLinks(props) {
           <Avatar
             _hover={{ cursor: 'pointer' }}
             color="white"
-            name="Adela Parkson"
+            name={displayName}
             bg="#11047A"
             size="sm"
             w="40px"
@@ -632,35 +712,36 @@ export default function HeaderLinks(props) {
               fontWeight="700"
               color={textColor}
             >
-              👋 Hey, my friend!
+              👋 {displayName}
             </Text>
           </Flex>
           <Flex flexDirection="column" p="10px">
             <MenuItem
-              _hover={{ bg: 'none' }}
-              _focus={{ bg: 'none' }}
+              _hover={{ bg: notifHoverBg }}
+              _focus={{ bg: notifHoverBg }}
+              borderRadius="8px"
+              px="14px"
+              onClick={handleProfileClick}
+            >
+              <Text fontSize="sm">{t('navbar.profileSettings')}</Text>
+            </MenuItem>
+            <MenuItem
+              _hover={{ bg: notifHoverBg }}
+              _focus={{ bg: notifHoverBg }}
               borderRadius="8px"
               px="14px"
             >
-              <Text fontSize="sm">Profile Settings</Text>
+              <Text fontSize="sm">{t('navbar.newsletterSettings')}</Text>
             </MenuItem>
             <MenuItem
-              _hover={{ bg: 'none' }}
-              _focus={{ bg: 'none' }}
-              borderRadius="8px"
-              px="14px"
-            >
-              <Text fontSize="sm">Newsletter Settings</Text>
-            </MenuItem>
-            <MenuItem
-              _hover={{ bg: 'none' }}
-              _focus={{ bg: 'none' }}
+              _hover={{ bg: notifHoverBg }}
+              _focus={{ bg: notifHoverBg }}
               color="red.400"
               borderRadius="8px"
               px="14px"
               onClick={handleLogout}
             >
-              <Text fontSize="sm">Log out</Text>
+              <Text fontSize="sm">{t('navbar.logout')}</Text>
             </MenuItem>
           </Flex>
         </MenuList>
