@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="Arial, Helvetica, sans-serif">
+<title>Tạo khoản thu điện nước</title>
+<rect width="1280" height="800" fill="#fff"/>
+<rect x="0" y="0" width="1280" height="800" rx="0" fill="#fafafa" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="240" height="800" rx="0" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="120" y="48" font-size="20" fill="#222" text-anchor="middle" font-weight="700">BlueMoon SE04</text>
+<line x1="20" y1="70" x2="220" y2="70" stroke="#ccc" stroke-width="1"/>
+<rect x="24" y="97" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="110" font-size="13" fill="#222" text-anchor="start">Trang chủ Quản trị</text>
+<rect x="24" y="139" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="152" font-size="13" fill="#222" text-anchor="start">Hồ sơ cá nhân</text>
+<rect x="24" y="181" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="194" font-size="13" fill="#222" text-anchor="start">Phản ánh cư dân</text>
+<rect x="24" y="223" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="236" font-size="13" fill="#222" text-anchor="start">Quản lý căn hộ</text>
+<rect x="24" y="265" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="278" font-size="13" fill="#222" text-anchor="start">Quản lý cư dân</text>
+<rect x="24" y="307" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="320" font-size="13" fill="#222" text-anchor="start">Quản lý tài khoản</text>
+<rect x="24" y="349" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="362" font-size="13" fill="#222" text-anchor="start">Quản lý khoản thu</text>
+<rect x="24" y="391" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="404" font-size="13" fill="#222" text-anchor="start">Quản lý đóng góp</text>
+<rect x="24" y="433" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="446" font-size="13" fill="#222" text-anchor="start">Quản lý phiếu thu</text>
+<rect x="24" y="475" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="488" font-size="13" fill="#222" text-anchor="start">Quản lý đơn giá phí</text>
+<rect x="12" y="508" width="216" height="34" rx="6" fill="#e2e2e2" stroke="none" stroke-width="1"/>
+<rect x="234" y="508" width="4" height="34" rx="2" fill="#555" stroke="none" stroke-width="1"/>
+<rect x="24" y="517" width="16" height="16" rx="3" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="50" y="530" font-size="13" fill="#222" text-anchor="start" font-weight="700">Tạo khoản thu điện nước</text>
+<rect x="24" y="559" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="572" font-size="13" fill="#222" text-anchor="start">Dịch vụ thông báo</text>
+<rect x="24" y="601" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="614" font-size="13" fill="#222" text-anchor="start">Quản lý bãi đỗ xe</text>
+<rect x="262" y="18" width="996" height="50" rx="10" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="282" y="49" font-size="18" fill="#222" text-anchor="start" font-weight="700">Tạo khoản thu điện nước</text>
+<rect x="1086" y="29" width="46" height="28" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="1109" y="48" font-size="12" fill="#222" text-anchor="middle">VI ▾</text>
+<circle cx="1160" cy="43" r="14" fill="#fff" stroke="#999"/>
+<text x="1160" y="48" font-size="13" fill="#222" text-anchor="middle">🔔︎</text>
+<circle cx="1222" cy="43" r="16" fill="#ddd" stroke="#999"/>
+<text x="1222" y="48" font-size="11" fill="#222" text-anchor="middle" font-weight="700">BM</text>
+<rect x="262" y="86" width="996" height="132" rx="8" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="280" y="116" font-size="16" fill="#222" text-anchor="start" font-weight="700">Cấu hình khoản thu</text>
+<text x="280" y="146" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Hạn thanh toán *</text>
+<rect x="280" y="154" width="300" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="290" y="177.0" font-size="13" fill="#777" text-anchor="start">dd/mm/yyyy</text>
+<text x="598" y="146" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Tháng sử dụng</text>
+<rect x="598" y="154" width="300" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="608" y="177.0" font-size="13" fill="#777" text-anchor="start">11/2026</text>
+<rect x="916" y="134" width="324" height="64" rx="4" fill="#f1f1f1" stroke="#999" stroke-width="1"/>
+<text x="932" y="160" font-size="13" fill="#222" text-anchor="start">Nước: 15.000 ₫/m³</text>
+<text x="932" y="184" font-size="13" fill="#222" text-anchor="start">Điện: 3.500 ₫/kWh</text>
+<rect x="262" y="234" width="996" height="542" rx="8" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="280" y="264" font-size="16" fill="#222" text-anchor="start" font-weight="700">Nhập chỉ số điện nước</text>
+<rect x="1150" y="248" width="90" height="34" rx="6" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="1195.0" y="270.0" font-size="13" fill="#222" text-anchor="middle">Bộ lọc</text>
+<text x="280" y="306" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Tầng</text>
+<rect x="280" y="314" width="230" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="290" y="337.0" font-size="13" fill="#777" text-anchor="start">Tất cả các tầng</text>
+<text x="492" y="337.0" font-size="13" fill="#777" text-anchor="middle">▾</text>
+<text x="522" y="306" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Số căn hộ</text>
+<rect x="522" y="314" width="230" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="532" y="337.0" font-size="13" fill="#777" text-anchor="start">Tìm theo số căn hộ</text>
+<text x="764" y="306" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Tên cư dân</text>
+<rect x="764" y="314" width="230" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="774" y="337.0" font-size="13" fill="#777" text-anchor="start">Tìm theo tên cư dân</text>
+<text x="1006" y="306" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Trạng thái</text>
+<rect x="1006" y="314" width="230" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="1016" y="337.0" font-size="13" fill="#777" text-anchor="start">Đang ở</text>
+<text x="1218" y="337.0" font-size="13" fill="#777" text-anchor="middle">▾</text>
+<rect x="280" y="366" width="960" height="36" rx="0" fill="#f1f1f1" stroke="none" stroke-width="1"/>
+<rect x="290" y="377" width="15" height="15" rx="2" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="325.55555555555554" y="388.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">CĂN HỘ</text>
+<text x="396.66666666666663" y="388.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">TẦNG</text>
+<text x="449.99999999999994" y="388.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">DIỆN TÍCH</text>
+<text x="538.8888888888888" y="388.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">LOẠI</text>
+<text x="636.6666666666665" y="388.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">CƯ DÂN</text>
+<text x="761.111111111111" y="388.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">NƯỚC (m³)</text>
+<text x="858.8888888888887" y="388.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">TIỀN NƯỚC</text>
+<text x="956.6666666666665" y="388.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">ĐIỆN (kWh)</text>
+<text x="1054.4444444444443" y="388.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">TIỀN ĐIỆN</text>
+<text x="1152.2222222222222" y="388.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">TỔNG TIỀN</text>
+<rect x="290" y="419.0" width="15" height="15" rx="2" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="297.5" y="431.5" font-size="13" fill="#222" text-anchor="middle" font-weight="700">✓</text>
+<text x="325.55555555555554" y="431.0" font-size="13" fill="#222" text-anchor="start">A101</text>
+<text x="396.66666666666663" y="431.0" font-size="13" fill="#222" text-anchor="start">1</text>
+<text x="449.99999999999994" y="431.0" font-size="13" fill="#222" text-anchor="start">75</text>
+<text x="538.8888888888888" y="431.0" font-size="13" fill="#222" text-anchor="start">Tiêu chuẩn</text>
+<text x="636.6666666666665" y="431.0" font-size="13" fill="#222" text-anchor="start">Nguyễn Văn A</text>
+<rect x="759.111111111111" y="413.0" width="78" height="26" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="767.111111111111" y="431.0" font-size="12.5" fill="#222" text-anchor="start">8</text>
+<text x="858.8888888888887" y="431.0" font-size="13" fill="#222" text-anchor="start">120.000</text>
+<rect x="954.6666666666665" y="413.0" width="78" height="26" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="962.6666666666665" y="431.0" font-size="12.5" fill="#222" text-anchor="start">130</text>
+<text x="1054.4444444444443" y="431.0" font-size="13" fill="#222" text-anchor="start">455.000</text>
+<text x="1152.2222222222222" y="431.0" font-size="13" fill="#222" text-anchor="start">575.000</text>
+<line x1="280" y1="450" x2="1240" y2="450" stroke="#ddd" stroke-width="1"/>
+<rect x="290" y="467.0" width="15" height="15" rx="2" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="297.5" y="479.5" font-size="13" fill="#222" text-anchor="middle" font-weight="700">✓</text>
+<text x="325.55555555555554" y="479.0" font-size="13" fill="#222" text-anchor="start">A201</text>
+<text x="396.66666666666663" y="479.0" font-size="13" fill="#222" text-anchor="start">2</text>
+<text x="449.99999999999994" y="479.0" font-size="13" fill="#222" text-anchor="start">75</text>
+<text x="538.8888888888888" y="479.0" font-size="13" fill="#222" text-anchor="start">Tiêu chuẩn</text>
+<text x="636.6666666666665" y="479.0" font-size="13" fill="#222" text-anchor="start">Trần Thị B</text>
+<rect x="759.111111111111" y="461.0" width="78" height="26" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="767.111111111111" y="479.0" font-size="12.5" fill="#222" text-anchor="start">10</text>
+<text x="858.8888888888887" y="479.0" font-size="13" fill="#222" text-anchor="start">150.000</text>
+<rect x="954.6666666666665" y="461.0" width="78" height="26" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="962.6666666666665" y="479.0" font-size="12.5" fill="#222" text-anchor="start">200</text>
+<text x="1054.4444444444443" y="479.0" font-size="13" fill="#222" text-anchor="start">700.000</text>
+<text x="1152.2222222222222" y="479.0" font-size="13" fill="#222" text-anchor="start">850.000</text>
+<line x1="280" y1="498" x2="1240" y2="498" stroke="#ddd" stroke-width="1"/>
+<rect x="290" y="515.0" width="15" height="15" rx="2" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="325.55555555555554" y="527.0" font-size="13" fill="#222" text-anchor="start">B001</text>
+<text x="396.66666666666663" y="527.0" font-size="13" fill="#222" text-anchor="start">1</text>
+<text x="449.99999999999994" y="527.0" font-size="13" fill="#222" text-anchor="start">40</text>
+<text x="538.8888888888888" y="527.0" font-size="13" fill="#222" text-anchor="start">Ki-ốt</text>
+<text x="636.6666666666665" y="527.0" font-size="13" fill="#222" text-anchor="start">Lê Văn C</text>
+<rect x="759.111111111111" y="509.0" width="78" height="26" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="767.111111111111" y="527.0" font-size="12.5" fill="#222" text-anchor="start"></text>
+<text x="858.8888888888887" y="527.0" font-size="13" fill="#222" text-anchor="start">0</text>
+<rect x="954.6666666666665" y="509.0" width="78" height="26" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="962.6666666666665" y="527.0" font-size="12.5" fill="#222" text-anchor="start"></text>
+<text x="1054.4444444444443" y="527.0" font-size="13" fill="#222" text-anchor="start">0</text>
+<text x="1152.2222222222222" y="527.0" font-size="13" fill="#222" text-anchor="start">0</text>
+<line x1="280" y1="546" x2="1240" y2="546" stroke="#ddd" stroke-width="1"/>
+<text x="1228" y="580" font-size="13" fill="#222" text-anchor="end">Tổng tiền nước: 270.000 ₫     Tổng tiền điện: 1.155.000 ₫</text>
+<text x="1228" y="610" font-size="16" fill="#222" text-anchor="end" font-weight="700">Tổng cộng: 1.425.000 ₫</text>
+<rect x="1010" y="636" width="230" height="42" rx="6" fill="#555" stroke="#555" stroke-width="1"/>
+<text x="1125.0" y="662.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">Tạo khoản thu điện nước</text>
+</svg>

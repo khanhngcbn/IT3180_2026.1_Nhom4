@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="Arial, Helvetica, sans-serif">
+<title>Quản lý cư dân</title>
+<rect width="1280" height="800" fill="#fff"/>
+<rect x="0" y="0" width="1280" height="800" rx="0" fill="#fafafa" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="240" height="800" rx="0" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="120" y="48" font-size="20" fill="#222" text-anchor="middle" font-weight="700">BlueMoon SE04</text>
+<line x1="20" y1="70" x2="220" y2="70" stroke="#ccc" stroke-width="1"/>
+<rect x="24" y="97" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="110" font-size="13" fill="#222" text-anchor="start">Trang chủ Quản trị</text>
+<rect x="24" y="139" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="152" font-size="13" fill="#222" text-anchor="start">Hồ sơ cá nhân</text>
+<rect x="24" y="181" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="194" font-size="13" fill="#222" text-anchor="start">Phản ánh cư dân</text>
+<rect x="24" y="223" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="236" font-size="13" fill="#222" text-anchor="start">Quản lý căn hộ</text>
+<rect x="12" y="256" width="216" height="34" rx="6" fill="#e2e2e2" stroke="none" stroke-width="1"/>
+<rect x="234" y="256" width="4" height="34" rx="2" fill="#555" stroke="none" stroke-width="1"/>
+<rect x="24" y="265" width="16" height="16" rx="3" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="50" y="278" font-size="13" fill="#222" text-anchor="start" font-weight="700">Quản lý cư dân</text>
+<rect x="24" y="307" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="320" font-size="13" fill="#222" text-anchor="start">Quản lý tài khoản</text>
+<rect x="24" y="349" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="362" font-size="13" fill="#222" text-anchor="start">Quản lý khoản thu</text>
+<rect x="24" y="391" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="404" font-size="13" fill="#222" text-anchor="start">Quản lý đóng góp</text>
+<rect x="24" y="433" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="446" font-size="13" fill="#222" text-anchor="start">Quản lý phiếu thu</text>
+<rect x="24" y="475" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="488" font-size="13" fill="#222" text-anchor="start">Quản lý đơn giá phí</text>
+<rect x="24" y="517" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="530" font-size="13" fill="#222" text-anchor="start">Tạo khoản thu điện nước</text>
+<rect x="24" y="559" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="572" font-size="13" fill="#222" text-anchor="start">Dịch vụ thông báo</text>
+<rect x="24" y="601" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="614" font-size="13" fill="#222" text-anchor="start">Quản lý bãi đỗ xe</text>
+<rect x="262" y="18" width="996" height="50" rx="10" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="282" y="49" font-size="18" fill="#222" text-anchor="start" font-weight="700">Quản lý cư dân</text>
+<rect x="1086" y="29" width="46" height="28" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="1109" y="48" font-size="12" fill="#222" text-anchor="middle">VI ▾</text>
+<circle cx="1160" cy="43" r="14" fill="#fff" stroke="#999"/>
+<text x="1160" y="48" font-size="13" fill="#222" text-anchor="middle">🔔︎</text>
+<circle cx="1222" cy="43" r="16" fill="#ddd" stroke="#999"/>
+<text x="1222" y="48" font-size="11" fill="#222" text-anchor="middle" font-weight="700">BM</text>
+<rect x="262" y="86" width="188" height="78" rx="8" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="276" y="112" font-size="12" fill="#777" text-anchor="start">Tổng số cư dân</text>
+<text x="276" y="146" font-size="22" fill="#222" text-anchor="start" font-weight="700">128</text>
+<rect x="464" y="86" width="188" height="78" rx="8" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="478" y="112" font-size="12" fill="#777" text-anchor="start">Số hộ (căn hộ có người ở)</text>
+<text x="478" y="146" font-size="22" fill="#222" text-anchor="start" font-weight="700">52</text>
+<rect x="666" y="86" width="188" height="78" rx="8" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="680" y="112" font-size="12" fill="#777" text-anchor="start">Thường trú</text>
+<text x="680" y="146" font-size="22" fill="#222" text-anchor="start" font-weight="700">96</text>
+<rect x="868" y="86" width="188" height="78" rx="8" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="882" y="112" font-size="12" fill="#777" text-anchor="start">Tạm trú</text>
+<text x="882" y="146" font-size="22" fill="#222" text-anchor="start" font-weight="700">24</text>
+<rect x="1070" y="86" width="188" height="78" rx="8" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="1084" y="112" font-size="12" fill="#777" text-anchor="start">Tạm vắng</text>
+<text x="1084" y="146" font-size="22" fill="#222" text-anchor="start" font-weight="700">8</text>
+<rect x="262" y="180" width="996" height="596" rx="8" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="280" y="210" font-size="16" fill="#222" text-anchor="start" font-weight="700">Danh sách cư dân</text>
+<text x="280" y="230" font-size="12.5" fill="#777" text-anchor="start">Hồ sơ người đang ở trong chung cư. Tài khoản đăng nhập được quản lý ở trang Quản lý tài khoản.</text>
+<rect x="1110" y="194" width="130" height="34" rx="6" fill="#555" stroke="#555" stroke-width="1"/>
+<text x="1175.0" y="216.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">+ Thêm cư dân</text>
+<rect x="280" y="244" width="320" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="290" y="267.0" font-size="13" fill="#777" text-anchor="start">⌕  Tìm theo họ tên hoặc căn hộ</text>
+<rect x="612" y="244" width="190" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="622" y="267.0" font-size="13" fill="#777" text-anchor="start">Mọi trạng thái</text>
+<text x="784" y="267.0" font-size="13" fill="#777" text-anchor="middle">▾</text>
+<rect x="814" y="244" width="190" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="824" y="267.0" font-size="13" fill="#777" text-anchor="start">Mọi căn hộ</text>
+<text x="986" y="267.0" font-size="13" fill="#777" text-anchor="middle">▾</text>
+<rect x="280" y="296" width="960" height="36" rx="0" fill="#f1f1f1" stroke="none" stroke-width="1"/>
+<text x="290" y="318.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">#</text>
+<text x="336.6019417475728" y="318.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">HỌ TÊN</text>
+<text x="523.0097087378641" y="318.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">NGÀY SINH</text>
+<text x="709.4174757281554" y="318.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">GIỚI TÍNH</text>
+<text x="811.9417475728156" y="318.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">CĂN HỘ</text>
+<text x="905.1456310679613" y="318.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">TRẠNG THÁI CƯ TRÚ</text>
+<text x="1063.592233009709" y="318.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">TÀI KHOẢN</text>
+<text x="1166.1165048543692" y="318.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">THAO TÁC</text>
+<text x="290" y="358.0" font-size="13" fill="#222" text-anchor="start">1</text>
+<text x="336.6019417475728" y="358.0" font-size="13" fill="#222" text-anchor="start">Nguyễn Văn A</text>
+<text x="523.0097087378641" y="358.0" font-size="13" fill="#222" text-anchor="start">12/03/1990 (36 tuổi)</text>
+<text x="709.4174757281554" y="358.0" font-size="13" fill="#222" text-anchor="start">Nam</text>
+<text x="811.9417475728156" y="358.0" font-size="13" fill="#222" text-anchor="start">A101</text>
+<rect x="903.1456310679613" y="342.0" width="83.0" height="22" rx="11" fill="#ddd" stroke="none" stroke-width="1"/>
+<text x="944.6456310679613" y="357.5" font-size="12" fill="#222" text-anchor="middle">Thường trú</text>
+<rect x="1061.592233009709" y="342.0" width="29.4" height="22" rx="11" fill="#ddd" stroke="none" stroke-width="1"/>
+<text x="1076.292233009709" y="357.5" font-size="12" fill="#222" text-anchor="middle">Có</text>
+<rect x="1164.1165048543692" y="340.0" width="26" height="26" rx="5" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="1177.1165048543692" y="358.0" font-size="13" fill="#222" text-anchor="middle">✎</text>
+<rect x="1196.1165048543692" y="340.0" width="26" height="26" rx="5" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="1209.1165048543692" y="358.0" font-size="13" fill="#222" text-anchor="middle">🗑︎</text>
+<line x1="280" y1="374" x2="1240" y2="374" stroke="#ddd" stroke-width="1"/>
+<text x="290" y="400.0" font-size="13" fill="#222" text-anchor="start">2</text>
+<text x="336.6019417475728" y="400.0" font-size="13" fill="#222" text-anchor="start">Trần Thị B</text>
+<text x="523.0097087378641" y="400.0" font-size="13" fill="#222" text-anchor="start">05/08/1992 (34 tuổi)</text>
+<text x="709.4174757281554" y="400.0" font-size="13" fill="#222" text-anchor="start">Nữ</text>
+<text x="811.9417475728156" y="400.0" font-size="13" fill="#222" text-anchor="start">A101</text>
+<rect x="903.1456310679613" y="384.0" width="83.0" height="22" rx="11" fill="#ddd" stroke="none" stroke-width="1"/>
+<text x="944.6456310679613" y="399.5" font-size="12" fill="#222" text-anchor="middle">Thường trú</text>
+<text x="1063.592233009709" y="400.0" font-size="13" fill="#222" text-anchor="start">—</text>
+<rect x="1164.1165048543692" y="382.0" width="26" height="26" rx="5" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="1177.1165048543692" y="400.0" font-size="13" fill="#222" text-anchor="middle">✎</text>
+<rect x="1196.1165048543692" y="382.0" width="26" height="26" rx="5" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="1209.1165048543692" y="400.0" font-size="13" fill="#222" text-anchor="middle">🗑︎</text>
+<line x1="280" y1="416" x2="1240" y2="416" stroke="#ddd" stroke-width="1"/>
+<text x="290" y="442.0" font-size="13" fill="#222" text-anchor="start">3</text>
+<text x="336.6019417475728" y="442.0" font-size="13" fill="#222" text-anchor="start">Lê Văn C</text>
+<text x="523.0097087378641" y="442.0" font-size="13" fill="#222" text-anchor="start">20/11/1985 (41 tuổi)</text>
+<text x="709.4174757281554" y="442.0" font-size="13" fill="#222" text-anchor="start">Nam</text>
+<text x="811.9417475728156" y="442.0" font-size="13" fill="#222" text-anchor="start">A201</text>
+<rect x="903.1456310679613" y="426.0" width="62.9" height="22" rx="11" fill="#ddd" stroke="none" stroke-width="1"/>
+<text x="934.5956310679613" y="441.5" font-size="12" fill="#222" text-anchor="middle">Tạm trú</text>
+<rect x="1061.592233009709" y="426.0" width="29.4" height="22" rx="11" fill="#ddd" stroke="none" stroke-width="1"/>
+<text x="1076.292233009709" y="441.5" font-size="12" fill="#222" text-anchor="middle">Có</text>
+<rect x="1164.1165048543692" y="424.0" width="26" height="26" rx="5" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="1177.1165048543692" y="442.0" font-size="13" fill="#222" text-anchor="middle">✎</text>
+<rect x="1196.1165048543692" y="424.0" width="26" height="26" rx="5" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="1209.1165048543692" y="442.0" font-size="13" fill="#222" text-anchor="middle">🗑︎</text>
+<line x1="280" y1="458" x2="1240" y2="458" stroke="#ddd" stroke-width="1"/>
+<text x="290" y="484.0" font-size="13" fill="#222" text-anchor="start">4</text>
+<text x="336.6019417475728" y="484.0" font-size="13" fill="#222" text-anchor="start">Phạm Văn D</text>
+<text x="523.0097087378641" y="484.0" font-size="13" fill="#222" text-anchor="start">02/02/2015 (11 tuổi)</text>
+<text x="709.4174757281554" y="484.0" font-size="13" fill="#222" text-anchor="start">Nam</text>
+<text x="811.9417475728156" y="484.0" font-size="13" fill="#222" text-anchor="start">B001</text>
+<rect x="903.1456310679613" y="468.0" width="69.6" height="22" rx="11" fill="#ddd" stroke="none" stroke-width="1"/>
+<text x="937.9456310679612" y="483.5" font-size="12" fill="#222" text-anchor="middle">Tạm vắng</text>
+<text x="1063.592233009709" y="484.0" font-size="13" fill="#222" text-anchor="start">—</text>
+<rect x="1164.1165048543692" y="466.0" width="26" height="26" rx="5" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="1177.1165048543692" y="484.0" font-size="13" fill="#222" text-anchor="middle">✎</text>
+<rect x="1196.1165048543692" y="466.0" width="26" height="26" rx="5" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="1209.1165048543692" y="484.0" font-size="13" fill="#222" text-anchor="middle">🗑︎</text>
+<line x1="280" y1="500" x2="1240" y2="500" stroke="#ddd" stroke-width="1"/>
+<rect x="512" y="502" width="500" height="226" rx="10" fill="#fff" stroke="#555" stroke-width="1.5"/>
+<text x="532" y="530" font-size="15" fill="#222" text-anchor="start" font-weight="700">Thêm cư dân (hộp thoại)</text>
+<text x="988" y="530" font-size="15" fill="#222" text-anchor="middle">✕</text>
+<text x="532" y="556" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Họ tên</text>
+<rect x="532" y="564" width="220" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="542" y="587.0" font-size="13" fill="#777" text-anchor="start"></text>
+<text x="772" y="556" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Ngày sinh</text>
+<rect x="772" y="564" width="105" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="782" y="587.0" font-size="13" fill="#777" text-anchor="start">dd/mm/yy</text>
+<text x="887" y="556" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Giới tính</text>
+<rect x="887" y="564" width="105" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="897" y="587.0" font-size="13" fill="#777" text-anchor="start">Nam</text>
+<text x="974" y="587.0" font-size="13" fill="#777" text-anchor="middle">▾</text>
+<text x="532" y="624" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Căn hộ</text>
+<rect x="532" y="632" width="220" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="542" y="655.0" font-size="13" fill="#777" text-anchor="start">Chọn căn hộ</text>
+<text x="734" y="655.0" font-size="13" fill="#777" text-anchor="middle">▾</text>
+<text x="772" y="624" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Trạng thái cư trú</text>
+<rect x="772" y="632" width="220" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="782" y="655.0" font-size="13" fill="#777" text-anchor="start">Thường trú</text>
+<text x="974" y="655.0" font-size="13" fill="#777" text-anchor="middle">▾</text>
+<rect x="822" y="684" width="80" height="34" rx="6" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="862.0" y="706.0" font-size="13" fill="#222" text-anchor="middle">Hủy</text>
+<rect x="912" y="684" width="80" height="34" rx="6" fill="#555" stroke="#555" stroke-width="1"/>
+<text x="952.0" y="706.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">Lưu</text>
+<text x="280" y="754" font-size="13" fill="#777" text-anchor="start">128 cư dân</text>
+<rect x="990" y="734" width="70" height="30" rx="6" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="1025.0" y="754.0" font-size="13" fill="#222" text-anchor="middle">Trước</text>
+<rect x="1068" y="734" width="30" height="30" rx="6" fill="#555" stroke="#555" stroke-width="1"/>
+<text x="1083.0" y="754.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">1</text>
+<rect x="1102" y="734" width="30" height="30" rx="6" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="1117.0" y="754.0" font-size="13" fill="#222" text-anchor="middle">2</text>
+<rect x="1136" y="734" width="30" height="30" rx="6" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="1151.0" y="754.0" font-size="13" fill="#222" text-anchor="middle">3</text>
+<rect x="1170" y="734" width="60" height="30" rx="6" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="1200.0" y="754.0" font-size="13" fill="#222" text-anchor="middle">Sau</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="Arial, Helvetica, sans-serif">
+<title>Đăng ký</title>
+<rect width="1280" height="800" fill="#fff"/>
+<rect x="700" y="0" width="580" height="800" rx="4" fill="#f1f1f1" stroke="#999" stroke-width="1"/>
+<line x1="700" y1="0" x2="1280" y2="800" stroke="#ccc" stroke-width="1"/>
+<line x1="1280" y1="0" x2="700" y2="800" stroke="#ccc" stroke-width="1"/>
+<rect x="908.5" y="388.0" width="163" height="24" rx="4" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="990.0" y="405.0" font-size="13" fill="#777" text-anchor="middle">Ảnh chung cư BlueMoon</text>
+<text x="130" y="62" font-size="32" fill="#222" text-anchor="start" font-weight="700">Đăng ký</text>
+<text x="130" y="90" font-size="14" fill="#777" text-anchor="start">Nhập thông tin của bạn để đăng ký tài khoản!</text>
+<circle cx="1220" cy="720" r="26" fill="#fff" stroke="#999"/>
+<text x="1220" y="725" font-size="13" fill="#222" text-anchor="middle" font-weight="700">VI</text>
+<rect x="130" y="110" width="490" height="40" rx="6" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="375.0" y="135.0" font-size="13" fill="#222" text-anchor="middle">G   Đăng ký bằng Google</text>
+<line x1="130" y1="172" x2="350" y2="172" stroke="#ccc" stroke-width="1"/>
+<text x="375" y="176" font-size="13" fill="#777" text-anchor="middle">hoặc</text>
+<line x1="400" y1="172" x2="620" y2="172" stroke="#ccc" stroke-width="1"/>
+<text x="130" y="204" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Tên đăng nhập *</text>
+<rect x="130" y="212" width="490" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="140" y="235.0" font-size="13" fill="#777" text-anchor="start"></text>
+<text x="130" y="272" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Email *</text>
+<rect x="130" y="280" width="490" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="140" y="303.0" font-size="13" fill="#777" text-anchor="start"></text>
+<text x="130" y="340" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Mật khẩu *</text>
+<rect x="130" y="348" width="490" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="140" y="371.0" font-size="13" fill="#777" text-anchor="start">Tối thiểu 8 ký tự</text>
+<text x="130" y="408" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Họ và tên *</text>
+<rect x="130" y="416" width="235" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="140" y="439.0" font-size="13" fill="#777" text-anchor="start"></text>
+<text x="385" y="408" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Số điện thoại *</text>
+<rect x="385" y="416" width="235" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="395" y="439.0" font-size="13" fill="#777" text-anchor="start"></text>
+<text x="130" y="476" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Tuổi *</text>
+<rect x="130" y="484" width="235" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="140" y="507.0" font-size="13" fill="#777" text-anchor="start"></text>
+<text x="385" y="476" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Giới tính *</text>
+<rect x="385" y="484" width="235" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="395" y="507.0" font-size="13" fill="#777" text-anchor="start">Chọn giới tính</text>
+<text x="602" y="507.0" font-size="13" fill="#777" text-anchor="middle">▾</text>
+<text x="130" y="544" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Căn hộ *</text>
+<rect x="130" y="552" width="235" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="140" y="575.0" font-size="13" fill="#777" text-anchor="start">Chọn số căn hộ</text>
+<text x="347" y="575.0" font-size="13" fill="#777" text-anchor="middle">▾</text>
+<text x="385" y="544" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Trạng thái cư trú *</text>
+<rect x="385" y="552" width="235" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="395" y="575.0" font-size="13" fill="#777" text-anchor="start">Chọn trạng thái cư trú</text>
+<text x="602" y="575.0" font-size="13" fill="#777" text-anchor="middle">▾</text>
+<rect x="130" y="606" width="15" height="15" rx="2" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="154" y="619" font-size="13" fill="#222" text-anchor="start">Tôi đồng ý với Điều khoản và Điều kiện</text>
+<rect x="130" y="640" width="490" height="44" rx="6" fill="#555" stroke="#555" stroke-width="1"/>
+<text x="375.0" y="667.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">Đăng ký</text>
+<text x="130" y="714" font-size="13" fill="#777" text-anchor="start">Đã có tài khoản?</text>
+<text x="240" y="714" font-size="13" fill="#222" text-anchor="start" font-weight="700">Đăng nhập</text>
+</svg>

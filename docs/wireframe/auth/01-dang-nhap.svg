@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="Arial, Helvetica, sans-serif">
+<title>Đăng nhập</title>
+<rect width="1280" height="800" fill="#fff"/>
+<rect x="700" y="0" width="580" height="800" rx="4" fill="#f1f1f1" stroke="#999" stroke-width="1"/>
+<line x1="700" y1="0" x2="1280" y2="800" stroke="#ccc" stroke-width="1"/>
+<line x1="1280" y1="0" x2="700" y2="800" stroke="#ccc" stroke-width="1"/>
+<rect x="908.5" y="388.0" width="163" height="24" rx="4" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="990.0" y="405.0" font-size="13" fill="#777" text-anchor="middle">Ảnh chung cư BlueMoon</text>
+<text x="130" y="110" font-size="32" fill="#222" text-anchor="start" font-weight="700">Đăng nhập</text>
+<text x="130" y="138" font-size="14" fill="#777" text-anchor="start">Nhập tên đăng nhập và mật khẩu để đăng nhập!</text>
+<circle cx="1220" cy="720" r="26" fill="#fff" stroke="#999"/>
+<text x="1220" y="725" font-size="13" fill="#222" text-anchor="middle" font-weight="700">VI</text>
+<rect x="130" y="170" width="490" height="44" rx="6" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="375.0" y="197.0" font-size="13" fill="#222" text-anchor="middle">G   Đăng nhập bằng Google</text>
+<line x1="130" y1="244" x2="350" y2="244" stroke="#ccc" stroke-width="1"/>
+<text x="375" y="248" font-size="13" fill="#777" text-anchor="middle">hoặc</text>
+<line x1="400" y1="244" x2="620" y2="244" stroke="#ccc" stroke-width="1"/>
+<text x="130" y="285" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Tên đăng nhập *</text>
+<rect x="130" y="293" width="490" height="44" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="140" y="320.0" font-size="13" fill="#777" text-anchor="start">Tên đăng nhập, VD: admin</text>
+<text x="130" y="370" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Mật khẩu *</text>
+<rect x="130" y="378" width="490" height="44" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="140" y="405.0" font-size="13" fill="#777" text-anchor="start">Tối thiểu 8 ký tự</text>
+<text x="598" y="405" font-size="15" fill="#222" text-anchor="middle">👁︎</text>
+<rect x="130" y="446" width="15" height="15" rx="2" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="154" y="459" font-size="13" fill="#222" text-anchor="start">Ghi nhớ đăng nhập</text>
+<text x="620" y="459" font-size="13" fill="#222" text-anchor="end" font-weight="700">Quên mật khẩu?</text>
+<rect x="130" y="490" width="490" height="46" rx="6" fill="#555" stroke="#555" stroke-width="1"/>
+<text x="375.0" y="518.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">Đăng nhập</text>
+<text x="130" y="570" font-size="13" fill="#777" text-anchor="start">Chưa có tài khoản?</text>
+<text x="256" y="570" font-size="13" fill="#222" text-anchor="start" font-weight="700">Tạo tài khoản mới</text>
+</svg>

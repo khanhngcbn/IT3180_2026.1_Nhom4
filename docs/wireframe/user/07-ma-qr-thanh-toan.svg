@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="Arial, Helvetica, sans-serif">
+<title>Hộp thoại mã QR thanh toán</title>
+<rect width="1280" height="800" fill="#fff"/>
+<rect x="0" y="0" width="1280" height="800" rx="0" fill="#fafafa" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="240" height="800" rx="0" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="120" y="48" font-size="20" fill="#222" text-anchor="middle" font-weight="700">BlueMoon SE04</text>
+<line x1="20" y1="70" x2="220" y2="70" stroke="#ccc" stroke-width="1"/>
+<rect x="24" y="97" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="110" font-size="13" fill="#222" text-anchor="start">Hồ sơ cư dân</text>
+<rect x="24" y="139" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="152" font-size="13" fill="#222" text-anchor="start">Trang chủ</text>
+<rect x="24" y="181" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="194" font-size="13" fill="#222" text-anchor="start">Gửi phản ánh</text>
+<rect x="24" y="223" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="236" font-size="13" fill="#222" text-anchor="start">Đăng ký gửi xe</text>
+<rect x="12" y="256" width="216" height="34" rx="6" fill="#e2e2e2" stroke="none" stroke-width="1"/>
+<rect x="234" y="256" width="4" height="34" rx="2" fill="#555" stroke="none" stroke-width="1"/>
+<rect x="24" y="265" width="16" height="16" rx="3" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="50" y="278" font-size="13" fill="#222" text-anchor="start" font-weight="700">Thanh toán khoản thu</text>
+<rect x="24" y="307" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="320" font-size="13" fill="#222" text-anchor="start">Đóng góp thiện nguyện</text>
+<rect x="24" y="349" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="362" font-size="13" fill="#222" text-anchor="start">Hóa đơn tổng hợp của tôi</text>
+<rect x="262" y="18" width="996" height="50" rx="10" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="282" y="49" font-size="18" fill="#222" text-anchor="start" font-weight="700">Thanh toán khoản thu</text>
+<rect x="1086" y="29" width="46" height="28" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="1109" y="48" font-size="12" fill="#222" text-anchor="middle">VI ▾</text>
+<circle cx="1160" cy="43" r="14" fill="#fff" stroke="#999"/>
+<text x="1160" y="48" font-size="13" fill="#222" text-anchor="middle">🔔︎</text>
+<circle cx="1222" cy="43" r="16" fill="#ddd" stroke="#999"/>
+<text x="1222" y="48" font-size="11" fill="#222" text-anchor="middle" font-weight="700">BM</text>
+<text x="760.0" y="110" font-size="16" fill="#222" text-anchor="middle" font-weight="700">Chọn căn hộ của bạn</text>
+<rect x="630.0" y="122" width="260" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="640.0" y="145.0" font-size="13" fill="#777" text-anchor="start">A101</text>
+<text x="872.0" y="145.0" font-size="13" fill="#777" text-anchor="middle">▾</text>
+<rect x="262" y="176" width="996" height="600" rx="8" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="280" y="206" font-size="16" fill="#222" text-anchor="start" font-weight="700">Khoản thu của bạn</text>
+<rect x="1140" y="190" width="100" height="34" rx="6" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="1190.0" y="212.0" font-size="13" fill="#222" text-anchor="middle">Xuất ra ▾</text>
+<rect x="280" y="238" width="340" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="290" y="261.0" font-size="13" fill="#777" text-anchor="start">⌕  Tìm kiếm khoản thu...</text>
+<rect x="280" y="290" width="960" height="36" rx="0" fill="#f1f1f1" stroke="none" stroke-width="1"/>
+<text x="290" y="312.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">MÃ</text>
+<text x="348.7755102040816" y="312.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">LOẠI HÓA ĐƠN</text>
+<text x="485.9183673469388" y="312.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">SỐ TIỀN (VNĐ)</text>
+<text x="613.265306122449" y="312.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">HẠN THANH TOÁN</text>
+<text x="750.4081632653061" y="312.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">MÔ TẢ</text>
+<text x="965.9183673469388" y="312.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">TRẠNG THÁI</text>
+<text x="1112.857142857143" y="312.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">THAO TÁC</text>
+<text x="290" y="355.0" font-size="13" fill="#222" text-anchor="start">21</text>
+<text x="348.7755102040816" y="355.0" font-size="13" fill="#222" text-anchor="start">Tiền điện</text>
+<text x="485.9183673469388" y="355.0" font-size="13" fill="#222" text-anchor="start">455.000</text>
+<text x="613.265306122449" y="355.0" font-size="13" fill="#222" text-anchor="start">28/12/2026</text>
+<text x="750.4081632653061" y="355.0" font-size="13" fill="#222" text-anchor="start">Tiền điện tháng 11</text>
+<rect x="963.9183673469388" y="339.0" width="116.5" height="22" rx="11" fill="#ddd" stroke="none" stroke-width="1"/>
+<text x="1022.1683673469388" y="354.5" font-size="12" fill="#222" text-anchor="middle">Chưa thanh toán</text>
+<rect x="1110.857142857143" y="337.0" width="95.2" height="26" rx="6" fill="#555" stroke="#555" stroke-width="1"/>
+<text x="1158.4571428571428" y="355.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">Thanh toán</text>
+<line x1="280" y1="374" x2="1240" y2="374" stroke="#ddd" stroke-width="1"/>
+<text x="290" y="403.0" font-size="13" fill="#222" text-anchor="start">20</text>
+<text x="348.7755102040816" y="403.0" font-size="13" fill="#222" text-anchor="start">Tiền nước</text>
+<text x="485.9183673469388" y="403.0" font-size="13" fill="#222" text-anchor="start">120.000</text>
+<text x="613.265306122449" y="403.0" font-size="13" fill="#222" text-anchor="start">28/12/2026</text>
+<text x="750.4081632653061" y="403.0" font-size="13" fill="#222" text-anchor="start">Tiền nước tháng 11</text>
+<rect x="963.9183673469388" y="387.0" width="116.5" height="22" rx="11" fill="#ddd" stroke="none" stroke-width="1"/>
+<text x="1022.1683673469388" y="402.5" font-size="12" fill="#222" text-anchor="middle">Chưa thanh toán</text>
+<rect x="1110.857142857143" y="385.0" width="95.2" height="26" rx="6" fill="#555" stroke="#555" stroke-width="1"/>
+<text x="1158.4571428571428" y="403.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">Thanh toán</text>
+<line x1="280" y1="422" x2="1240" y2="422" stroke="#ddd" stroke-width="1"/>
+<text x="290" y="451.0" font-size="13" fill="#222" text-anchor="start">17</text>
+<text x="348.7755102040816" y="451.0" font-size="13" fill="#222" text-anchor="start">Phí dịch vụ</text>
+<text x="485.9183673469388" y="451.0" font-size="13" fill="#222" text-anchor="start">300.000</text>
+<text x="613.265306122449" y="451.0" font-size="13" fill="#222" text-anchor="start">30/11/2026</text>
+<text x="750.4081632653061" y="451.0" font-size="13" fill="#222" text-anchor="start">Phí gửi xe chỗ A5</text>
+<rect x="963.9183673469388" y="435.0" width="62.9" height="22" rx="11" fill="#ddd" stroke="none" stroke-width="1"/>
+<text x="995.3683673469388" y="450.5" font-size="12" fill="#222" text-anchor="middle">Quá hạn</text>
+<rect x="1110.857142857143" y="433.0" width="95.2" height="26" rx="6" fill="#555" stroke="#555" stroke-width="1"/>
+<text x="1158.4571428571428" y="451.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">Thanh toán</text>
+<line x1="280" y1="470" x2="1240" y2="470" stroke="#ddd" stroke-width="1"/>
+<text x="290" y="499.0" font-size="13" fill="#222" text-anchor="start">12</text>
+<text x="348.7755102040816" y="499.0" font-size="13" fill="#222" text-anchor="start">Phí cố định</text>
+<text x="485.9183673469388" y="499.0" font-size="13" fill="#222" text-anchor="start">525.000</text>
+<text x="613.265306122449" y="499.0" font-size="13" fill="#222" text-anchor="start">31/10/2026</text>
+<text x="750.4081632653061" y="499.0" font-size="13" fill="#222" text-anchor="start">Phí quản lý tháng 10</text>
+<rect x="963.9183673469388" y="483.0" width="103.10000000000001" height="22" rx="11" fill="#ddd" stroke="none" stroke-width="1"/>
+<text x="1015.4683673469387" y="498.5" font-size="12" fill="#222" text-anchor="middle">Đã thanh toán</text>
+<text x="1112.857142857143" y="499.0" font-size="13" fill="#222" text-anchor="start"></text>
+<line x1="280" y1="518" x2="1240" y2="518" stroke="#ddd" stroke-width="1"/>
+<rect x="990" y="728" width="70" height="30" rx="6" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="1025.0" y="748.0" font-size="13" fill="#222" text-anchor="middle">Trước</text>
+<rect x="1068" y="728" width="30" height="30" rx="6" fill="#555" stroke="#555" stroke-width="1"/>
+<text x="1083.0" y="748.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">1</text>
+<rect x="1102" y="728" width="30" height="30" rx="6" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="1117.0" y="748.0" font-size="13" fill="#222" text-anchor="middle">2</text>
+<rect x="1136" y="728" width="30" height="30" rx="6" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="1151.0" y="748.0" font-size="13" fill="#222" text-anchor="middle">3</text>
+<rect x="1170" y="728" width="60" height="30" rx="6" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="1200.0" y="748.0" font-size="13" fill="#222" text-anchor="middle">Sau</text>
+<rect width="1280" height="800" fill="#000" fill-opacity=".28"/>
+<rect x="340" y="70" width="680" height="660" rx="10" fill="#fff" stroke="#555" stroke-width="1.5"/>
+<text x="364" y="106" font-size="18" fill="#222" text-anchor="start" font-weight="700">Mã QR Thanh toán</text>
+<text x="992" y="106" font-size="17" fill="#222" text-anchor="middle">✕</text>
+<line x1="340" y1="124" x2="1020" y2="124" stroke="#ddd" stroke-width="1"/>
+<text x="364" y="156" font-size="14" fill="#222" text-anchor="start" font-weight="700">Bạn đang thanh toán cho khoản thu sau:</text>
+<text x="364" y="184" font-size="13" fill="#222" text-anchor="start">Căn hộ: A101</text>
+<text x="684" y="184" font-size="13" fill="#222" text-anchor="start">Loại phí: Tiền điện</text>
+<text x="364" y="208" font-size="13" fill="#222" text-anchor="start">Số tiền: 455.000 ₫</text>
+<text x="684" y="208" font-size="13" fill="#222" text-anchor="start">Hạn thanh toán: 28/12/2026</text>
+<rect x="364" y="236" width="250" height="250" rx="4" fill="#fff" stroke="#555" stroke-width="1.5"/>
+<rect x="383.44444444444446" y="255.44444444444446" width="55.55555555555556" height="55.55555555555556" rx="1" fill="#fff" stroke="#555" stroke-width="4"/>
+<rect x="539.0" y="255.44444444444446" width="55.55555555555556" height="55.55555555555556" rx="1" fill="#fff" stroke="#555" stroke-width="4"/>
+<rect x="383.44444444444446" y="411.0" width="55.55555555555556" height="55.55555555555556" rx="1" fill="#fff" stroke="#555" stroke-width="4"/>
+<text x="489.0" y="367.0" font-size="18" fill="#222" text-anchor="middle" font-weight="700">QR</text>
+<text x="489" y="510" font-size="12.5" fill="#222" text-anchor="middle" font-weight="700">Mã tham chiếu: RF21…</text>
+<rect x="644" y="236" width="352" height="250" rx="8" fill="#f1f1f1" stroke="none" stroke-width="1"/>
+<text x="660" y="264" font-size="13" fill="#222" text-anchor="start" font-weight="700">Hoặc chuyển khoản theo thông tin:</text>
+<text x="660" y="298" font-size="13" fill="#777" text-anchor="start">Ngân hàng:</text>
+<rect x="814" y="290" width="110" height="9" rx="3" fill="#ccc" stroke="none" stroke-width="1"/>
+<text x="660" y="336" font-size="13" fill="#777" text-anchor="start">Số tài khoản:</text>
+<rect x="814" y="328" width="110" height="9" rx="3" fill="#ccc" stroke="none" stroke-width="1"/>
+<rect x="936" y="320" width="46" height="26" rx="6" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="959.0" y="338.0" font-size="13" fill="#222" text-anchor="middle">Chép</text>
+<text x="660" y="374" font-size="13" fill="#777" text-anchor="start">Chủ tài khoản:</text>
+<rect x="814" y="366" width="110" height="9" rx="3" fill="#ccc" stroke="none" stroke-width="1"/>
+<text x="660" y="412" font-size="13" fill="#777" text-anchor="start">Số tiền:</text>
+<rect x="814" y="404" width="110" height="9" rx="3" fill="#ccc" stroke="none" stroke-width="1"/>
+<rect x="936" y="396" width="46" height="26" rx="6" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="959.0" y="414.0" font-size="13" fill="#222" text-anchor="middle">Chép</text>
+<text x="660" y="450" font-size="13" fill="#777" text-anchor="start">Nội dung chuyển khoản:</text>
+<rect x="814" y="442" width="110" height="9" rx="3" fill="#ccc" stroke="none" stroke-width="1"/>
+<rect x="936" y="434" width="46" height="26" rx="6" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="959.0" y="452.0" font-size="13" fill="#222" text-anchor="middle">Chép</text>
+<rect x="364" y="534" width="632" height="44" rx="6" fill="#fff" stroke="#999" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="680" y="561" font-size="13" fill="#777" text-anchor="middle">Cửa sổ sẽ tự cập nhật khi hệ thống nhận được tiền.</text>
+<rect x="364" y="610" width="150" height="34" rx="6" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="439.0" y="632.0" font-size="13" fill="#222" text-anchor="middle">Tạo lại mã QR</text>
+<rect x="526" y="610" width="130" height="34" rx="6" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="591.0" y="632.0" font-size="13" fill="#222" text-anchor="middle">Tải mã QR</text>
+<rect x="906" y="664" width="90" height="34" rx="6" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="951.0" y="686.0" font-size="13" fill="#222" text-anchor="middle">Đóng</text>
+</svg>

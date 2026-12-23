@@ -25,6 +25,7 @@
 | `Backend/scripts/` | Công cụ chạy thử cục bộ (SMTP giả để nhận OTP) |
 | `Frontend/` | React + Chakra UI: trang trong `src/views` (`admin`, `user`, `auth`), thành phần dùng chung trong `src/components`, tiện ích trong `src/utils`, bản dịch trong `src/i18n` |
 | `docs/diagram/` | Sơ đồ UML và ERD (PlantUML) |
+| `docs/wireframe/` | Wireframe 25 màn hình và 2 hộp thoại (SVG, PNG) |
 | `docs/qa/` | Kế hoạch, test case, kết quả và báo cáo kiểm thử |
 | `docker-compose.yml`, `.env.example` | Chạy cả hệ thống trên máy bằng Docker (xem [Cài đặt và chạy](#cài-đặt-và-chạy)) |
 | `render.yaml`, `Frontend/vercel.json` | Cấu hình triển khai backend (Render) và frontend (Vercel) |

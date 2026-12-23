@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="Arial, Helvetica, sans-serif">
+<title>Xác thực tài khoản</title>
+<rect width="1280" height="800" fill="#fff"/>
+<rect x="700" y="0" width="580" height="800" rx="4" fill="#f1f1f1" stroke="#999" stroke-width="1"/>
+<line x1="700" y1="0" x2="1280" y2="800" stroke="#ccc" stroke-width="1"/>
+<line x1="1280" y1="0" x2="700" y2="800" stroke="#ccc" stroke-width="1"/>
+<rect x="908.5" y="388.0" width="163" height="24" rx="4" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="990.0" y="405.0" font-size="13" fill="#777" text-anchor="middle">Ảnh chung cư BlueMoon</text>
+<text x="130" y="110" font-size="32" fill="#222" text-anchor="start" font-weight="700">Xác thực OTP</text>
+<text x="130" y="138" font-size="14" fill="#777" text-anchor="start">Nhập mã OTP từ email của bạn để hoàn tất đăng ký!</text>
+<circle cx="1220" cy="720" r="26" fill="#fff" stroke="#999"/>
+<text x="1220" y="725" font-size="13" fill="#222" text-anchor="middle" font-weight="700">VI</text>
+<line x1="130" y1="180" x2="620" y2="180" stroke="#ccc" stroke-width="1"/>
+<text x="130" y="230" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Mã OTP *</text>
+<rect x="130" y="238" width="490" height="44" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="140" y="265.0" font-size="13" fill="#777" text-anchor="start">Tối thiểu 6 ký tự</text>
+<text x="130" y="312" font-size="13" fill="#777" text-anchor="start">Mã OTP hết hạn sau: 04:59</text>
+<text x="620" y="312" font-size="13" fill="#222" text-anchor="end" font-weight="700">Gửi lại mã OTP?</text>
+<rect x="130" y="345" width="490" height="46" rx="6" fill="#555" stroke="#555" stroke-width="1"/>
+<text x="375.0" y="373.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">Xác nhận</text>
+<text x="130" y="425" font-size="13" fill="#777" text-anchor="start">Chưa có tài khoản?</text>
+<text x="256" y="425" font-size="13" fill="#222" text-anchor="start" font-weight="700">Tạo tài khoản mới</text>
+</svg>
