@@ -104,13 +104,15 @@ export const globalStyles = {
       ".react-calendar__navigation button": {
         color: mode("gray.800", "white")(props),
       },
-      ".react-calendar__navigation button:enabled:hover, .react-calendar__navigation button:enabled:focus": {
+      // Chỉ nhãn tháng/năm đổi nền khi rê/focus; nút mũi tên giữ nền tím (nếu không, mũi tên trắng biến mất)
+      ".react-calendar__navigation__label:enabled:hover, .react-calendar__navigation__label:enabled:focus": {
         bg: mode("gray.100", "navy.700")(props) + " !important",
       },
       ".react-calendar__tile": {
         color: mode("gray.800", "white")(props),
       },
-      ".react-calendar__tile:enabled:hover, .react-calendar__tile:enabled:focus": {
+      // Ô đang chọn giữ nền tím: nền xám ở đây cộng chữ trắng làm số ngày "biến mất" sau khi bấm
+      ".react-calendar__tile:not(.react-calendar__tile--active):enabled:hover, .react-calendar__tile:not(.react-calendar__tile--active):enabled:focus": {
         bg: mode("gray.100", "navy.700")(props) + " !important",
       },
       ".react-calendar__month-view__days__day--neighboringMonth": {
