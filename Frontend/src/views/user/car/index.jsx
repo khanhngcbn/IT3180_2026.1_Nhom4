@@ -15,6 +15,7 @@ import {
   ModalBody,
   ModalCloseButton,
   FormControl,
+  FormHelperText,
   FormLabel,
   Input,
   Spinner,
@@ -23,8 +24,10 @@ import Select from 'components/select/Select';
 import api from 'services/apiConfig';
 import { FaCar, FaBuilding, FaDoorOpen, FaArrowUp, FaMotorcycle, FaSwimmingPool, FaCheck } from 'react-icons/fa';
 import { useLanguage } from 'contexts/LanguageContext';
-import { todayVn } from 'utils/vnFormat';
+import { formatDate, todayVn } from 'utils/vnFormat';
+import { parkingEndDate } from 'utils/parkingPeriod';
 const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
+const MONTH_OPTIONS = Array.from({ length: 12 }, (_, i) => i + 1);
 
 export default function ParkingBookingPage() {
   const { tr } = useLanguage();
@@ -72,21 +75,15 @@ export default function ParkingBookingPage() {
   });
   const [selectedSpot, setSelectedSpot] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const toDateStr = (d) =>
-    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  // Ngày kết thúc mặc định: 30 ngày sau ngày bắt đầu, đúng một tháng tính phí
-  const defaultEndDate = (startDate) => {
-    if (!startDate) return '';
-    const [y, m, d] = startDate.split('-').map(Number);
-    return toDateStr(new Date(y, m - 1, d + 30));
-  };
   const [formData, setFormData] = useState({
     apartmentNumber: '',
     parkingLotCode: '',
     startDate: todayVn(),
-    endDate: defaultEndDate(todayVn()),
+    months: '1',
     plate: '',
   });
+  // Cư dân chỉ chọn ngày bắt đầu và số tháng, ngày kết thúc tự tính
+  const endDate = parkingEndDate(formData.startDate, formData.months);
   const [submitStatus, setSubmitStatus] = useState('idle'); // idle, loading, success
   const [apartmentNumbers, setApartmentNumbers] = useState([]);
 
@@ -182,8 +179,6 @@ export default function ParkingBookingPage() {
     setFormData((prev) => ({
       ...prev,
       [name]: value,
-      // Đổi ngày bắt đầu thì đặt lại ngày kết thúc; cư dân vẫn sửa được sau đó
-      ...(name === 'startDate' && { endDate: defaultEndDate(value) }),
     }));
   };
 
@@ -203,7 +198,7 @@ export default function ParkingBookingPage() {
 
   const handleModalSubmit = async () => {
     try {
-      const { apartmentNumber, parkingLotCode, startDate, endDate, plate } = formData;
+      const { apartmentNumber, parkingLotCode, startDate, plate } = formData;
   
       if (!apartmentNumber || !parkingLotCode || !startDate || !endDate || !plate) {
         toast({
@@ -215,16 +210,6 @@ export default function ParkingBookingPage() {
         return;
       }
 
-      if (endDate <= startDate) {
-        toast({
-          title: tr('Ngày kết thúc phải sau ngày bắt đầu', 'End date must be after the start date'),
-          status: 'warning',
-          duration: 2500,
-          isClosable: true,
-        });
-        return;
-      }
-  
       setSubmitStatus('loading');
   
       const requestBody = {
@@ -265,7 +250,7 @@ export default function ParkingBookingPage() {
           apartmentNumber: '',
           parkingLotCode: '',
           startDate: todayVn(),
-          endDate: defaultEndDate(todayVn()),
+          months: '1',
           plate: '',
         });
       }, 1000);
@@ -513,33 +498,52 @@ export default function ParkingBookingPage() {
           borderColor={inputBorderColor}
         />
       </FormControl>
-      <FormControl mb="4">
-        <FormLabel color={textColor}>{tr('Ngày bắt đầu', 'Start Date')}</FormLabel>
-        <Input
-          name="startDate"
-          type="date"
-          min={todayVn()}
-          value={formData.startDate}
-          onChange={handleInputChange}
-          bg={inputBg}
-          color={textColor}
-          borderColor={inputBorderColor}
-          sx={{ colorScheme: colorMode }}
-        />
-      </FormControl>
+      <Flex gap="4" mb="4" direction={{ base: 'column', sm: 'row' }}>
+        <FormControl flex="1">
+          <FormLabel color={textColor}>{tr('Ngày bắt đầu', 'Start Date')}</FormLabel>
+          <Input
+            name="startDate"
+            type="date"
+            min={todayVn()}
+            value={formData.startDate}
+            onChange={handleInputChange}
+            bg={inputBg}
+            color={textColor}
+            borderColor={inputBorderColor}
+            sx={{ colorScheme: colorMode }}
+          />
+        </FormControl>
+        <FormControl flex="1">
+          <FormLabel color={textColor}>{tr('Số tháng', 'Months')}</FormLabel>
+          <Select
+            name="months"
+            value={formData.months}
+            onChange={handleInputChange}
+            bg={inputBg}
+            color={textColor}
+            borderColor={inputBorderColor}
+          >
+            {MONTH_OPTIONS.map((n) => (
+              <option key={n} value={n}>
+                {tr(`${n} tháng`, n === 1 ? '1 month' : `${n} months`)}
+              </option>
+            ))}
+          </Select>
+        </FormControl>
+      </Flex>
       <FormControl mb="4">
         <FormLabel color={textColor}>{tr('Ngày kết thúc', 'End Date')}</FormLabel>
         <Input
           name="endDate"
-          type="date"
-          min={formData.startDate || todayVn()}
-          value={formData.endDate}
-          onChange={handleInputChange}
+          value={formatDate(endDate)}
+          isDisabled
           bg={inputBg}
           color={textColor}
           borderColor={inputBorderColor}
-          sx={{ colorScheme: colorMode }}
         />
+        <FormHelperText>
+          {tr('Tự tính theo số tháng, mỗi tháng 30 ngày', 'Calculated from the number of months, 30 days each')}
+        </FormHelperText>
       </FormControl>
       <FormControl mb="4">
         <FormLabel color={textColor}>{tr('Biển số xe', 'Plate Number')}</FormLabel>
