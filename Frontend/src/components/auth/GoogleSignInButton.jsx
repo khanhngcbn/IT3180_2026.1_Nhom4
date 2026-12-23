@@ -54,10 +54,21 @@ export default function GoogleSignInButton({ mode = 'signin', onProfile }) {
   // Vẽ lại nút khi khung đổi bề rộng (phóng to, thu nhỏ cửa sổ) để nút không tràn ra ngoài
   useEffect(() => {
     const box = buttonRef.current;
-    if (!box || typeof ResizeObserver === 'undefined') return undefined;
-    const observer = new ResizeObserver(() => setButtonWidth(Math.min(Math.floor(box.offsetWidth), 400)));
+    if (!box) return undefined;
+    const measure = () => setButtonWidth(Math.min(Math.floor(box.offsetWidth) || 360, 400));
+    measure();
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    // Chờ kéo cửa sổ xong mới đo lại, tránh vẽ nút liên tục
+    let timer;
+    const observer = new ResizeObserver(() => {
+      clearTimeout(timer);
+      timer = setTimeout(measure, 200);
+    });
     observer.observe(box);
-    return () => observer.disconnect();
+    return () => {
+      clearTimeout(timer);
+      observer.disconnect();
+    };
   }, [clientId]);
 
   const handleCredential = useCallback(
@@ -145,21 +156,23 @@ export default function GoogleSignInButton({ mode = 'signin', onProfile }) {
 
   // Vẽ nút chính chủ của Google khi đã có Client ID
   useEffect(() => {
-    if (!clientId) return undefined;
+    if (!clientId || !buttonWidth) return undefined;
     let cancelled = false;
     loadGoogleScript()
       .then(() => {
         if (cancelled || !buttonRef.current) return;
         window.google.accounts.id.initialize({ client_id: clientId, callback: handleCredential });
-        buttonRef.current.innerHTML = '';
-        window.google.accounts.id.renderButton(buttonRef.current, {
+        // Mỗi lần vẽ dùng một khung mới: lần vẽ cũ (Google vẽ không đồng bộ) không chèn thêm nút thứ hai
+        const host = document.createElement('div');
+        buttonRef.current.replaceChildren(host);
+        window.google.accounts.id.renderButton(host, {
           type: 'standard',
           theme: 'outline',
           size: 'large',
           shape: 'pill',
           text: mode === 'signup' ? 'signup_with' : 'signin_with',
           locale: language === 'en' ? 'en' : 'vi',
-          width: buttonWidth || Math.min(buttonRef.current.offsetWidth || 360, 400),
+          width: buttonWidth,
         });
       })
       .catch((e) => {
