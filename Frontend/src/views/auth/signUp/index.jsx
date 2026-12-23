@@ -194,7 +194,7 @@ function SignUp() {
   return (
     <DefaultAuth illustrationBackground={illustration} image={illustration}>
       <Flex
-        maxW={{ base: '100%', md: 'max-content' }}
+        maxW="100%"
         w="100%"
         mx={{ base: 'auto', lg: '0px' }}
         me="auto"
@@ -223,7 +223,8 @@ function SignUp() {
         <Flex
           zIndex="2"
           direction="column"
-          w={{ base: '100%', md: '670px' }}
+          w="100%"
+          maxW="670px"
           maxW="100%"
           background="transparent"
           borderRadius="15px"
@@ -245,7 +246,7 @@ function SignUp() {
             </Text>
             <HSeparator />
           </Flex>
-          <Flex direction="row" w="100%" gap="20px">
+          <Flex direction={{ base: 'column', lg: 'row' }} w="100%" gap={{ base: '0px', lg: '20px' }}>
             <Box flex="1">
               <FormControl>
                 <FormLabel htmlFor="signup-username"
@@ -261,6 +262,10 @@ function SignUp() {
                 <Input id="signup-username"
                   isRequired={true}
                   variant="auth"
+                  borderRadius="20px"
+                  borderColor="gray.300"
+                  _hover={{ borderColor: "gray.400" }}
+                  _focusVisible={{ borderColor: "blue.400", boxShadow: "0 0 0 1px #3182ce" }}
                   fontSize="sm"
                   ms={{ base: '0px', md: '0px' }}
                   type="text"
@@ -290,6 +295,10 @@ function SignUp() {
                     size="lg"
                     type={show ? 'text' : 'password'}
                     variant="auth"
+                  borderRadius="20px"
+                  borderColor="gray.300"
+                  _hover={{ borderColor: "gray.400" }}
+                  _focusVisible={{ borderColor: "blue.400", boxShadow: "0 0 0 1px #3182ce" }}
                     value={password} // Thêm dòng này để liên kết state với input
                     onChange={(e) => setPassword(e.target.value)}
                   />
@@ -319,6 +328,10 @@ function SignUp() {
                 <Input id="signup-email"
                   isRequired={true}
                   variant="auth"
+                  borderRadius="20px"
+                  borderColor="gray.300"
+                  _hover={{ borderColor: "gray.400" }}
+                  _focusVisible={{ borderColor: "blue.400", boxShadow: "0 0 0 1px #3182ce" }}
                   fontSize="sm"
                   ms={{ base: '0px', md: '0px' }}
                   type="email"
@@ -342,6 +355,10 @@ function SignUp() {
                 <Input id="signup-phone"
                   isRequired={true}
                   variant="auth"
+                  borderRadius="20px"
+                  borderColor="gray.300"
+                  _hover={{ borderColor: "gray.400" }}
+                  _focusVisible={{ borderColor: "blue.400", boxShadow: "0 0 0 1px #3182ce" }}
                   fontSize="sm"
                   ms={{ base: '0px', md: '0px' }}
                   type="tel"
@@ -404,6 +421,10 @@ function SignUp() {
                 <Input id="signup-fullname"
                   isRequired={true}
                   variant="auth"
+                  borderRadius="20px"
+                  borderColor="gray.300"
+                  _hover={{ borderColor: "gray.400" }}
+                  _focusVisible={{ borderColor: "blue.400", boxShadow: "0 0 0 1px #3182ce" }}
                   fontSize="sm"
                   ms={{ base: '0px', md: '0px' }}
                   type="text"
@@ -428,6 +449,10 @@ function SignUp() {
                 <Input id="signup-age"
                   isRequired={true}
                   variant="auth"
+                  borderRadius="20px"
+                  borderColor="gray.300"
+                  _hover={{ borderColor: "gray.400" }}
+                  _focusVisible={{ borderColor: "blue.400", boxShadow: "0 0 0 1px #3182ce" }}
                   fontSize="sm"
                   ms={{ base: '0px', md: '0px' }}
                   type="text"
@@ -452,6 +477,10 @@ function SignUp() {
                 <Select id="signup-gender"
                   isRequired={true}
                   variant="auth"
+                  borderRadius="20px"
+                  borderColor="gray.300"
+                  _hover={{ borderColor: "gray.400" }}
+                  _focusVisible={{ borderColor: "blue.400", boxShadow: "0 0 0 1px #3182ce" }}
                   fontSize="sm"
                   ms={{ base: '0px', md: '0px' }}
                   placeholder={tr('Chọn giới tính', 'Select Gender')}
@@ -478,6 +507,10 @@ function SignUp() {
                 <Select id="signup-apartment"
                   isRequired={true}
                   variant="auth"
+                  borderRadius="20px"
+                  borderColor="gray.300"
+                  _hover={{ borderColor: "gray.400" }}
+                  _focusVisible={{ borderColor: "blue.400", boxShadow: "0 0 0 1px #3182ce" }}
                   fontSize="sm"
                   ms={{ base: '0px', md: '0px' }}
                   placeholder={tr('Chọn số căn hộ', 'Select apartment number')}
