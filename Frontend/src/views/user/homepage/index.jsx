@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Box, FormLabel, Icon, SimpleGrid, Text, useColorModeValue } from '@chakra-ui/react';
-import { CalendarIcon } from '@chakra-ui/icons';
+import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from '@chakra-ui/icons';
 import Calendar from 'react-calendar';
 import 'react-calendar/dist/Calendar.css';
 import api from 'services/apiConfig';
@@ -46,20 +46,42 @@ const HomePage = () => {
             display="flex"
             justifyContent="center"
             sx={{
-              '& .react-calendar': { border: 'none' },
-              // Chấm đỏ nằm dưới số ngày
-              '& .react-calendar__month-view__days__day': { flexDirection: 'column', alignItems: 'center', justifyContent: 'center' },
-              // Ngày đang chọn: nền tím, chữ trắng, kể cả khi đang rê chuột (CSS chung làm chữ trắng trên nền trắng)
+              '& .react-calendar': { border: 'none', width: '100%', maxW: '380px', fontFamily: 'inherit' },
+              // Thanh chuyển tháng: nút tròn, mũi tên to, rê chuột đổi màu
+              '& .react-calendar__navigation': { alignItems: 'center', mb: '12px', height: '44px' },
+              '& .react-calendar__navigation__label': { fontSize: '17px', fontWeight: 700, bg: 'transparent !important' },
+              '& .react-calendar__navigation__arrow': {
+                minW: '40px !important', w: '40px', h: '40px', borderRadius: '50%',
+                bg: 'brand.500', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                transition: 'background 0.15s',
+              },
+              '& .react-calendar__navigation__arrow:enabled:hover, & .react-calendar__navigation__arrow:enabled:focus': {
+                bg: 'brand.600',
+              },
+              '& .react-calendar__month-view__weekdays': { fontSize: '12px', textTransform: 'none' },
+              '& .react-calendar__month-view__weekdays abbr': { textDecoration: 'none' },
+              // Ô ngày: cao bằng nhau, số luôn ở giữa, chấm đỏ nằm sát đáy ô
+              '& .react-calendar__month-view__days__day': {
+                position: 'relative', height: '46px !important', display: 'flex', alignItems: 'center',
+                justifyContent: 'center', fontSize: '15px', borderRadius: '10px', paddingBottom: '6px !important',
+              },
+              '& .react-calendar__month-view__days__day--neighboringMonth': { color: 'gray.400' },
+              '& .react-calendar__tile--now': { bg: 'transparent', border: '2px solid', borderColor: 'brand.300', fontWeight: 700 },
+              '& .bm-due': { fontWeight: 700, color: 'red.500' },
+              // Ngày đang chọn: nền tím, chữ trắng, kể cả khi đang rê chuột
               '& .react-calendar__tile--active, & .react-calendar__tile--active:enabled:hover, & .react-calendar__tile--active:enabled:focus': {
-                background: '#4318ff',
-                color: 'white',
-                borderRadius: '10px',
+                background: '#4318ff', color: 'white', borderColor: '#4318ff',
               },
             }}
           >
             <Calendar
               locale={language === 'vi' ? 'vi-VN' : 'en-US'}
               onClickDay={(date) => setSelectedDay(dateKey(date))}
+              prev2Label={null}
+              next2Label={null}
+              prevLabel={<ChevronLeftIcon boxSize={6} aria-label={tr('Tháng trước', 'Previous month')} />}
+              nextLabel={<ChevronRightIcon boxSize={6} aria-label={tr('Tháng sau', 'Next month')} />}
+              tileClassName={({ date, view }) => (view === 'month' && dueByDay[dateKey(date)] ? 'bm-due' : null)}
               tileContent={({ date, view }) => {
                 if (view !== 'month') return null;
                 const due = dueByDay[dateKey(date)];
@@ -68,7 +90,8 @@ const HomePage = () => {
                   <Box
                     title={tr(`${due.length} khoản thu đến hạn`, `${due.length} bill(s) due`)}
                     aria-label={tr('Có khoản thu đến hạn', 'Bill due')}
-                    w="6px" h="6px" borderRadius="full" bg="red.500" mx="auto" mt="2px"
+                    position="absolute" bottom="6px" left="50%" transform="translateX(-50%)"
+                    w="6px" h="6px" borderRadius="full" bg="red.500"
                   />
                 );
               }}

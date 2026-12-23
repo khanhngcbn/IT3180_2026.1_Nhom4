@@ -13,6 +13,7 @@ import {
   useColorMode,
 } from '@chakra-ui/react';
 import { jwtDecode } from 'jwt-decode';
+import { loadSeen, pickNewUnread, saveSeen } from 'utils/seenNotifications';
 import { FaTrash, FaCheckCircle, FaCheck } from 'react-icons/fa';
 import { CgSpinner } from 'react-icons/cg';
 // Custom Components
@@ -100,16 +101,14 @@ export default function HeaderLinks(props) {
       });
       const data = await response.json();
 
-      // Check for new notifications
-      const newUnread = data.unreadNotifications.filter(
-        (newNotif) =>
-          !notifications.unreadNotifications.some(
-            (oldNotif) => oldNotif.id === newNotif.id,
-          ),
-      );
-      if (newUnread.length > 0) {
+      // Chỉ báo các thông báo chưa từng hiện (nhớ theo tài khoản), để chuyển trang không báo lại
+      const { fresh, seen, firstLoad } = pickNewUnread(data.unreadNotifications, loadSeen(currentUser));
+      saveSeen(currentUser, seen);
+      const count = firstLoad ? (data.unreadNotifications || []).length : fresh.length;
+      if (count > 0 && !toast.isActive('bluemoon-new-notifications')) {
         toast({
-          title: t('navbar.newNotifications', { count: newUnread.length }),
+          id: 'bluemoon-new-notifications',
+          title: t('navbar.newNotifications', { count }),
           status: 'info',
           duration: 3000,
           isClosable: true,
@@ -120,7 +119,7 @@ export default function HeaderLinks(props) {
     } catch (error) {
       console.error('Error fetching notifications:', error);
     }
-  }, [notifications.unreadNotifications, toast, t]);
+  }, [currentUser, toast, t]);
 
   // Initial fetch and polling
   useEffect(() => {
