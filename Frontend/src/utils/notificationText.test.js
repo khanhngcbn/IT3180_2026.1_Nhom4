@@ -54,13 +54,13 @@ describe('notificationText', () => {
         'Khoản thu tiền điện tháng 12/2026 căn A0012 (120 kWh). Số tiền: 456.000 VNĐ.',
         null],
     ];
-    cases.forEach(([old, vi, en]) => {
+    cases.forEach(([old, vi]) => {
       expect(notificationText(old, 'vi')).toBe(vi);
       expect(notificationText(vi, 'vi')).toBe(vi);
-      if (en) {
-        expect(notificationText(old, 'en')).toBe(en);
-        expect(notificationText(vi, 'en')).toBe(en);
-      }
+    });
+    cases.filter(([, , en]) => en).forEach(([old, vi, en]) => {
+      expect(notificationText(old, 'en')).toBe(en);
+      expect(notificationText(vi, 'en')).toBe(en);
     });
   });
 
