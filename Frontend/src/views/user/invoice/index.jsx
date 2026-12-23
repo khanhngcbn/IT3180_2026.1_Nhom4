@@ -7,7 +7,6 @@ import {
   FormControl,
   FormLabel,
   Grid,
-  Select,
   SimpleGrid,
   Tab,
   TabList,
@@ -43,6 +42,7 @@ import {
   Tooltip,
   Input,
 } from '@chakra-ui/react';
+import Select from 'components/select/Select';
 import Card from 'components/card/Card';
 import api from 'services/apiConfig';
 import { 

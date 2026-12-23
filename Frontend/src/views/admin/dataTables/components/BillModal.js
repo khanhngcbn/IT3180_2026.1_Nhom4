@@ -13,9 +13,9 @@ import {
     Flex,
     Box,
     Text,
-    Select,
     useColorModeValue,
   } from '@chakra-ui/react';
+import Select from 'components/select/Select';
   import { useState, useEffect } from 'react';
   import { WarningIcon } from '@chakra-ui/icons'; 
   

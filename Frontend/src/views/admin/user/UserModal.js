@@ -10,13 +10,13 @@ import {
     FormControl,
     FormLabel,
     Input,
-    Select,
     Flex,
     Box,
     Text,
     useColorModeValue,
     Spinner,
   } from '@chakra-ui/react';
+import Select from 'components/select/Select';
   import { useState, useEffect } from 'react';
   import * as React from 'react';
   import { WarningIcon } from '@chakra-ui/icons';

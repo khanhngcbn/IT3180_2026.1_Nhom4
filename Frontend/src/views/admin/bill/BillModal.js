@@ -13,9 +13,9 @@ import {
     Flex,
     Box,
     Text,
-    Select,
     useColorModeValue,
   } from '@chakra-ui/react';
+import Select from 'components/select/Select';
   import { useState, useEffect } from 'react';
   import { WarningIcon } from '@chakra-ui/icons'; 
   import api from 'services/apiConfig';
@@ -104,28 +104,41 @@ import {
                       >
                         {tr('Số căn hộ', 'Apartment Number')}<Text color={brandStars}>*</Text>
                       </FormLabel>
-                      <Input
-                        type="text"
-                        name="apartmentNumber"
-                        placeholder={tr('VD: A0001', 'e.g., A0001')}
-                        list="bill-apartment-options"
-                        autoComplete="off"
-                        isRequired={true}
-                        variant="auth"
-                        fontSize="sm"
-                        ms={{ base: '0px', md: '0px' }}
-                        mb="24px"
-                        fontWeight="500"
-                        size="lg"
-                        value={formData.apartmentNumber}
-                        onChange={handleChange}
-                        isReadOnly={mode === 'view'}
-                      />
-                      <datalist id="bill-apartment-options">
-                        {apartmentNumbers.map((number) => (
-                          <option key={number} value={number} />
-                        ))}
-                      </datalist>
+                      {/* Không tải được danh sách căn hộ thì vẫn nhập tay được */}
+                      {apartmentNumbers.length > 0 ? (
+                        <Select
+                          name="apartmentNumber"
+                          isRequired={true}
+                          variant="auth"
+                          fontSize="sm"
+                          ms={{ base: '0px', md: '0px' }}
+                          mb="24px"
+                          fontWeight="500"
+                          size="lg"
+                          value={formData.apartmentNumber}
+                          onChange={handleChange}
+                          placeholder={tr('Chọn căn hộ', 'Select apartment')}
+                        >
+                          {apartmentNumbers.map((number) => (
+                            <option key={number} value={number}>{number}</option>
+                          ))}
+                        </Select>
+                      ) : (
+                        <Input
+                          type="text"
+                          name="apartmentNumber"
+                          isRequired={true}
+                          variant="auth"
+                          fontSize="sm"
+                          ms={{ base: '0px', md: '0px' }}
+                          mb="24px"
+                          fontWeight="500"
+                          size="lg"
+                          value={formData.apartmentNumber}
+                          onChange={handleChange}
+                          placeholder={tr('VD: A0001', 'e.g., A0001')}
+                        />
+                      )}
                     </>
                   )}
   

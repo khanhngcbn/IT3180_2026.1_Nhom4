@@ -22,8 +22,8 @@ import {
   ModalFooter,
   ModalBody,
   ModalCloseButton,
-  Select,
 } from '@chakra-ui/react';
+import Select from 'components/select/Select';
 import * as React from 'react';
 import { useToast } from '@chakra-ui/react';
 import {

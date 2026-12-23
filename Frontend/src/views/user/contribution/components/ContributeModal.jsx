@@ -20,9 +20,9 @@ import {
   Box,
   Alert,
   AlertIcon,
-  Select,
   useColorModeValue,
 } from '@chakra-ui/react';
+import Select from 'components/select/Select';
 
 import {
   getContributeFormData,

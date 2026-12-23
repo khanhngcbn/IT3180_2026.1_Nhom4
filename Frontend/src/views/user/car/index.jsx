@@ -4,7 +4,6 @@ import {
   Button,
   Flex,
   Text,
-  Select,
   useColorModeValue,
   useColorMode,
   useToast,
@@ -20,6 +19,7 @@ import {
   Input,
   Spinner,
 } from '@chakra-ui/react';
+import Select from 'components/select/Select';
 import api from 'services/apiConfig';
 import { FaCar, FaBuilding, FaDoorOpen, FaArrowUp, FaMotorcycle, FaSwimmingPool, FaCheck } from 'react-icons/fa';
 import { useLanguage } from 'contexts/LanguageContext';

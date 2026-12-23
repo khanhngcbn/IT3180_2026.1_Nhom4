@@ -18,7 +18,6 @@ import {
   useToast,
   FormControl,
   FormLabel,
-  Select,
   Table,
   Thead,
   Tbody,
@@ -39,6 +38,7 @@ import {
   Progress,
   Textarea,
 } from '@chakra-ui/react';
+import Select from 'components/select/Select';
 
 // Components
 import ContributionTable from './components/ContributionTable';

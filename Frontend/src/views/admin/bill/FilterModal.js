@@ -18,8 +18,8 @@ import {
     useColorModeValue,
     Box,
     Text,
-    Select,
   } from '@chakra-ui/react';
+import Select from 'components/select/Select';
   import * as React from 'react';
   import { MdCheckCircle } from 'react-icons/md';
   import { WarningIcon } from '@chakra-ui/icons';

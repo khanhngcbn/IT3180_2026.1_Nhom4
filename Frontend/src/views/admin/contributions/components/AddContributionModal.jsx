@@ -12,11 +12,11 @@ import {
   FormLabel,
   Input,
   Textarea,
-  Select,
   InputGroup,
   InputRightAddon,
   useToast,
 } from '@chakra-ui/react';
+import Select from 'components/select/Select';
 
 import { createAdminContribution } from '../services/contributionService';
 import { useLanguage } from 'contexts/LanguageContext';

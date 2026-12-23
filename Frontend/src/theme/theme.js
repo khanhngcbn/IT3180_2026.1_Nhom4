@@ -8,6 +8,7 @@ import { sliderStyles } from "./components/slider";
 import { textareaStyles } from "./components/textarea";
 import { switchStyles } from "./components/switch";
 import { linkStyles } from "./components/link";
+import { menuStyles } from "./components/menu";
 import { breakpoints } from "./foundations/breakpoints";
 import { globalStyles } from "./styles";
 export default extendTheme(
@@ -16,6 +17,7 @@ export default extendTheme(
   badgeStyles, // badge styles
   buttonStyles, // button styles
   linkStyles, // link styles
+  menuStyles, // menu styles
   progressStyles, // progress styles
   sliderStyles, // slider styles
   inputStyles, // input styles

@@ -43,8 +43,8 @@ import {
   InputRightElement,
   Text,
   useColorModeValue,
-  Select,
 } from '@chakra-ui/react';
+import Select from 'components/select/Select';
 // Custom components
 import { HSeparator } from 'components/separator/Separator';
 import GoogleSignInButton from 'components/auth/GoogleSignInButton';

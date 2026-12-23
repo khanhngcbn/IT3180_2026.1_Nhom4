@@ -13,7 +13,6 @@ import {
   MenuButton,
   MenuItem,
   MenuList,
-  Select,
   SimpleGrid,
   Table,
   Tbody,
@@ -42,6 +41,7 @@ import {
   Stack,
   Tooltip,
 } from '@chakra-ui/react';
+import Select from 'components/select/Select';
 import Card from 'components/card/Card';
 import api from 'services/apiConfig';
 import { 

@@ -1,4 +1,5 @@
-import { Box, SimpleGrid, Select, Text, Flex } from "@chakra-ui/react";
+import { Box, SimpleGrid, Text, Flex } from "@chakra-ui/react";
+import Select from "components/select/Select";
 import ColumnsTable from "./ColumnsTable";
 import { useEffect, useState, useCallback } from "react";
 import axios from "axios";

@@ -9,7 +9,6 @@ import {
   Input,
   InputGroup,
   InputLeftElement,
-  Select,
   SimpleGrid,
   Table,
   Tbody,
@@ -35,6 +34,7 @@ import {
   Tooltip,
   HStack,
 } from '@chakra-ui/react';
+import Select from 'components/select/Select';
 import api from 'services/apiConfig';
 import { MdAdd, MdSave, MdRefresh, MdSearch, MdWaterDrop, MdElectricBolt, MdFilterAlt, MdCalculate } from 'react-icons/md';
 import { useLanguage } from 'contexts/LanguageContext';

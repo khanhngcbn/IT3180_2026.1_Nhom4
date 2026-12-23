@@ -27,8 +27,8 @@ import {
   Spinner,
   NumberInput,
   NumberInputField,
-  Select,
 } from '@chakra-ui/react';
+import Select from 'components/select/Select';
 import Card from 'components/card/Card';
 import api from 'services/apiConfig';
 import { 
