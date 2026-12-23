@@ -1,7 +1,6 @@
 import React from 'react';
 import { Icon } from '@chakra-ui/react';
 import {
-  MdPlaylistAdd,
   MdBarChart,
   MdPerson,
   MdLock,
@@ -33,7 +32,6 @@ import InvoicesAdmin from "views/admin/invoices";
 import UserInvoice from "views/user/invoice";
 import FeeUnitList from "views/admin/feeUnit/FeeUnitList";
 import FeeUnitForm from "views/admin/feeUnit/FeeUnitForm";
-import BulkBillCreation from "views/admin/utilities/BulkBillCreation";
 import UtilityBillsCreation from "views/admin/utilities/UtilityBillsCreation";
 import Notif from "views/admin/notif";
 import Bill from "views/admin/bill";
@@ -143,14 +141,6 @@ export const adminRoutes = [
     path: '/fee-units',
     icon: <Icon as={MdSell} width="20px" height="20px" color="inherit" />,
     component: <FeeUnitForm />,
-  },
-  {
-    name: 'Bills for All Apartments',
-    nameKey: 'route.admin.bulkBills',
-    layout: '/admin',
-    path: '/bulk-bills',
-    icon: <Icon as={MdPlaylistAdd} width="20px" height="20px" color="inherit" />,
-    component: <BulkBillCreation />,
   },
   {
     name: 'Utility Bills Creation',

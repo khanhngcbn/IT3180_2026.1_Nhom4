@@ -3,15 +3,20 @@ package com.example.demo.service;
 import com.example.demo.util.ResidentProfile;
 import com.example.demo.dto.ResidentDTO;
 import com.example.demo.entity.Apartment;
+import com.example.demo.entity.ManualNotification;
 import com.example.demo.entity.Resident;
 import com.example.demo.entity.User;
 import com.example.demo.enums.ResidentStatus;
 import com.example.demo.repository.ApartmentRepository;
+import com.example.demo.repository.ComplaintRepository;
+import com.example.demo.repository.ManualNotificationRepository;
+import com.example.demo.repository.NotificationRepository;
 import com.example.demo.repository.ResidentRepository;
 import com.example.demo.repository.UserRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -30,6 +35,18 @@ public class ResidentService {
     
     @Autowired
     private ApartmentRepository apartmentRepository;
+
+    @Autowired
+    private ApartmentService apartmentService;
+
+    @Autowired
+    private ComplaintRepository complaintRepository;
+
+    @Autowired
+    private NotificationRepository notificationRepository;
+
+    @Autowired
+    private ManualNotificationRepository manualNotificationRepository;
 
     public List<Resident> findAll() {
         return residentRepository.findAll();
@@ -52,13 +69,26 @@ public class ResidentService {
         return residentRepository.findByIdIn(residentIds);
     }
 
-    public boolean deleteResident(Long id) {
-        Resident resident = residentRepository.findById(id).orElse(null);
-        if (resident == null) {
-            return false;
+    /** Phản ánh cần giữ lại người gửi nên hồ sơ đã gửi phản ánh thì không xóa được. */
+    public boolean hasComplaints(Long residentId) {
+        return !complaintRepository.findByResident_IdOrderByCreatedAtDesc(residentId).isEmpty();
+    }
+
+    /** Xóa hồ sơ cùng thông báo của cư dân và gỡ cư dân khỏi các căn hộ. */
+    @Transactional
+    public void deleteResident(Resident resident) {
+        Long id = resident.getId();
+        notificationRepository.deleteAll(notificationRepository.findByResidentOrderByCreatedAtDesc(resident));
+        for (ManualNotification n : manualNotificationRepository.findAll()) {
+            if (n.getResidents() != null && n.getResidents().removeIf(r -> id.equals(r.getId()))) {
+                manualNotificationRepository.save(n);
+            }
+        }
+        if (resident.getApartmentNumbers() != null && !resident.getApartmentNumbers().isEmpty()) {
+            resident.setApartmentNumbers(new HashSet<>(resident.getApartmentNumbers()));
+            apartmentService.deleteResident(new HashSet<>(resident.getApartmentNumbers()), resident);
         }
         residentRepository.delete(resident);
-        return true;
     }
 
     public boolean updateResident(Long id, ResidentDTO user) {

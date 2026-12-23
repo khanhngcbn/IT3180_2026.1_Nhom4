@@ -119,9 +119,11 @@ public class AdminListUserController {
         User user = userService.findById(id);
         if (user == null || user.getResidentId() == null) return ResponseEntity.status(404).body("User not found");
         if (isProtected(user)) return ResponseEntity.status(403).body("Bạn không có quyền thao tác trên tài khoản này");
-        Resident resident = residentService.findById(user.getResidentId());
-        boolean deleted = userService.deleteUser(id) && residentService.deleteResident(user.getResidentId());
-        return deleted ? ResponseEntity.ok("success") : ResponseEntity.status(500).body("error");
+        if (residentService.hasComplaints(user.getResidentId())) {
+            return ResponseEntity.status(409).body("Cư dân này đã gửi phản ánh nên không xóa được; hãy vô hiệu hóa tài khoản thay vì xóa");
+        }
+        userService.deleteUser(user);
+        return ResponseEntity.ok("success");
     }
 
     @PostMapping("/deactivate/{id}")
@@ -217,16 +219,13 @@ public class AdminListUserController {
 
         for (Long id : ids) {
             User user = userService.findById(id);
-            if (user == null || user.getResidentId() == null || isProtected(user)) {
+            if (user == null || user.getResidentId() == null || isProtected(user)
+                    || residentService.hasComplaints(user.getResidentId())) {
                 failed.add(id);
                 continue;
             }
-            Resident resident = residentService.findById(user.getResidentId());
-            if (resident == null || !userService.deleteUser(id) || !residentService.deleteResident(user.getResidentId())) {
-                failed.add(id);
-            } else {
-                count++;
-            }
+            userService.deleteUser(user);
+            count++;
         }
 
         result.put("success", failed.isEmpty());

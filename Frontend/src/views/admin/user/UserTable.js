@@ -265,7 +265,8 @@ const batchDeactivateAccounts = async (ids, toast, refreshData, tableData, tr) =
   }
 };
 
-const batchDeleteAccounts = async (ids, toast, refreshData, tableData, tr) => {
+/** Trả về các id đã xóa thật, false nếu không xóa được. */
+const batchDeleteAccounts = async (ids, toast, tableData, tr) => {
   try {
       const token = localStorage.getItem('token');
       if (!token) {
@@ -301,15 +302,23 @@ const batchDeleteAccounts = async (ids, toast, refreshData, tableData, tr) => {
       );
 
       if (response.status === 200) {
+          const failedIds = response.data?.failedIds || [];
+          const deletedIds = filteredIds.filter((id) => !failedIds.includes(id));
           toast({
-              title: tr('Xóa tài khoản thành công!', 'Accounts deleted!'),
-              description: tr(`${filteredIds.length} tài khoản đã được xóa thành công.`, `${filteredIds.length} accounts have been successfully deleted.`),
-              status: 'success',
-              duration: 2000,
+              title: deletedIds.length > 0
+                  ? tr('Xóa tài khoản thành công!', 'Accounts deleted!')
+                  : tr('Không xóa được tài khoản nào!', 'No accounts were deleted!'),
+              description: failedIds.length > 0
+                  ? tr(
+                      `Đã xóa ${deletedIds.length} tài khoản, bỏ qua ${failedIds.length} tài khoản (được bảo vệ, đã gửi phản ánh hoặc không tìm thấy).`,
+                      `${deletedIds.length} accounts deleted, ${failedIds.length} skipped (protected, has complaints or not found).`
+                    )
+                  : tr(`${deletedIds.length} tài khoản đã được xóa thành công.`, `${deletedIds.length} accounts have been successfully deleted.`),
+              status: failedIds.length > 0 ? 'warning' : 'success',
+              duration: 3000,
               isClosable: true,
           });
-          refreshData();
-          return true;
+          return deletedIds;
       }
   } catch (error) {
       console.error('Error batch deleting accounts:', error);
@@ -407,6 +416,7 @@ const generateColumns = (
   tableData,
   tr,
   language,
+  onDeleted,
 ) => {
   const translateResidentStatus = (val) => {
     switch (val) {
@@ -548,7 +558,7 @@ const generateColumns = (
               },
           }),
       ),
-      ...columnsIcon({ setData, toast, handleEdit, handleView, formData, tableData }),
+      ...columnsIcon({ onDeleted, toast, handleEdit, handleView, formData, tableData }),
   ];
 };
 
@@ -853,6 +863,14 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
   const toggleStatusHandler = (id, accessor) =>
       toggleStatus(id, accessor, setOriginalData, setData, tableData, toast, tr);
 
+  // Bảng hiển thị từ originalData nên phải bỏ tài khoản đã xóa ở cả hai danh sách
+  const handleDeleted = (ids) => {
+      const keep = (user) => !ids.includes(user.id);
+      setOriginalData((prev) => prev.filter(keep));
+      setData((prev) => prev.filter(keep));
+      setSelectedRows((prev) => prev.filter((id) => !ids.includes(id)));
+  };
+
   const handleToggleSelectAll = () => {
       if (isAllSelected) {
           setSelectedRows([]);
@@ -932,9 +950,11 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
   };
 
   const confirmBatchDelete = async () => {
-      const success = await batchDeleteAccounts(selectedRows, toast, refreshData, tableData, tr);
-      if (success) {
+      const deletedIds = await batchDeleteAccounts(selectedRows, toast, tableData, tr);
+      if (deletedIds) {
+          handleDeleted(deletedIds);
           setSelectedRows([]);
+          setIsAllSelected(false);
           onDeleteModalClose();
       }
   };
@@ -974,6 +994,7 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
       tableData,
       tr,
       language,
+      handleDeleted,
   );
 
   const filteredData = React.useMemo(() => {
@@ -997,6 +1018,10 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
   });
 
   const totalPages = Math.ceil(table.getRowModel().rows.length / rowsPerPage);
+  // Xóa hết trang cuối thì lùi về trang còn dữ liệu
+  React.useEffect(() => {
+      if (totalPages > 0 && currentPage > totalPages) setCurrentPage(totalPages);
+  }, [currentPage, totalPages]);
   const paginatedRows = table
       .getRowModel()
       .rows.slice((currentPage - 1) * rowsPerPage, currentPage * rowsPerPage);

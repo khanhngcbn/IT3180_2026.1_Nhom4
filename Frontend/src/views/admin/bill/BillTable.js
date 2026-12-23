@@ -24,7 +24,6 @@ import {
     ModalBody,
     ModalCloseButton,
   } from '@chakra-ui/react';
-import { Link } from 'react-router-dom';
 import Select from 'components/select/Select';
   import * as React from 'react';
   import { useToast } from '@chakra-ui/react';
@@ -43,6 +42,7 @@ import Select from 'components/select/Select';
   import { MdCancel, MdCheckCircle } from 'react-icons/md';
   import { FiPlus, FiFilter, FiDownload, FiCheckSquare, FiXSquare, FiEdit } from 'react-icons/fi';
   import BillModal from './BillModal';
+  import BulkBillModal from './BulkBillModal';
   import BillFilterModal from './FilterModal'; // Assumed to exist, similar to ApartmentFilterModal
   import columnsBillIcon from './IconButton';
   import UserListModal from './UserListModal';
@@ -249,6 +249,7 @@ import Select from 'components/select/Select';
     const [idEdit, setIdEdit] = React.useState(0);
     const [mode, setMode] = React.useState('');
     const { isOpen, onOpen, onClose } = useDisclosure();
+    const { isOpen: isBulkOpen, onOpen: onBulkOpen, onClose: onBulkClose } = useDisclosure();
     const { isOpen: isFilterOpen, onOpen: onFilterOpen, onClose: onFilterClose } = useDisclosure();
     const { isOpen: isStatusModalOpen, onOpen: onStatusModalOpen, onClose: onStatusModalClose } = useDisclosure();
     const [selectedRows, setSelectedRows] = React.useState([]);
@@ -733,8 +734,6 @@ import Select from 'components/select/Select';
               {tr('Tạo khoản thu', 'New Bill')}
             </Button>
             <Button
-              as={Link}
-              to="/admin/bulk-bills"
               leftIcon={<FiPlus />}
               variant="darkBrand"
               color="white"
@@ -743,6 +742,7 @@ import Select from 'components/select/Select';
               borderRadius="10px"
               px="15px"
               py="5px"
+              onClick={onBulkOpen}
             >
               {tr('Tạo cho tất cả căn hộ', 'Bills for All Apartments')}
             </Button>
@@ -916,6 +916,7 @@ import Select from 'components/select/Select';
           onSubmit={handleSubmit}
           error={error}
         />
+        <BulkBillModal isOpen={isBulkOpen} onClose={onBulkClose} onCreated={refreshData} />
         <UserListModal
           isOpen={isUserListOpen}
           onClose={() => setUserListOpen(false)}

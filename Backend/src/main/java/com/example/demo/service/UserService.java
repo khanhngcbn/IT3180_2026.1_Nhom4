@@ -33,6 +33,9 @@ public class UserService {
     private ApartmentService apartmentService;
 
     @Autowired
+    private ResidentService residentService;
+
+    @Autowired
     private NotificationService notificationService;
 
     @Autowired
@@ -168,19 +171,11 @@ public class UserService {
     }
 
 
-    public boolean deleteUser(Long id) {
-        Optional<User> userOptional = userRepository.findById(id);
-        if (userOptional.isPresent()) {
-            User user = userOptional.get();
-            Resident resident = residentRepository.findById(user.getResidentId()).orElse(null);
-            if (resident == null) {
-                return false;
-            }
-            apartmentService.deleteResident(resident);
-            userRepository.delete(user);
-            return true;
-        }
-        return false;
+    /** Xóa tài khoản cùng hồ sơ cư dân; lỗi giữa chừng thì không xóa gì. */
+    @Transactional
+    public void deleteUser(User user) {
+        userRepository.delete(user);
+        residentRepository.findById(user.getResidentId()).ifPresent(residentService::deleteResident);
     }
 
     public String changePassword(Long userId, String oldPassword, String newPassword) {

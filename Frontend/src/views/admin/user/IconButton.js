@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MdDelete, MdCheckCircle, MdEdit, MdVisibility } from 'react-icons/md';
+import { MdDelete, MdEdit, MdVisibility } from 'react-icons/md';
 import { Icon, IconButton, Spinner, Flex, Text } from '@chakra-ui/react';
 import { createColumnHelper } from '@tanstack/react-table';
 import { useToast } from '@chakra-ui/react';
@@ -17,9 +17,9 @@ const ActionsHeader = () => {
   );
 };
 
-const ActionsCell = ({ row, setData, toast, handleEdit, handleView, tableData }) => {
+const ActionsCell = ({ row, onDeleted, toast, handleEdit, handleView, tableData }) => {
   const { tr } = useLanguage();
-  const [status, setStatus] = useState('idle'); // "idle" | "loading" | "success"
+  const [isDeleting, setIsDeleting] = useState(false);
   const isAdmin = row.name === 'admin';
 
   const handleDelete = async () => {
@@ -35,14 +35,14 @@ const ActionsCell = ({ row, setData, toast, handleEdit, handleView, tableData })
     }
 
     try {
-      setStatus('loading'); // Hiện icon loading
       const token = localStorage.getItem('token');
       if (!token) {
         console.log('Authentication failed: No token found!');
         return;
       }
 
-      await fetch(`${API_BASE_URL}/api/admin/users/delete/${row.id}`, {
+      setIsDeleting(true);
+      const response = await fetch(`${API_BASE_URL}/api/admin/users/delete/${row.id}`, {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${token}`,
@@ -50,27 +50,35 @@ const ActionsCell = ({ row, setData, toast, handleEdit, handleView, tableData })
         },
       });
 
-      setStatus('success'); // Chuyển icon thành check-circle
+      if (!response.ok) {
+        throw Object.assign(new Error(`HTTP ${response.status}`), { status: response.status });
+      }
 
-      setTimeout(() => {
-        setData((prevData) => prevData.filter((user) => user.id !== row.id));
-      }, 1000); // 1s sau mới xóa hàng
+      onDeleted([row.id]);
 
       toast({
         title: tr('Đã xóa người dùng', 'User deleted'),
         description: tr(`Người dùng có ID: ${row.id} đã được xóa thành công.`, `User with ID: ${row.id} has been deleted successfully.`),
         status: 'success',
-        duration: 500,
+        duration: 2000,
         isClosable: true,
       });
     } catch (error) {
       console.error('Error deleting user:', error);
-      setStatus('idle'); // Trả lại icon Delete nếu lỗi
+      setIsDeleting(false);
+      const reasons = {
+        403: tr('Bạn không có quyền xóa tài khoản này.', 'You are not allowed to delete this account.'),
+        409: tr(
+          'Cư dân này đã gửi phản ánh nên không xóa được. Hãy vô hiệu hóa tài khoản.',
+          'This resident has sent complaints, so the account cannot be deleted. Deactivate it instead.'
+        ),
+      };
       toast({
         title: tr('Xóa thất bại!', 'Deletion failed!'),
-        description: tr('Đã xảy ra lỗi khi xóa người dùng.', 'An error occurred while deleting the user.'),
+        description: reasons[error.status]
+          || tr('Đã xảy ra lỗi khi xóa người dùng.', 'An error occurred while deleting the user.'),
         status: 'error',
-        duration: 2000,
+        duration: 4000,
         isClosable: true,
       });
     }
@@ -96,10 +104,8 @@ const ActionsCell = ({ row, setData, toast, handleEdit, handleView, tableData })
       <IconButton
         aria-label={tr('Xóa người dùng', 'Delete User')}
         icon={
-          status === 'loading' ? (
+          isDeleting ? (
             <Spinner size="sm" color="red.500" />
-          ) : status === 'success' ? (
-            <Icon as={MdCheckCircle} w="24px" h="24px" color="green.500" />
           ) : (
             <Icon as={MdDelete} w="24px" h="24px" color="red.500" />
           )
@@ -107,13 +113,13 @@ const ActionsCell = ({ row, setData, toast, handleEdit, handleView, tableData })
         size="sm"
         variant="ghost"
         onClick={handleDelete}
-        isDisabled={isAdmin || status === 'loading'}
+        isDisabled={isAdmin || isDeleting}
       />
     </Flex>
   );
 };
 
-const columnsIcon = ({ setData, toast, handleEdit, handleView, tableData }) => {
+const columnsIcon = ({ onDeleted, toast, handleEdit, handleView, tableData }) => {
   return [
     columnHelper.display({
       id: 'actions',
@@ -121,7 +127,7 @@ const columnsIcon = ({ setData, toast, handleEdit, handleView, tableData }) => {
       cell: (info) => (
         <ActionsCell
           row={info.row.original}
-          setData={setData}
+          onDeleted={onDeleted}
           toast={toast}
           handleEdit={handleEdit}
           handleView={handleView}

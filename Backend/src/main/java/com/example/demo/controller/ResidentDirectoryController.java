@@ -1,17 +1,14 @@
 package com.example.demo.controller;
 
 import com.example.demo.util.ResidentProfile;
-import com.example.demo.entity.ManualNotification;
 import com.example.demo.entity.Resident;
 import com.example.demo.entity.User;
 import com.example.demo.enums.ResidentStatus;
 import com.example.demo.repository.ApartmentRepository;
-import com.example.demo.repository.ComplaintRepository;
-import com.example.demo.repository.ManualNotificationRepository;
-import com.example.demo.repository.NotificationRepository;
 import com.example.demo.repository.ResidentRepository;
 import com.example.demo.repository.UserRepository;
 import com.example.demo.service.ApartmentService;
+import com.example.demo.service.ResidentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -41,9 +38,7 @@ public class ResidentDirectoryController {
     @Autowired private ApartmentRepository apartmentRepository;
     @Autowired private ApartmentService apartmentService;
     @Autowired private UserRepository userRepository;
-    @Autowired private ComplaintRepository complaintRepository;
-    @Autowired private NotificationRepository notificationRepository;
-    @Autowired private ManualNotificationRepository manualNotificationRepository;
+    @Autowired private ResidentService residentService;
 
     /** Dữ liệu gửi lên khi thêm/sửa cư dân. */
     public record ResidentForm(String fullName, String dateOfBirth, String gender,
@@ -111,20 +106,10 @@ public class ResidentDirectoryController {
         if (userRepository.findByResidentId(id) != null) {
             return conflict("Cư dân này đang có tài khoản đăng nhập, hãy xóa ở trang Quản lý tài khoản");
         }
-        if (!complaintRepository.findByResident_IdOrderByCreatedAtDesc(id).isEmpty()) {
+        if (residentService.hasComplaints(id)) {
             return conflict("Cư dân này đã gửi phản ánh nên không xóa được; hãy đổi trạng thái cư trú thay vì xóa");
         }
-        notificationRepository.deleteAll(notificationRepository.findByResidentOrderByCreatedAtDesc(resident));
-        for (ManualNotification n : manualNotificationRepository.findAll()) {
-            if (n.getResidents() != null && n.getResidents().removeIf(r -> id.equals(r.getId()))) {
-                manualNotificationRepository.save(n);
-            }
-        }
-        if (resident.getApartmentNumbers() != null && !resident.getApartmentNumbers().isEmpty()) {
-            resident.setApartmentNumbers(new HashSet<>(resident.getApartmentNumbers()));
-            apartmentService.deleteResident(new HashSet<>(resident.getApartmentNumbers()), resident);
-        }
-        residentRepository.delete(resident);
+        residentService.deleteResident(resident);
         return ResponseEntity.ok(Map.of("message", "Đã xóa cư dân " + resident.getFullName()));
     }
 
