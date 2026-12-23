@@ -4,15 +4,15 @@ title Tạo khoản thu cho tất cả căn hộ
 
 |Ban quản lý|
 start
-:Mở màn hình tạo khoản thu tất cả căn;
-:Chọn phí dịch vụ, phí quản lý, phí khác, tháng thu và hạn đóng;
+:Mở hộp thoại tạo khoản thu cho tất cả căn hộ;
+:Chọn một loại phí (dịch vụ, quản lý hoặc khác),\nnhập tháng thu hoặc mô tả, số tiền và hạn đóng;
 |Hệ thống BlueMoon|
 :Lấy căn hộ đang có người ở, diện tích và đơn giá;
-:Tính phí dịch vụ, phí quản lý theo diện tích × đơn giá,\nphí khác cùng một số tiền;
+:Tính phí dịch vụ hoặc phí quản lý theo diện tích × đơn giá,\nphí khác cùng một số tiền;
 :Bỏ qua căn đã có khoản thu này hoặc chưa có diện tích;
 |Ban quản lý|
-:Xem trước số tiền từng căn;
-:Bấm tạo khoản thu;
+:Xem trước số khoản, tổng tiền và căn bị bỏ qua;
+:Bấm Lưu;
 |Hệ thống BlueMoon|
 if (Dữ liệu hợp lệ và còn khoản cần tạo?) then (không)
   |Ban quản lý|

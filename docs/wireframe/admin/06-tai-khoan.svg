@@ -28,13 +28,11 @@
 <rect x="24" y="475" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
 <text x="50" y="488" font-size="13" fill="#222" text-anchor="start">Quản lý đơn giá phí</text>
 <rect x="24" y="517" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
-<text x="50" y="530" font-size="13" fill="#222" text-anchor="start">Tạo khoản thu tất cả căn</text>
+<text x="50" y="530" font-size="13" fill="#222" text-anchor="start">Tạo khoản thu điện nước</text>
 <rect x="24" y="559" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
-<text x="50" y="572" font-size="13" fill="#222" text-anchor="start">Tạo khoản thu điện nước</text>
+<text x="50" y="572" font-size="13" fill="#222" text-anchor="start">Dịch vụ thông báo</text>
 <rect x="24" y="601" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
-<text x="50" y="614" font-size="13" fill="#222" text-anchor="start">Dịch vụ thông báo</text>
-<rect x="24" y="643" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
-<text x="50" y="656" font-size="13" fill="#222" text-anchor="start">Quản lý bãi đỗ xe</text>
+<text x="50" y="614" font-size="13" fill="#222" text-anchor="start">Quản lý bãi đỗ xe</text>
 <rect x="262" y="18" width="996" height="50" rx="10" fill="#fff" stroke="#999" stroke-width="1"/>
 <text x="282" y="49" font-size="18" fill="#222" text-anchor="start" font-weight="700">Quản lý tài khoản</text>
 <rect x="1086" y="29" width="46" height="28" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>

@@ -62,20 +62,20 @@ Các điểm dưới đây đã được cập nhật vào tài liệu W02 và Q
 
 ## 6. Bổ sung sau Sprint 2 (23/12/2026): tạo khoản thu cho tất cả căn hộ
 
-Phần này mở rộng US06 và US05, không nằm trong 62 test case của bộ tài liệu Sprint 1. Ban quản lý chọn phí dịch vụ, phí quản lý, phí khác rồi tạo một lần ở trang **Tạo khoản thu tất cả căn** (`/admin/bulk-bills`).
+Phần này mở rộng US06 và US05, không nằm trong 62 test case của bộ tài liệu Sprint 1. Ở trang **Quản lý khoản thu**, Ban quản lý bấm **Tạo cho tất cả căn hộ**, chọn một trong ba loại phí (phí dịch vụ, phí quản lý, phí khác) rồi lưu một lần cho mọi căn.
 
 **Quy tắc**
 
 - Phí dịch vụ, phí quản lý = diện tích × đơn giá, làm tròn tới đồng. Đơn giá phí quản lý sửa được ở trang đơn giá, mặc định 7.000 đ/m².
-- Phí khác có tên và một số tiền, giống nhau ở mọi căn.
-- Mặc định tạo cho căn hộ đang có người ở; có ô chọn để tính cả căn trống.
+- Mỗi lần tạo chọn một loại phí. Phí khác có mô tả và một số tiền, giống nhau ở mọi căn.
+- Mặc định tạo cho căn hộ đang có người ở; có thể chọn tính cả căn trống.
 - Mỗi căn chỉ có một phí dịch vụ và một phí quản lý mỗi tháng, tính cả khoản tự sinh khi cư dân đầu tiên vào ở. Phí khác cùng tên không tạo lại trong cùng tháng.
 
 **Kịch bản và kết quả** (`BulkBillApiTest`)
 
 | Kịch bản | Kết quả mong đợi | Kết quả |
 |---|---|:---:|
-| Tạo cả ba loại phí trong một lần | Mỗi căn đang có người ở nhận đủ 3 khoản đúng số tiền, có mã QR; mỗi cư dân nhận 3 thông báo | Đạt |
+| Gửi cả ba loại phí trong một yêu cầu API | Mỗi căn đang có người ở nhận đủ 3 khoản đúng số tiền, có mã QR; mỗi cư dân nhận 3 thông báo | Đạt |
 | Xem trước rồi tạo | Xem trước không lưu gì; danh sách tạo ra giống bản xem trước | Đạt |
 | Tạo lại trong cùng tháng, rồi tạo cho tháng sau | Lần hai trả 409, không tạo trùng; tháng sau tạo được | Đạt |
 | Căn đã có phí dịch vụ tự sinh trong tháng | Bỏ qua khoản đó, vẫn tạo phí quản lý | Đạt |
@@ -86,4 +86,16 @@ Phần này mở rộng US06 và US05, không nằm trong 62 test case của b�
 | Chưa đăng nhập | Bị từ chối, không tạo khoản nào | Đạt |
 | Tên phí dài, số tiền 12.000.000 đ | Mã QR đúng số tiền, đường dẫn không quá 255 ký tự | Đạt |
 
-Đã thử trên trình duyệt với tài khoản `ketoan` (bản chạy trên máy, dữ liệu mẫu): 17 căn hộ, tạo 45 khoản, bỏ qua 6 khoản đã có; cư dân `cudan02` thấy khoản mới và thông báo.
+Đã thử trên trình duyệt với tài khoản `ketoan` (bản chạy trên máy, dữ liệu mẫu): tạo phí khác một lần cho 17 căn hộ; phí dịch vụ bỏ qua 3 căn đã có khoản trong tháng và nêu rõ số khoản thu; cư dân `cudan02` thấy khoản mới và thông báo.
+
+## 7. Bổ sung sau Sprint 2 (24/12/2026): xóa tài khoản
+
+Hai lỗi đã sửa: bảng tài khoản phải tải lại trang mới mất dòng vừa xóa; tài khoản từng nhận thông báo thì máy chủ báo lỗi 500 khi hồ sơ cư dân chưa xóa được.
+
+**Kịch bản và kết quả** (`AccountDeletionApiTest`)
+
+| Kịch bản | Kết quả mong đợi | Kết quả |
+|---|---|:---:|
+| Xóa tài khoản đã nhận thông báo | Xóa cả tài khoản, hồ sơ, thông báo và gỡ khỏi căn hộ | Đạt |
+| Xóa tài khoản đã gửi phản ánh | Trả 409 kèm lý do, giữ nguyên tài khoản; dùng vô hiệu hóa thay thế | Đạt |
+| Xóa hàng loạt có tài khoản không xóa được | Xóa các tài khoản còn lại, trả về danh sách bị bỏ qua | Đạt |
