@@ -38,7 +38,8 @@ import Select from 'components/select/Select';
 import api from 'services/apiConfig';
 import { MdAdd, MdSave, MdRefresh, MdSearch, MdWaterDrop, MdElectricBolt, MdFilterAlt, MdCalculate } from 'react-icons/md';
 import { useLanguage } from 'contexts/LanguageContext';
-import { todayVn } from 'utils/vnFormat';
+import { formatDate, todayVn } from 'utils/vnFormat';
+import { monthLabel, previousMonth, shortResult, utilityBillResult } from 'utils/utilityBills';
 import { apartmentTypeLabel } from 'utils/billType';
 
 const UtilityBillsCreation = () => {
@@ -66,7 +67,12 @@ const UtilityBillsCreation = () => {
     apartmentNumber: '',
     residentName: '',
   });
-  const [success, setSuccess] = useState(false);
+  // Kết quả lần tạo gần nhất: { status, title, summary, reasons }
+  const [result, setResult] = useState(null);
+  // Tăng sau mỗi lần tạo xong để các ô nhập chỉ số được làm trống theo dữ liệu
+  const [formVersion, setFormVersion] = useState(0);
+  // Điện nước dùng xong mới thu: khoản lập tháng này là tiền của tháng trước
+  const [usagePeriod, setUsagePeriod] = useState(previousMonth(todayVn()));
   const [filteredApartments, setFilteredApartments] = useState([]);
   const [showFilters, setShowFilters] = useState(false);
   const [totals, setTotals] = useState({
@@ -97,7 +103,8 @@ const UtilityBillsCreation = () => {
       const utilityDataResponse = await api.get('/utility-bills');
       
       if (utilityDataResponse.data) {
-        const { apartments: apartmentsData, waterFeePerM3, electricityFeePerKWh, defaultDueDate } = utilityDataResponse.data;
+        const { apartments: apartmentsData, waterFeePerM3, electricityFeePerKWh, defaultDueDate, usagePeriod: period } = utilityDataResponse.data;
+        if (period) setUsagePeriod(period);
         
         setApartments(apartmentsData || []);
         setUtilityRates({
@@ -316,6 +323,20 @@ const UtilityBillsCreation = () => {
       });
       return false;
     }
+
+    if (formData.dueDate < todayVn()) {
+      toast({
+        title: tr('Lỗi', 'Error'),
+        description: tr(
+          `Hạn thanh toán không được trước ngày hôm nay (${formatDate(todayVn())})`,
+          `The due date cannot be before today (${formatDate(todayVn())})`
+        ),
+        status: 'error',
+        duration: 5000,
+        isClosable: true,
+      });
+      return false;
+    }
     
     // Check if at least one reading exists
     let hasAtLeastOneReading = false;
@@ -345,6 +366,7 @@ const UtilityBillsCreation = () => {
     if (!validateForm()) return;
     
     setIsSubmitting(true);
+    setResult(null);
     try {
       // Create payload for batch utility bill creation
       const payload = {
@@ -352,14 +374,15 @@ const UtilityBillsCreation = () => {
         dueDate: formData.dueDate
       };
       
-      await api.post('/utility-bills/generate', payload);
+      const response = await api.post('/utility-bills/generate', payload);
+      const outcome = utilityBillResult(response.data, tr);
       
       // Show success message
       toast({
-        title: tr('Thành công', 'Success'),
-        description: tr('Tạo khoản thu điện nước thành công', 'Utility bills created successfully'),
-        status: 'success',
-        duration: 3000,
+        title: outcome.title,
+        description: shortResult(outcome),
+        status: outcome.status,
+        duration: outcome.reasons.length ? 8000 : 5000,
         isClosable: true,
       });
       
@@ -368,26 +391,25 @@ const UtilityBillsCreation = () => {
         dueDate: '',
         readings: {}
       });
-      setSuccess(true);
-      
-      // Hide success message after 5 seconds
-      setTimeout(() => {
-        setSuccess(false);
-      }, 5000);
+      setFormVersion((version) => version + 1);
+      setResult(outcome);
     } catch (error) {
+      const data = error.response?.data;
+      const outcome = data?.skipped?.length ? utilityBillResult(data, tr) : null;
+      if (outcome) setResult(outcome);
       toast({
-        title: tr('Lỗi', 'Error'),
-        description: error.response?.data?.message || tr('Không thể tạo khoản thu điện nước', 'Failed to create utility bills'),
+        title: outcome?.title || tr('Lỗi', 'Error'),
+        description: outcome
+          ? shortResult(outcome)
+          : data?.message || tr('Không thể tạo khoản thu điện nước', 'Failed to create utility bills'),
         status: 'error',
-        duration: 3000,
+        duration: 8000,
         isClosable: true,
       });
     } finally {
       setIsSubmitting(false);
     }
   };
-
-  const getCurrentMonth = () => todayVn().slice(0, 7);
 
   const formatCurrency = (amount) => {
     return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
@@ -412,11 +434,18 @@ const UtilityBillsCreation = () => {
         </Text>
       </Flex>
       
-      {success && (
-        <Alert status='success' mb={4}>
+      {result && (
+        <Alert status={result.status} mb={4} alignItems='flex-start'>
           <AlertIcon />
-          <AlertTitle mr={2}>{tr('Thành công!', 'Success!')}</AlertTitle>
-          <AlertDescription>{tr('Các khoản thu điện nước đã được tạo thành công.', 'Utility bills have been created successfully.')}</AlertDescription>
+          <Box>
+            <AlertTitle>{result.title}</AlertTitle>
+            <AlertDescription>
+              <Text>{result.summary}</Text>
+              {result.reasons.map((reason) => (
+                <Text key={reason}>- {reason}</Text>
+              ))}
+            </AlertDescription>
+          </Box>
         </Alert>
       )}
       
@@ -433,16 +462,16 @@ const UtilityBillsCreation = () => {
               <Input
                 type='date'
                 name="dueDate"
+                min={todayVn()}
                 value={formData.dueDate}
                 onChange={handleInputChange}
               />
             </FormControl>
             
             <FormControl>
-              <FormLabel>{tr('Kỳ thanh toán', 'Period')}</FormLabel>
+              <FormLabel>{tr('Tháng sử dụng', 'Usage month')}</FormLabel>
               <Input
-                type='month'
-                defaultValue={getCurrentMonth()}
+                value={monthLabel(usagePeriod)}
                 readOnly
               />
             </FormControl>
@@ -627,7 +656,7 @@ const UtilityBillsCreation = () => {
                         const totalAmount = waterAmount + electricityAmount;
                         
                         return (
-                          <Tr key={apartment.id}>
+                          <Tr key={`${apartment.id}-${formVersion}`}>
                             <Td>
                               <Checkbox
                                 isChecked={selectedApartments.includes(apartment.apartmentNumber)}

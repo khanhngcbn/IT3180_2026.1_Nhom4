@@ -13,7 +13,11 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.YearMonth;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 @RestController
 @RequestMapping("/api/utility-bills")
@@ -52,6 +56,7 @@ public class UtilityBillBatchController {
         response.put("electricityFeePerKWh", feeUnit.getElectricityFeePerKWh());
         response.put("currentMonth", now.getMonthValue());
         response.put("currentYear", now.getYear());
+        response.put("usagePeriod", usagePeriod(now).toString());
         response.put("defaultDueDate", now.plusDays(5));
 
         return ResponseEntity.ok(response);
@@ -63,7 +68,15 @@ public class UtilityBillBatchController {
         try {
             @SuppressWarnings("unchecked")
             Map<String, String> formData = (Map<String, String>) requestData.get("formData");
-            LocalDate dueDate = LocalDate.parse((String) requestData.get("dueDate"));
+            LocalDate today = LocalDate.now();
+            String rawDueDate = (String) requestData.get("dueDate");
+            if (rawDueDate == null || rawDueDate.isBlank()) {
+                return rejected("Vui lòng chọn hạn thanh toán, chưa tạo khoản thu nào");
+            }
+            LocalDate dueDate = LocalDate.parse(rawDueDate);
+            if (dueDate.isBefore(today)) {
+                return rejected("Hạn thanh toán không được trước ngày hôm nay (" + today.format(DAY) + "), chưa tạo khoản thu nào");
+            }
 
             ApartmentFeeUnit feeUnit = feeUnitService.getFeeUnit();
             
@@ -73,10 +86,14 @@ public class UtilityBillBatchController {
             // Kiểm tra toàn bộ số liệu trước: có ô sai thì không tạo khoản nào
             List<String> errors = new ArrayList<>();
             Map<String, double[]> usage = new java.util.TreeMap<>();
+            Set<String> apartmentNumbers = new TreeSet<>();
             for (String key : formData.keySet()) {
-                if (!key.startsWith("electricity_")) continue;
-                String apartmentNumber = key.substring("electricity_".length());
-                Double electricity = parseUsage(formData.get(key), apartmentNumber, "điện", errors);
+                // Căn chỉ nhập điện hoặc chỉ nhập nước vẫn phải được xử lý
+                if (key.startsWith("electricity_")) apartmentNumbers.add(key.substring("electricity_".length()));
+                if (key.startsWith("water_")) apartmentNumbers.add(key.substring("water_".length()));
+            }
+            for (String apartmentNumber : apartmentNumbers) {
+                Double electricity = parseUsage(formData.get("electricity_" + apartmentNumber), apartmentNumber, "điện", errors);
                 Double water = parseUsage(formData.get("water_" + apartmentNumber), apartmentNumber, "nước", errors);
                 if (electricity != null && water != null) {
                     usage.put(apartmentNumber, new double[]{electricity, water});
@@ -89,19 +106,32 @@ public class UtilityBillBatchController {
                         "errors", errors));
             }
 
-            LocalDate today = LocalDate.now();
+            YearMonth period = usagePeriod(today);
             List<Bill> existing = billService.getAllBills();
             List<Bill> newBills = new ArrayList<>();
-            List<String> skipped = new ArrayList<>();
+            List<Map<String, Object>> skipped = new ArrayList<>();
 
             for (Map.Entry<String, double[]> entry : usage.entrySet()) {
                 String apartmentNumber = entry.getKey();
                 double electricity = entry.getValue()[0];
                 double water = entry.getValue()[1];
                 addUtilityBill(newBills, skipped, existing, apartmentNumber, BillType.ELECTRICITY, electricity,
-                        electricityFeePerKWh, "Tiền điện", "kWh", today, dueDate);
+                        electricityFeePerKWh, "Tiền điện", "kWh", period, dueDate);
                 addUtilityBill(newBills, skipped, existing, apartmentNumber, BillType.WATER, water,
-                        waterFeePerM3, "Tiền nước", "m³", today, dueDate);
+                        waterFeePerM3, "Tiền nước", "m³", period, dueDate);
+            }
+
+            // Không có khoản nào được tạo thì phải báo lỗi kèm lý do, không báo thành công
+            if (newBills.isEmpty()) {
+                Map<String, Object> body = new HashMap<>();
+                body.put("status", "error");
+                body.put("message", skipped.isEmpty()
+                        ? "Chưa nhập lượng điện, nước cho căn hộ nào, chưa tạo khoản thu nào"
+                        : "Không tạo được khoản thu nào: " + describe(skipped));
+                body.put("skipped", skipped);
+                body.put("usagePeriod", period.toString());
+                body.put("billsCount", 0);
+                return ResponseEntity.status(skipped.isEmpty() ? HttpStatus.BAD_REQUEST : HttpStatus.CONFLICT).body(body);
             }
 
             newBills = billService.saveAll(newBills);
@@ -129,11 +159,12 @@ public class UtilityBillBatchController {
             }
             
             Map<String, Object> response = new HashMap<>();
-            response.put("message", skipped.isEmpty()
-                    ? String.format("Đã tạo %d khoản thu điện nước và gửi thông báo cho cư dân!", newBills.size())
-                    : String.format("Đã tạo %d khoản thu điện nước. Bỏ qua %d khoản đã tạo trong tháng này: %s",
-                            newBills.size(), skipped.size(), String.join(", ", skipped)));
+            String created = String.format("Đã tạo %d khoản thu điện nước tháng %d/%d và gửi thông báo cho cư dân",
+                    newBills.size(), period.getMonthValue(), period.getYear());
+            response.put("message", skipped.isEmpty() ? created
+                    : created + ". Không tạo " + skipped.size() + " khoản: " + describe(skipped));
             response.put("skipped", skipped);
+            response.put("usagePeriod", period.toString());
             response.put("status", "success");
             response.put("billsCount", newBills.size());
             response.put("bills", newBills);
@@ -146,6 +177,34 @@ public class UtilityBillBatchController {
             error.put("status", "error");
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
         }
+    }
+
+    private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+    /** "tháng 11/2026", "tháng 11 2026", "tháng 11" trong mô tả khoản thu. */
+    private static final Pattern LABELLED_MONTH = Pattern.compile(
+            "tháng\\s*(0?[1-9]|1[0-2])(?!\\d)(?:\\s*[/\\-. ]\\s*(\\d{4}))?",
+            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+
+    private static ResponseEntity<Map<String, Object>> rejected(String message) {
+        return ResponseEntity.badRequest().body(Map.of("status", "error", "message", message));
+    }
+
+    /** Điện nước dùng xong mới thu: khoản lập trong tháng N+1 là tiền của tháng N. */
+    static YearMonth usagePeriod(LocalDate billingDay) {
+        return YearMonth.from(billingDay).minusMonths(1);
+    }
+
+    /** Lý do từng khoản không được tạo, dùng trong thông báo trả về. */
+    static String describe(List<Map<String, Object>> skipped) {
+        List<String> parts = new ArrayList<>();
+        for (Map<String, Object> item : skipped) {
+            String kind = item.get("billType") == BillType.ELECTRICITY ? "tiền điện" : "tiền nước";
+            parts.add("NO_PRICE".equals(item.get("reason"))
+                    ? "căn " + item.get("apartmentNumber") + " có " + kind + " bằng 0đ, kiểm tra lại đơn giá"
+                    : "căn " + item.get("apartmentNumber") + " đã có " + kind + " của tháng này (" + item.get("existingBill") + ")");
+        }
+        return String.join("; ", parts);
     }
 
     /** Đọc lượng tiêu thụ: để trống = 0; số âm hoặc không phải số thì ghi lỗi. */
@@ -170,21 +229,35 @@ public class UtilityBillBatchController {
         return d.substring(0, 1).toLowerCase() + d.substring(1);
     }
 
-    /** Khoản điện/nước của căn hộ đã được tạo trong cùng tháng chưa (chống tạo trùng khi bấm lại). */
-    static boolean alreadyBilled(List<Bill> existing, String apartmentNumber, BillType type, LocalDate month) {
-        for (Bill b : existing) {
-            if (b.getBillType() != type || !apartmentNumber.equals(b.getApartmentNumber())) continue;
-            LocalDateTime created = b.getCreatedAt();
-            if (created != null && created.getYear() == month.getYear() && created.getMonthValue() == month.getMonthValue()) {
-                return true;
+    /**
+     * Tháng sử dụng của một khoản điện/nước đã có. Lấy theo tháng ghi trong mô tả; không ghi thì là tháng
+     * liền trước tháng lập. Khoản cũ ghi đúng tháng lập (cách ghi trước đây) cũng là tiền của tháng liền trước.
+     */
+    static YearMonth usagePeriodOf(Bill bill) {
+        YearMonth created = bill.getCreatedAt() == null ? null : YearMonth.from(bill.getCreatedAt());
+        Matcher m = LABELLED_MONTH.matcher(bill.getDescription() == null ? "" : bill.getDescription());
+        if (m.find()) {
+            int month = Integer.parseInt(m.group(1));
+            YearMonth labelled = null;
+            if (m.group(2) != null) {
+                labelled = YearMonth.of(Integer.parseInt(m.group(2)), month);
+            } else if (created != null) {
+                labelled = YearMonth.of(month > created.getMonthValue() ? created.getYear() - 1 : created.getYear(), month);
             }
-            String d = b.getDescription() == null ? "" : b.getDescription();
-            if (d.contains("tháng " + month.getMonthValue() + "/" + month.getYear())
-                    || d.contains("tháng " + month.getMonthValue() + " " + month.getYear())) {
-                return true;
+            if (labelled != null && !labelled.equals(created)) return labelled;
+        }
+        return created == null ? null : created.minusMonths(1);
+    }
+
+    /** Khoản điện/nước mà căn hộ đã có cho tháng sử dụng này (mỗi căn chỉ có 1 khoản mỗi loại), chưa có thì trả null. */
+    static Bill findBilled(List<Bill> existing, String apartmentNumber, BillType type, YearMonth period) {
+        for (Bill b : existing) {
+            if (b.getBillType() == type && apartmentNumber.equals(b.getApartmentNumber())
+                    && period.equals(usagePeriodOf(b))) {
+                return b;
             }
         }
-        return false;
+        return null;
     }
 
     /** Số tiền làm tròn tới đồng. */
@@ -192,13 +265,23 @@ public class UtilityBillBatchController {
         return Math.round(usage * (unitPrice == null ? 0 : unitPrice));
     }
 
-    private void addUtilityBill(List<Bill> newBills, List<String> skipped, List<Bill> existing, String apartmentNumber,
+    private void addUtilityBill(List<Bill> newBills, List<Map<String, Object>> skipped, List<Bill> existing, String apartmentNumber,
                                 BillType type, double usage, Long unitPrice, String label, String unit,
-                                LocalDate today, LocalDate dueDate) {
-        // Không dùng, hoặc đơn giá đang là 0: không tạo khoản thu 0đ
-        if (usage <= 0 || roundVnd(usage, unitPrice) <= 0) return;
-        if (alreadyBilled(existing, apartmentNumber, type, today)) {
-            skipped.add(label.toLowerCase() + " căn " + apartmentNumber);
+                                YearMonth period, LocalDate dueDate) {
+        if (usage <= 0) return;
+        Bill billed = findBilled(existing, apartmentNumber, type, period);
+        boolean noPrice = roundVnd(usage, unitPrice) <= 0;
+        if (billed != null || noPrice) {
+            Map<String, Object> item = new LinkedHashMap<>();
+            item.put("apartmentNumber", apartmentNumber);
+            item.put("billType", type);
+            item.put("reason", billed != null ? "ALREADY_BILLED" : "NO_PRICE");
+            if (billed != null) {
+                item.put("existingBill", "khoản thu số " + billed.getId() + ": " + billed.getDescription());
+                item.put("existingBillId", billed.getId());
+                item.put("existingDescription", billed.getDescription());
+            }
+            skipped.add(item);
             return;
         }
         Bill bill = new Bill();
@@ -210,7 +293,7 @@ public class UtilityBillBatchController {
         String amountText = usage == Math.rint(usage) ? String.valueOf((long) usage)
                 : String.format(com.example.demo.util.VnFormat.VN, "%.2f", usage);
         bill.setDescription(String.format("%s tháng %d/%d căn %s (%s %s)", label,
-                today.getMonthValue(), today.getYear(), apartmentNumber, amountText, unit));
+                period.getMonthValue(), period.getYear(), apartmentNumber, amountText, unit));
         bill.setCreatedAt(LocalDateTime.now());
         newBills.add(bill);
     }

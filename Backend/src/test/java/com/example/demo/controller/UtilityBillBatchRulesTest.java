@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,19 +26,48 @@ class UtilityBillBatchRulesTest {
         assertThat(errors.get(0)).contains("0601").contains("âm");
     }
 
-    @Test
-    void sameApartmentTypeAndMonthIsADuplicate() {
-        Bill old = new Bill();
-        old.setApartmentNumber("0601");
-        old.setBillType(BillType.ELECTRICITY);
-        old.setCreatedAt(LocalDateTime.of(2026, 12, 5, 9, 0));
-        List<Bill> existing = List.of(old);
-        LocalDate dec = LocalDate.of(2026, 12, 23);
+    private static Bill electricity(String apartment, LocalDateTime createdAt, String description) {
+        Bill bill = new Bill();
+        bill.setApartmentNumber(apartment);
+        bill.setBillType(BillType.ELECTRICITY);
+        bill.setCreatedAt(createdAt);
+        bill.setDescription(description);
+        return bill;
+    }
 
-        assertThat(UtilityBillBatchController.alreadyBilled(existing, "0601", BillType.ELECTRICITY, dec)).isTrue();
-        assertThat(UtilityBillBatchController.alreadyBilled(existing, "0601", BillType.WATER, dec)).isFalse();
-        assertThat(UtilityBillBatchController.alreadyBilled(existing, "0603", BillType.ELECTRICITY, dec)).isFalse();
-        assertThat(UtilityBillBatchController.alreadyBilled(existing, "0601", BillType.ELECTRICITY, LocalDate.of(2027, 1, 2))).isFalse();
+    private static final YearMonth OCT = YearMonth.of(2026, 10);
+    private static final YearMonth NOV = YearMonth.of(2026, 11);
+    private static final YearMonth DEC = YearMonth.of(2026, 12);
+    private static final LocalDateTime IN_DEC = LocalDateTime.of(2026, 12, 5, 9, 0);
+
+    @Test
+    void billsMadeThisMonthAreForThePreviousMonth() {
+        assertThat(UtilityBillBatchController.usagePeriod(LocalDate.of(2026, 12, 24))).isEqualTo(NOV);
+        assertThat(UtilityBillBatchController.usagePeriod(LocalDate.of(2027, 1, 1))).isEqualTo(DEC);
+    }
+
+    @Test
+    void usageMonthOfAnExistingBill() {
+        // Mô tả ghi tháng sử dụng
+        assertThat(UtilityBillBatchController.usagePeriodOf(electricity("0601", IN_DEC, "Tiền điện tháng 11/2026 căn 0601"))).isEqualTo(NOV);
+        assertThat(UtilityBillBatchController.usagePeriodOf(electricity("0601", IN_DEC, "Tiền điện tháng 10"))).isEqualTo(OCT);
+        assertThat(UtilityBillBatchController.usagePeriodOf(
+                electricity("0601", LocalDateTime.of(2027, 1, 5, 9, 0), "Tiền điện tháng 12"))).isEqualTo(DEC);
+        // Không ghi tháng, hoặc khoản cũ ghi theo tháng lập: là tiền của tháng liền trước
+        assertThat(UtilityBillBatchController.usagePeriodOf(electricity("0601", IN_DEC, "Tiền điện"))).isEqualTo(NOV);
+        assertThat(UtilityBillBatchController.usagePeriodOf(electricity("0601", IN_DEC, null))).isEqualTo(NOV);
+        assertThat(UtilityBillBatchController.usagePeriodOf(electricity("0601", IN_DEC, "Tiền điện tháng 12/2026 căn 0601"))).isEqualTo(NOV);
+    }
+
+    @Test
+    void sameApartmentTypeAndUsageMonthIsADuplicate() {
+        Bill november = electricity("0601", IN_DEC, "Tiền điện tháng 11/2026 căn 0601 (120 kWh)");
+        List<Bill> existing = List.of(november);
+
+        assertThat(UtilityBillBatchController.findBilled(existing, "0601", BillType.ELECTRICITY, NOV)).isSameAs(november);
+        assertThat(UtilityBillBatchController.findBilled(existing, "0601", BillType.WATER, NOV)).isNull();
+        assertThat(UtilityBillBatchController.findBilled(existing, "0603", BillType.ELECTRICITY, NOV)).isNull();
+        assertThat(UtilityBillBatchController.findBilled(existing, "0601", BillType.ELECTRICITY, DEC)).isNull();
     }
 
     @Test
