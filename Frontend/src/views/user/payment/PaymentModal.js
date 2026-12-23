@@ -20,6 +20,7 @@ import { useState, useEffect } from 'react';
 import { CopyIcon } from '@chakra-ui/icons';
 import axios from 'axios';
 import { useLanguage } from 'contexts/LanguageContext';
+import usePaymentWatcher from 'utils/usePaymentWatcher';
 import { billTypeLabel } from 'utils/billType';
 import { formatDate, formatMoney } from 'utils/vnFormat';
 
@@ -77,35 +78,22 @@ const PaymentModal = ({ isOpen, onClose, id, onPaid }) => {
     fetchQrCode();
   }, [isOpen, id]);
 
-  // Chờ SePay báo tiền về: kiểm tra trạng thái khoản thu mỗi 3 giây khi cửa sổ đang mở
-  useEffect(() => {
-    if (!isOpen || !id || !billData || billData.status === 'PAID') return undefined;
-    const timer = setInterval(async () => {
-      try {
-        const token = localStorage.getItem('token');
-        const res = await axios.get(`${API_BASE_URL}/api/bills/${id}`, {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-        if (res.data?.status === 'PAID') {
-          clearInterval(timer);
-          setBillData(res.data);
-          toast({
-            title: tr('Thanh toán thành công!', 'Payment received!'),
-            description: tr('Hệ thống đã nhận được tiền cho khoản thu này.', 'The payment for this bill has been received.'),
-            status: 'success',
-            duration: 4000,
-            isClosable: true,
-          });
-          if (onPaid) onPaid(id);
-          onClose();
-        }
-      } catch (e) {
-        // Bỏ qua lỗi mạng tạm thời, lần sau thử lại
-      }
-    }, 3000);
-    return () => clearInterval(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isOpen, id, billData]);
+  // Chờ SePay báo tiền về: hỏi trạng thái mỗi 3 giây khi cửa sổ đang mở (backend tự hỏi SePay nếu còn chờ)
+  usePaymentWatcher(
+    isOpen && id && billData && billData.status !== 'PAID' ? `/payments/bill/${id}/status` : null,
+    () => {
+      setBillData((prev) => (prev ? { ...prev, status: 'PAID' } : prev));
+      toast({
+        title: tr('Thanh toán thành công!', 'Payment received!'),
+        description: tr('Hệ thống đã nhận được tiền cho khoản thu này.', 'The payment for this bill has been received.'),
+        status: 'success',
+        duration: 4000,
+        isClosable: true,
+      });
+      if (onPaid) onPaid(id);
+      onClose();
+    },
+  );
 
   const handleDownload = () => {
     const link = document.createElement('a');

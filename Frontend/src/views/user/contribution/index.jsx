@@ -392,7 +392,7 @@ function UserContribution() {
 
   // Cửa sổ QR đang mở: SePay báo tiền về thì tự đóng và tải lại lịch sử đóng góp
   usePaymentWatcher(
-    isQrOpen && paymentQrCode?.invoiceId ? `/invoices/${paymentQrCode.invoiceId}` : null,
+    isQrOpen && paymentQrCode?.invoiceId ? `/payments/invoice/${paymentQrCode.invoiceId}/status` : null,
     () => {
       onQrClose();
       toast({

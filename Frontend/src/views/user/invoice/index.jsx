@@ -346,7 +346,7 @@ const UserInvoice = () => {
 
   // Cửa sổ QR đang mở: SePay báo tiền về thì tự đóng và cập nhật danh sách
   usePaymentWatcher(
-    isQrOpen && paymentQrCode?.invoiceId ? `/invoices/${paymentQrCode.invoiceId}` : null,
+    isQrOpen && paymentQrCode?.invoiceId ? `/payments/invoice/${paymentQrCode.invoiceId}/status` : null,
     () => {
       onQrClose();
       setInvoices((prev) => prev.map((inv) => (inv.id === paymentQrCode.invoiceId ? { ...inv, status: 'PAID' } : inv)));
