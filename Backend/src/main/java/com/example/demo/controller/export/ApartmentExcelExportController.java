@@ -1,7 +1,9 @@
 package com.example.demo.controller.export;
 
 import com.example.demo.entity.Apartment;
+import com.example.demo.entity.Resident;
 import com.example.demo.repository.ApartmentRepository;
+import com.example.demo.repository.ResidentRepository;
 import com.example.demo.util.ExcelExportUtil;
 import jakarta.servlet.http.HttpServletResponse;
 import org.apache.poi.ss.usermodel.Sheet;
@@ -25,9 +27,19 @@ public class ApartmentExcelExportController {
     @Autowired
     private ApartmentRepository apartmentRepository;
 
+    @Autowired
+    private ResidentRepository residentRepository;
+
     @GetMapping(value = "/apartments", produces = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
     public void exportApartmentsToExcel(HttpServletResponse response) throws IOException {
         List<Apartment> apartments = apartmentRepository.findAll();
+        // Họ tên cư dân theo id, nạp một lần cho cả danh sách
+        Set<Long> residentIds = new HashSet<>();
+        apartments.forEach(a -> { if (a.getResidentIds() != null) residentIds.addAll(a.getResidentIds()); });
+        Map<Long, String> residentNames = new HashMap<>();
+        for (Resident r : residentRepository.findAllById(residentIds)) {
+            residentNames.put(r.getId(), r.getFullName());
+        }
 
         response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
         String filename = ExcelExportUtil.generateExcelFilename("Danh_sach_can_ho");
@@ -58,9 +70,7 @@ public class ApartmentExcelExportController {
             rowData.add(formatApartmentType(apartment.getType() != null ? apartment.getType().name() : ""));
             rowData.add(formatApartmentStatus(apartment.getStatus() != null ? apartment.getStatus().name() : ""));
 
-            String residentNames = apartment.getResidentIds() != null && !apartment.getResidentIds().isEmpty() ?
-                    String.join(", ", apartment.getResidentIds().toString()) : "Không có cư dân";
-            rowData.add(residentNames);
+            rowData.add(residentList(apartment, residentNames));
 
             data.add(rowData);
         }
@@ -90,5 +100,24 @@ public class ApartmentExcelExportController {
             case "PENHOUSE" -> "Penhouse";
             default -> type;
         };
+    }
+
+    /** "Nguyễn Văn A, Trần Thị B" theo thứ tự tên; căn hộ chưa có ai thì "Không có cư dân". */
+    static String residentList(Apartment apartment, Map<Long, String> residentNames) {
+        if (apartment.getResidentIds() == null || apartment.getResidentIds().isEmpty()) {
+            return "Không có cư dân";
+        }
+        List<String> names = new ArrayList<>();
+        for (Long id : apartment.getResidentIds()) {
+            String name = residentNames.get(id);
+            if (name != null && !name.isBlank()) {
+                names.add(name);
+            }
+        }
+        if (names.isEmpty()) {
+            return "Không có cư dân";
+        }
+        Collections.sort(names);
+        return String.join(", ", names);
     }
 }
