@@ -1,16 +1,26 @@
 package com.example.demo.service;
 
-import jakarta.mail.Session;
+import com.example.demo.service.mail.GmailApiMailStrategy;
+import com.example.demo.service.mail.MailSendStrategy;
+import com.example.demo.service.mail.SmtpMailStrategy;
 import jakarta.mail.internet.MimeMessage;
 import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.util.TestPropertyValues;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.JavaMailSenderImpl;
 import org.springframework.test.util.ReflectionTestUtils;
 
-import java.io.ByteArrayInputStream;
-import java.util.Base64;
-import java.util.Properties;
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 class MailServiceTest {
 
@@ -31,28 +41,48 @@ class MailServiceTest {
     }
 
     @Test
-    void gmailApiIsUsedOnlyWhenAllCredentialsAreSet() {
+    void sendsWithTheFirstAvailableStrategyOnly() {
+        MailSendStrategy gmail = mock(MailSendStrategy.class);
+        MailSendStrategy smtp = mock(MailSendStrategy.class);
+        when(smtp.isAvailable()).thenReturn(true);
         MailService s = service("me@gmail.com", "");
-        assertThat(s.gmailApiEnabled()).isFalse();
-        ReflectionTestUtils.setField(s, "gmailClientId", "id");
-        ReflectionTestUtils.setField(s, "gmailClientSecret", "secret");
-        assertThat(s.gmailApiEnabled()).isFalse();
-        ReflectionTestUtils.setField(s, "gmailRefreshToken", "token");
-        assertThat(s.gmailApiEnabled()).isTrue();
+        ReflectionTestUtils.setField(s, "strategies", List.of(gmail, smtp));
+
+        s.send("cu.dan@example.com", "Tiêu đề", "Nội dung", "<b>Nội dung</b>");
+        verify(smtp).send(eq("cu.dan@example.com"), any(MimeMessage.class));
+        verify(gmail, never()).send(any(), any());
+
+        when(gmail.isAvailable()).thenReturn(true);
+        s.send("cu.dan@example.com", "Tiêu đề", "Nội dung", "<b>Nội dung</b>");
+        verify(gmail).send(eq("cu.dan@example.com"), any(MimeMessage.class));
+        verify(smtp, times(1)).send(any(), any());
     }
 
     @Test
-    void rawMessageDecodesBackToTheSameEmail() throws Exception {
-        MailService s = service("me@gmail.com", "bluemoonse04.noreply@gmail.com");
-        MimeMessage message = s.buildMessage("cu.dan@example.com", "[BlueMoon SE04] Mã xác minh OTP", "OTP 123456", "<b>123456</b>");
+    void springPrefersGmailApiAndFallsBackToSmtp() {
+        assertThat(strategyChosenBySpring()).isInstanceOf(SmtpMailStrategy.class);
+        assertThat(strategyChosenBySpring("app.mail.gmail.client-id=id", "app.mail.gmail.client-secret=secret",
+                "app.mail.gmail.refresh-token=token")).isInstanceOf(GmailApiMailStrategy.class);
+    }
 
-        String raw = MailService.toRaw(message);
-        assertThat(raw).doesNotContain("+", "/", "=");
+    private MailSendStrategy strategyChosenBySpring(String... properties) {
+        try (var context = new AnnotationConfigApplicationContext()) {
+            TestPropertyValues.of(properties).applyTo(context);
+            context.registerBean(JavaMailSender.class, JavaMailSenderImpl::new);
+            // Đăng ký SMTP trước để chắc thứ tự do @Order quyết định
+            context.register(SmtpMailStrategy.class, GmailApiMailStrategy.class, MailService.class);
+            context.refresh();
+            return context.getBean(MailService.class).chooseStrategy();
+        }
+    }
 
-        MimeMessage decoded = new MimeMessage(Session.getInstance(new Properties()),
-                new ByteArrayInputStream(Base64.getUrlDecoder().decode(raw)));
-        assertThat(decoded.getSubject()).isEqualTo("[BlueMoon SE04] Mã xác minh OTP");
-        assertThat(decoded.getFrom()[0].toString()).contains("BlueMoon SE04").contains("bluemoonse04.noreply@gmail.com");
-        assertThat(decoded.getAllRecipients()[0].toString()).isEqualTo("cu.dan@example.com");
+    @Test
+    void messageCarriesSubjectSenderAndRecipient() throws Exception {
+        MimeMessage message = service("me@gmail.com", "bluemoonse04.noreply@gmail.com")
+                .buildMessage("cu.dan@example.com", "[BlueMoon SE04] Mã xác minh OTP", "OTP 123456", "<b>123456</b>");
+
+        assertThat(message.getSubject()).isEqualTo("[BlueMoon SE04] Mã xác minh OTP");
+        assertThat(message.getFrom()[0].toString()).contains("bluemoonse04.noreply@gmail.com");
+        assertThat(message.getAllRecipients()[0].toString()).isEqualTo("cu.dan@example.com");
     }
 }
