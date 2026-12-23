@@ -223,8 +223,8 @@ function SignUp() {
         <Flex
           zIndex="2"
           direction="column"
-          w="100%"
-          maxW="670px"
+          w={{ base: '100%', md: '670px' }}
+          maxW="100%"
           background="transparent"
           borderRadius="15px"
           mx={{ base: 'auto', lg: 'unset' }}
@@ -264,7 +264,6 @@ function SignUp() {
                   borderRadius="20px"
                   borderColor="gray.300"
                   _hover={{ borderColor: "gray.400" }}
-                  _focusVisible={{ borderColor: "blue.400", boxShadow: "0 0 0 1px #3182ce" }}
                   fontSize="sm"
                   ms={{ base: '0px', md: '0px' }}
                   type="text"
@@ -297,7 +296,6 @@ function SignUp() {
                   borderRadius="20px"
                   borderColor="gray.300"
                   _hover={{ borderColor: "gray.400" }}
-                  _focusVisible={{ borderColor: "blue.400", boxShadow: "0 0 0 1px #3182ce" }}
                     value={password} // Thêm dòng này để liên kết state với input
                     onChange={(e) => setPassword(e.target.value)}
                   />
@@ -330,7 +328,6 @@ function SignUp() {
                   borderRadius="20px"
                   borderColor="gray.300"
                   _hover={{ borderColor: "gray.400" }}
-                  _focusVisible={{ borderColor: "blue.400", boxShadow: "0 0 0 1px #3182ce" }}
                   fontSize="sm"
                   ms={{ base: '0px', md: '0px' }}
                   type="email"
@@ -357,7 +354,6 @@ function SignUp() {
                   borderRadius="20px"
                   borderColor="gray.300"
                   _hover={{ borderColor: "gray.400" }}
-                  _focusVisible={{ borderColor: "blue.400", boxShadow: "0 0 0 1px #3182ce" }}
                   fontSize="sm"
                   ms={{ base: '0px', md: '0px' }}
                   type="tel"
@@ -423,7 +419,6 @@ function SignUp() {
                   borderRadius="20px"
                   borderColor="gray.300"
                   _hover={{ borderColor: "gray.400" }}
-                  _focusVisible={{ borderColor: "blue.400", boxShadow: "0 0 0 1px #3182ce" }}
                   fontSize="sm"
                   ms={{ base: '0px', md: '0px' }}
                   type="text"
@@ -451,7 +446,6 @@ function SignUp() {
                   borderRadius="20px"
                   borderColor="gray.300"
                   _hover={{ borderColor: "gray.400" }}
-                  _focusVisible={{ borderColor: "blue.400", boxShadow: "0 0 0 1px #3182ce" }}
                   fontSize="sm"
                   ms={{ base: '0px', md: '0px' }}
                   type="text"
@@ -478,16 +472,7 @@ function SignUp() {
                   variant="auth"
                   borderRadius="20px"
                   borderColor="gray.300"
-                  bg="white"
-                  color={textColor}
-                  cursor="pointer"
-                  iconColor={textColorBrand}
-                  iconSize="18px"
-                  h="50px"
-                  pe="2.5rem"
-                  boxShadow="0 1px 2px rgba(15, 23, 42, 0.06)"
                   _hover={{ borderColor: "gray.400" }}
-                  _focusVisible={{ borderColor: "blue.400", boxShadow: "0 0 0 1px #3182ce" }}
                   fontSize="sm"
                   ms={{ base: '0px', md: '0px' }}
                   placeholder={tr('Chọn giới tính', 'Select Gender')}
@@ -516,16 +501,7 @@ function SignUp() {
                   variant="auth"
                   borderRadius="20px"
                   borderColor="gray.300"
-                  bg="white"
-                  color={textColor}
-                  cursor="pointer"
-                  iconColor={textColorBrand}
-                  iconSize="18px"
-                  h="50px"
-                  pe="2.5rem"
-                  boxShadow="0 1px 2px rgba(15, 23, 42, 0.06)"
                   _hover={{ borderColor: "gray.400" }}
-                  _focusVisible={{ borderColor: "blue.400", boxShadow: "0 0 0 1px #3182ce" }}
                   fontSize="sm"
                   ms={{ base: '0px', md: '0px' }}
                   placeholder={tr('Chọn số căn hộ', 'Select apartment number')}
