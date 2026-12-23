@@ -47,7 +47,7 @@ Cả 11 User Story Sprint 2 đạt tiêu chí chấp nhận. Năm lỗi chuyển
 ## 4. Kiểm thử tự động
 
 - **Backend** (`./mvnw test`): toàn bộ test đạt, kể cả khi chạy với ngôn ngữ máy tiếng Anh như máy CI. Gồm các bộ mới của Sprint 2: `SepayWebhookTest`, `ParkingAndPaymentNoticeTest`, `ParkingFeeTest`, `ListPerformanceTest`, `GoogleTokenVerifierTest`.
-- **Frontend** (`npm test`): `AuthGuard`, `apiConfig`, `eventService`, `notificationLink`, `notificationText`, `vnFormat` đều đạt.
+- **Frontend** (`npm test`): `AuthGuard`, `apiConfig`, `notificationLink`, `notificationText`, `vnFormat` đều đạt.
 - **CI GitHub Actions:** test backend, smoke test API trên PostgreSQL, lint và build frontend, quét Docker image (Trivy) và CodeQL chạy ở mỗi lần push lên `main`.
 
 ## 5. Thay đổi so với tài liệu yêu cầu ban đầu

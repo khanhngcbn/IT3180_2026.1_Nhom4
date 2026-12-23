@@ -25,6 +25,8 @@ services:
 
   backend:
     build: ./Backend
+    # Chế độ local-db: database có thể lên chậm hơn backend, lỗi kết nối thì tự khởi động lại
+    restart: on-failure
     ports:
       - "9090:9090"
     environment:

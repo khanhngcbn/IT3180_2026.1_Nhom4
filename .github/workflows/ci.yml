@@ -172,7 +172,7 @@ jobs:
 
           echo "Waiting for backend on port 9090..."
           for i in $(seq 1 60); do
-            if curl -s -o /dev/null http://localhost:9090/api/events/upcoming; then
+            if curl -s -o /dev/null http://localhost:9090/api/auth/google/client-id; then
               echo "Backend is ready."
               break
             fi

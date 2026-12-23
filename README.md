@@ -9,7 +9,7 @@
 - Quản lý căn hộ (số căn hộ, số phòng, tầng, diện tích, loại, trạng thái), cập nhật trạng thái hàng loạt, lọc theo nhiều tiêu chí và xem cư dân trong từng căn hộ; hồ sơ cư dân gắn với một hoặc nhiều căn hộ.
 - Thiết lập đơn giá: phí căn hộ và phí dịch vụ theo m², điện theo kWh, nước theo m³, gửi xe theo tháng và theo giờ.
 - Tạo, sửa, xóa và tìm khoản thu theo căn hộ; tạo khoản thu điện, nước hàng loạt từ lượng tiêu thụ; xác nhận thanh toán tiền mặt. Cư dân chỉ xem được khoản thu của căn hộ mình.
-- Trang chủ hiển thị lịch sự kiện cộng đồng sắp tới (họp cư dân, dọn dẹp, ngày hội, họp ban quản trị), tính theo ngày hiện tại.
+- Trang chủ của cư dân có lịch đánh dấu các hạn đóng tiền của căn hộ mình.
 - Quản lý loại và đợt đóng góp (mục tiêu số tiền, thời gian), đóng, hủy, mở lại đợt, tạo khoản đóng góp cho toàn bộ căn hộ và xuất Excel; cư dân xem và đăng ký đóng góp.
 - Gộp khoản chưa thanh toán thành hóa đơn tổng hợp, tải Word/PDF; thanh toán bằng mã QR SePay và đối soát tự động qua webhook.
 - Cư dân thuê chỗ đỗ xe (chọn chỗ, biển số, ngày bắt đầu, số tháng; ngày kết thúc tự tính); hệ thống tự tạo khoản phí gửi xe theo đơn giá tháng và gửi thông báo kèm liên kết thanh toán.
