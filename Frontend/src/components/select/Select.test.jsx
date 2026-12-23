@@ -40,11 +40,14 @@ test('gõ liền "12" thì nhảy tới mục bắt đầu bằng 12', async () 
     </ChakraProvider>,
   );
   fireEvent.click(screen.getByRole('button'));
-  await waitFor(() => expect(document.activeElement).toHaveTextContent(/^Chọn căn hộ$/));
-  fireEvent.keyDown(document.activeElement, { key: '1' });
+  // jsdom không chạy hiệu ứng mở nên danh sách vẫn bị coi là ẩn
+  const item = (label) =>
+    screen.getAllByRole('menuitemradio', { hidden: true }).find((node) => node.textContent === label);
+  await waitFor(() => expect(item('Chọn căn hộ')).toHaveFocus());
+  fireEvent.keyDown(item('Chọn căn hộ'), { key: '1' });
   await pause(100);
-  expect(document.activeElement).toHaveTextContent(/^1001$/);
-  fireEvent.keyDown(document.activeElement, { key: '2' });
+  expect(item('1001')).toHaveFocus();
+  fireEvent.keyDown(item('1001'), { key: '2' });
   await pause(100);
-  expect(document.activeElement).toHaveTextContent(/^1201$/);
+  expect(item('1201')).toHaveFocus();
 });

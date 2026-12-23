@@ -5,7 +5,7 @@ import {
   Icon,
   Menu,
   MenuButton,
-  MenuItem,
+  MenuItemOption,
   MenuList,
   Portal,
   Text,
@@ -93,11 +93,12 @@ const Select = forwardRef(function Select(
         {options.map((option, index) => {
           const isSelected = option === selected;
           return (
-            <MenuItem
+            <MenuItemOption
               key={`${option.value}-${index}`}
               ref={isSelected ? selectedRef : undefined}
-              role="menuitemradio"
-              aria-checked={isSelected}
+              type="radio"
+              isChecked={isSelected}
+              icon={null}
               isDisabled={option.disabled}
               onClick={() => choose(option)}
               bg={isSelected ? selectedBg : undefined}
@@ -109,7 +110,7 @@ const Select = forwardRef(function Select(
                 </Text>
                 {isSelected && !option.isPlaceholder && <Icon as={MdCheck} color={checkColor} boxSize="16px" />}
               </Flex>
-            </MenuItem>
+            </MenuItemOption>
           );
         })}
       </Box>
