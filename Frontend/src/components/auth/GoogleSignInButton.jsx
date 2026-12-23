@@ -49,6 +49,16 @@ export default function GoogleSignInButton({ mode = 'signin', onProfile }) {
   }, [onProfile]);
   const [clientId, setClientId] = useState(null); // null: đang tải, '': chưa cấu hình
   const [loadError, setLoadError] = useState('');
+  const [buttonWidth, setButtonWidth] = useState(0);
+
+  // Vẽ lại nút khi khung đổi bề rộng (phóng to, thu nhỏ cửa sổ) để nút không tràn ra ngoài
+  useEffect(() => {
+    const box = buttonRef.current;
+    if (!box || typeof ResizeObserver === 'undefined') return undefined;
+    const observer = new ResizeObserver(() => setButtonWidth(Math.min(Math.floor(box.offsetWidth), 400)));
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, [clientId]);
 
   const handleCredential = useCallback(
     async (response) => {
@@ -149,7 +159,7 @@ export default function GoogleSignInButton({ mode = 'signin', onProfile }) {
           shape: 'pill',
           text: mode === 'signup' ? 'signup_with' : 'signin_with',
           locale: language === 'en' ? 'en' : 'vi',
-          width: Math.min(buttonRef.current.offsetWidth || 360, 400),
+          width: buttonWidth || Math.min(buttonRef.current.offsetWidth || 360, 400),
         });
       })
       .catch((e) => {
@@ -158,7 +168,7 @@ export default function GoogleSignInButton({ mode = 'signin', onProfile }) {
     return () => {
       cancelled = true;
     };
-  }, [clientId, handleCredential, mode, language]);
+  }, [clientId, handleCredential, mode, language, buttonWidth]);
 
   if (clientId === '' || loadError) {
     return (

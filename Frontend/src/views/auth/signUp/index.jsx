@@ -33,6 +33,7 @@ import {
   Button,
   Checkbox,
   Flex,
+  Grid,
   FormControl,
   FormLabel,
   Heading,
@@ -194,8 +195,14 @@ function SignUp() {
   return (
     <DefaultAuth illustrationBackground={illustration} image={illustration}>
       <Flex
-        maxW={{ base: '100%', md: 'max-content' }}
-        w="100%"
+        // Từ lg trở lên hình minh họa chiếm nửa phải (2xl: 44vw): form chỉ dùng phần còn lại nên không đè lên hình
+        w={{
+          base: '100%',
+          lg: 'calc(50vw - 62px)',
+          xl: 'calc(50vw - 102px - max(0px, (100vw - 1313px) / 2))',
+          '2xl': 'calc(56vw - 102px - (100vw - 1313px) / 2)',
+        }}
+        maxW={{ base: '100%', lg: '670px' }}
         mx={{ base: 'auto', lg: '0px' }}
         me="auto"
         h="100%"
@@ -223,8 +230,7 @@ function SignUp() {
         <Flex
           zIndex="2"
           direction="column"
-          w={{ base: '100%', md: '670px' }}
-          maxW="100%"
+          w="100%"
           background="transparent"
           borderRadius="15px"
           mx={{ base: 'auto', lg: 'unset' }}
@@ -245,8 +251,9 @@ function SignUp() {
             </Text>
             <HSeparator />
           </Flex>
-          <Flex direction={{ base: 'column', lg: 'row' }} w="100%" gap={{ base: '0px', lg: '20px' }}>
-            <Box flex="1">
+          {/* Hai cột khi đủ chỗ, tự xếp thành một cột khi hẹp hoặc phóng to */}
+          <Grid w="100%" columnGap="20px" templateColumns="repeat(auto-fit, minmax(min(100%, 190px), 1fr))">
+            <Box minW="0">
               <FormControl>
                 <FormLabel htmlFor="signup-username"
                   display="flex"
@@ -363,45 +370,10 @@ function SignUp() {
                   value={phone} // Thêm dòng này để liên kết state với input
                   onChange={(e) => setPhone(e.target.value)}
                 />
-                <Flex justifyContent="space-between" align="center" mb="24px">
-                  <FormControl display="flex" alignItems="center">
-                    <Checkbox
-                      id="remember-login"
-                      colorScheme="brandScheme"
-                      me="10px"
-                    />
-                    <Text fontSize="sm" color={textColor}>
-                      {tr('Tôi đồng ý với ', 'I agree to the ')}
-                      <Text
-                        as="span"
-                        fontWeight="bold"
-                        color={textColorBrand}
-                        cursor="pointer"
-                        _hover={{ textDecoration: 'underline' }}
-                        onClick={() =>
-                          console.log('Clicked Terms and Conditions')
-                        }
-                      >
-                        {tr('Điều khoản và Điều kiện', 'Terms and Conditions')}
-                      </Text>
-                    </Text>
-                  </FormControl>
-                </Flex>
-                <Button
-                  fontSize="sm"
-                  variant="brand"
-                  fontWeight="500"
-                  w="100%"
-                  h="50"
-                  mb="24px"
-                  onClick={handleSignUp}
-                >
-                  {tr('Đăng ký', 'Sign Up')}
-                </Button>
               </FormControl>
             </Box>
             {/* Cột 2 */}
-            <Box flex="1">
+            <Box minW="0">
               <FormControl>
               <FormLabel htmlFor="signup-fullname"
                   display="flex"
@@ -515,19 +487,54 @@ function SignUp() {
                     <option key={number} value={number}>{number}</option>
                   ))}
                 </Select>
-{error && (
-  <Box ms="4px" mb="8px">
-    {error.map((errMsg, index) => (
-      <Text key={index} fontSize="sm" fontWeight="bold" color="red.500" display="flex" alignItems="center">
-        <WarningIcon boxSize={4} color="red.500" mr={2} /> {/* Icon cảnh báo */}
-        {errMsg}
-      </Text>
-    ))}
-  </Box>
-)}
               </FormControl>
             </Box>
+          </Grid>
+          {error && (
+            <Box ms="4px" mb="8px">
+              {error.map((errMsg, index) => (
+                <Text key={index} fontSize="sm" fontWeight="bold" color="red.500" display="flex" alignItems="center">
+                  <WarningIcon boxSize={4} color="red.500" mr={2} /> {/* Icon cảnh báo */}
+                  {errMsg}
+                </Text>
+              ))}
+            </Box>
+          )}
+          <Flex justifyContent="space-between" align="center" mb="24px">
+            <FormControl display="flex" alignItems="center">
+              <Checkbox
+                id="remember-login"
+                colorScheme="brandScheme"
+                me="10px"
+              />
+              <Text fontSize="sm" color={textColor}>
+                {tr('Tôi đồng ý với ', 'I agree to the ')}
+                <Text
+                  as="span"
+                  fontWeight="bold"
+                  color={textColorBrand}
+                  cursor="pointer"
+                  _hover={{ textDecoration: 'underline' }}
+                  onClick={() =>
+                    console.log('Clicked Terms and Conditions')
+                  }
+                >
+                  {tr('Điều khoản và Điều kiện', 'Terms and Conditions')}
+                </Text>
+              </Text>
+            </FormControl>
           </Flex>
+          <Button
+            fontSize="sm"
+            variant="brand"
+            fontWeight="500"
+            w="100%"
+            h="50"
+            mb="24px"
+            onClick={handleSignUp}
+          >
+            {tr('Đăng ký', 'Sign Up')}
+          </Button>
         </Flex>
       </Flex>
     </DefaultAuth>

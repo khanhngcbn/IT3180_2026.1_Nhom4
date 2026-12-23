@@ -14,12 +14,9 @@ function AuthIllustration(props) {
   return (
     <Flex position='relative' h='max-content'>
       <Flex
-        h={{
-          sm: "initial",
-          md: "unset",
-          lg: "100vh",
-          xl: "97vh",
-        }}
+        // Cao tối thiểu bằng màn hình và tự giãn theo nội dung, để tiêu đề không bị đẩy lên khỏi màn hình khi phóng to
+        minH={{ lg: "100vh", xl: "97vh" }}
+        sx={{ "& > :first-of-type": { flex: "1 0 auto", height: "auto" } }}
         w='100%'
         maxW={{ md: "66%", lg: "1313px" }}
         mx='auto'
