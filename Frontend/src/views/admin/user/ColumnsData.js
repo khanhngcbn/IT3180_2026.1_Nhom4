@@ -48,6 +48,11 @@ export const columnsDataDevelopment = [
       accessor: "name",
     },
     {
+      Header: "FULL NAME",
+      HeaderVi: "HỌ TÊN",
+      accessor: "fullName",
+    },
+    {
       Header: "ROLE",
       HeaderVi: "VAI TRÒ",
       accessor: "role",

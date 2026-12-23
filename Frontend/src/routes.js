@@ -16,6 +16,7 @@ import {
   MdLibraryBooks,
   MdSell,
   MdPeople,
+  MdManageAccounts,
   MdNotifications,
   MdExplore,
   MdLocationCity,
@@ -50,6 +51,7 @@ import VerifyForgotSignUpCentered from 'views/auth/verifyForgot';
 import AdminComplaint from 'views/admin/complaint';
 import AdminApartment from 'views/admin/apartment';
 import UserTable from 'views/admin/user';
+import ResidentDirectory from 'views/admin/residents';
 import UserHomePage from 'views/user/homepage';
 import AdminHomePage from 'views/admin/homepage';
 // Admin routes
@@ -98,8 +100,16 @@ export const adminRoutes = [
     name: 'Resident Management',
     nameKey: 'route.admin.residents',
     layout: '/admin',
-    path: '/resident',
+    path: '/residents',
     icon: <Icon as={MdPeople} width="20px" height="20px" color="inherit" />,
+    component: <ResidentDirectory />,
+  },
+  {
+    name: 'Account Management',
+    nameKey: 'route.admin.accounts',
+    layout: '/admin',
+    path: '/accounts',
+    icon: <Icon as={MdManageAccounts} width="20px" height="20px" color="inherit" />,
     component: <UserTable />,
   },
   {

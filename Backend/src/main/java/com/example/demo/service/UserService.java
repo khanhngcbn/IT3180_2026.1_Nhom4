@@ -85,7 +85,7 @@ public class UserService {
             }
             try {
                 notificationService.createNotification(admin.getResidentId(), message,
-                        "Account: " + request.getName(), "/admin/resident");
+                        "Account: " + request.getName(), "/admin/accounts");
             } catch (RuntimeException ignored) {
                 // Không để lỗi gửi thông báo làm hỏng việc đăng ký
             }

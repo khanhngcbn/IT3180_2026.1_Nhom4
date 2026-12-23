@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import com.example.demo.enums.Role;
 import lombok.*;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Set;
 
@@ -23,10 +24,14 @@ public class Resident {
     @Column(nullable = false)
     private String fullName;
 
-    @Column(nullable = false, unique = true)
+    // Có thể để trống: người trong hộ (trẻ em, người cao tuổi) không nhất thiết có email hay tài khoản
+    @Column(unique = true)
     private String email;
     private String phone;
     private Long age;
+
+    /** Ngày sinh; với hồ sơ cũ chỉ có tuổi thì để trống. */
+    private LocalDate dateOfBirth;
     private String gender;
 
     @ElementCollection(fetch = FetchType.EAGER)
@@ -39,6 +44,9 @@ public class Resident {
 
     @Enumerated(EnumType.STRING)
     private ResidentStatus status;
+
+    /** Đánh dấu hồ sơ do hệ thống tạo làm dữ liệu mẫu (ResidentSampleDataInitializer). */
+    private Boolean sampleData = false;
 
     /*
     @ManyToOne

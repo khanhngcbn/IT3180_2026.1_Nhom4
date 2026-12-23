@@ -1,0 +1,41 @@
+// Trạng thái cư trú và các phép tính dùng chung cho trang Quản lý cư dân và dashboard.
+
+export const RESIDENT_STATUSES = ['THUONGTRU', 'TAMTRU', 'TAMVANG'];
+
+export const residentStatusLabel = (status, tr) => {
+  switch (status) {
+    case 'THUONGTRU':
+      return tr('Thường trú', 'Permanent');
+    case 'TAMTRU':
+      return tr('Tạm trú', 'Temporary');
+    case 'TAMVANG':
+      return tr('Tạm vắng', 'Away');
+    default:
+      return tr('Chưa rõ', 'Unknown');
+  }
+};
+
+export const residentStatusColor = (status) =>
+  ({ THUONGTRU: 'green', TAMTRU: 'blue', TAMVANG: 'orange' }[status] || 'gray');
+
+/** Tuổi tròn tính đến ngày `today` (yyyy-MM-dd), từ ngày sinh yyyy-MM-dd. */
+export const ageOn = (dateOfBirth, today) => {
+  if (!dateOfBirth || !today) return null;
+  const [y, m, d] = dateOfBirth.split('-').map(Number);
+  const [ty, tm, td] = today.split('-').map(Number);
+  let age = ty - y;
+  if (tm < m || (tm === m && td < d)) age -= 1;
+  return age;
+};
+
+/** Lọc danh sách cư dân theo từ khóa (tên, căn hộ, không phân biệt dấu), trạng thái và căn hộ. */
+export const filterResidents = (residents, { query = '', status = '', apartment = '' } = {}) => {
+  const fold = (s) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+  const q = fold(query.trim());
+  return residents.filter((r) => {
+    if (status && r.status !== status) return false;
+    if (apartment && r.apartmentNumber !== apartment) return false;
+    if (!q) return true;
+    return fold(r.fullName).includes(q) || fold(r.apartmentNumber).includes(q);
+  });
+};

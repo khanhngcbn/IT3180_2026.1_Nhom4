@@ -24,7 +24,9 @@ export const notificationTarget = (linkAPI, role) => {
   if (link.startsWith('/users/my-complaints')) return '/user/complaint';
   // Thanh toán xong, thuê chỗ đỗ cũ
   if (link.startsWith('/user/apartment-detail')) return isAdmin ? '/admin/bill' : '/user/payment';
-  // Đường dẫn đã là trang giao diện (VD /admin/resident)
+  // Thông báo duyệt tài khoản cũ trỏ tới trang "Quản lý cư dân" cũ, nay là "Quản lý tài khoản"
+  if (link === '/admin/resident') return '/admin/accounts';
+  // Đường dẫn đã là trang giao diện (VD /admin/accounts)
   if (/^\/(admin|user)\//.test(link)) return link;
   return null;
 };

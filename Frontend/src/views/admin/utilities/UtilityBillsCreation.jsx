@@ -42,6 +42,13 @@ import { formatDate, todayVn } from 'utils/vnFormat';
 import { monthLabel, previousMonth, shortResult, utilityBillResult } from 'utils/utilityBills';
 import { apartmentTypeLabel } from 'utils/billType';
 
+// '2026-12-23' + 1 -> '2026-12-24' (tính theo lịch, không lệch múi giờ)
+const addDaysIso = (iso, days) => {
+  const [y, m, d] = iso.split('-').map(Number);
+  const date = new Date(Date.UTC(y, m - 1, d + days));
+  return date.toISOString().slice(0, 10);
+};
+
 const UtilityBillsCreation = () => {
   const { tr } = useLanguage();
   const textColor = useColorModeValue('secondaryGray.900', 'white');
@@ -324,12 +331,13 @@ const UtilityBillsCreation = () => {
       return false;
     }
 
-    if (formData.dueDate < todayVn()) {
+    // Hạn thanh toán phải sau ngày lập khoản thu ít nhất 1 ngày
+    if (formData.dueDate <= todayVn()) {
       toast({
         title: tr('Lỗi', 'Error'),
         description: tr(
-          `Hạn thanh toán không được trước ngày hôm nay (${formatDate(todayVn())})`,
-          `The due date cannot be before today (${formatDate(todayVn())})`
+          `Hạn thanh toán phải sau ngày lập khoản thu (${formatDate(todayVn())}) ít nhất 1 ngày`,
+          `The due date must be at least one day after today (${formatDate(todayVn())})`
         ),
         status: 'error',
         duration: 5000,
@@ -462,7 +470,7 @@ const UtilityBillsCreation = () => {
               <Input
                 type='date'
                 name="dueDate"
-                min={todayVn()}
+                min={addDaysIso(todayVn(), 1)}
                 value={formData.dueDate}
                 onChange={handleInputChange}
               />

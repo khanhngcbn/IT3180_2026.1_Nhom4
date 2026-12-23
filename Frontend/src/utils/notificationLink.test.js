@@ -12,7 +12,8 @@ describe('notificationTarget', () => {
   test('maps complaint and account links to existing pages', () => {
     expect(notificationTarget('/admin/complaints/', 'ROLE_ADMIN')).toBe('/admin/complaint');
     expect(notificationTarget('/users/my-complaints/', 'ROLE_USER')).toBe('/user/complaint');
-    expect(notificationTarget('/admin/resident', 'ROLE_ADMIN')).toBe('/admin/resident');
+    expect(notificationTarget('/admin/resident', 'ROLE_ADMIN')).toBe('/admin/accounts');
+    expect(notificationTarget('/admin/accounts', 'ROLE_ADMIN')).toBe('/admin/accounts');
   });
 
   test('returns null when there is nowhere to go', () => {

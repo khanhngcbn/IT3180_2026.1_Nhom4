@@ -21,6 +21,8 @@ public interface ResidentRepository extends JpaRepository<Resident, Long> {
 
     boolean existsByEmail(String email);
 
+    boolean existsBySampleDataTrue();
+
     Resident findFirstByEmailIgnoreCase(String email);
 
     Optional<Resident> findById(Long Id);

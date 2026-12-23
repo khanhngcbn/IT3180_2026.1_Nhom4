@@ -89,12 +89,15 @@ class UtilityBillBatchApiTest {
     }
 
     @Test
-    void pastDueDateIsRejectedAndTodayIsAllowed() throws Exception {
+    void dueDateMustBeAtLeastOneDayAfterCreation() throws Exception {
         MockHttpServletResponse past = generate(LocalDate.now().minusDays(1), Map.of("electricity_A0031", "10"));
         assertThat(past.getStatus()).isEqualTo(400);
-        assertThat(body(past).get("message").asText()).contains("Hạn thanh toán không được trước ngày hôm nay");
+        assertThat(body(past).get("message").asText()).contains("Hạn thanh toán phải sau ngày lập khoản thu");
+
+        MockHttpServletResponse sameDay = generate(LocalDate.now(), Map.of("electricity_A0031", "10"));
+        assertThat(sameDay.getStatus()).isEqualTo(400);
         assertThat(billsOf("A0031", BillType.ELECTRICITY)).isEmpty();
 
-        assertThat(generate(LocalDate.now(), Map.of("electricity_A0031", "10")).getStatus()).isEqualTo(200);
+        assertThat(generate(LocalDate.now().plusDays(1), Map.of("electricity_A0031", "10")).getStatus()).isEqualTo(200);
     }
 }

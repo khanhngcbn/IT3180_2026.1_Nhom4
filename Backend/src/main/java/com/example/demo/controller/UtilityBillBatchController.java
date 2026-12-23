@@ -74,8 +74,10 @@ public class UtilityBillBatchController {
                 return rejected("Vui lòng chọn hạn thanh toán, chưa tạo khoản thu nào");
             }
             LocalDate dueDate = LocalDate.parse(rawDueDate);
-            if (dueDate.isBefore(today)) {
-                return rejected("Hạn thanh toán không được trước ngày hôm nay (" + today.format(DAY) + "), chưa tạo khoản thu nào");
+            // Hạn thanh toán phải sau ngày lập khoản thu ít nhất 1 ngày
+            if (!dueDate.isAfter(today)) {
+                return rejected("Hạn thanh toán phải sau ngày lập khoản thu (" + today.format(DAY)
+                        + ") ít nhất 1 ngày, chưa tạo khoản thu nào");
             }
 
             ApartmentFeeUnit feeUnit = feeUnitService.getFeeUnit();
