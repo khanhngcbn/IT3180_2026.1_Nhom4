@@ -76,6 +76,7 @@ function SignUp() {
   const [email, setEmail] = useState('');
   const [apartmentNumber, setApartmentNumber] = useState('');
   const [apartmentOptions, setApartmentOptions] = useState([]);
+  const [residentStatus, setResidentStatus] = useState('');
 
   // Danh sách số căn hộ để cư dân chọn căn hộ của mình
   useEffect(() => {
@@ -102,6 +103,10 @@ function SignUp() {
       setError([tr('Vui lòng chọn căn hộ bạn đang ở.', 'Please select your apartment.')]);
       return;
     }
+    if (!residentStatus) {
+      setError([tr('Vui lòng chọn trạng thái cư trú.', 'Please select your residence status.')]);
+      return;
+    }
   
     const requestBody = {
       fullName,
@@ -119,6 +124,7 @@ function SignUp() {
       const formattedData = {
         ...requestBody,
         apartmentNumbers: [apartmentNumber],
+        status: residentStatus,
     };
     console.log(
       'Sending JSON to backend:',
@@ -486,6 +492,35 @@ function SignUp() {
                   {apartmentOptions.map((number) => (
                     <option key={number} value={number}>{number}</option>
                   ))}
+                </Select>
+
+                <FormLabel htmlFor="signup-resident-status"
+                  display="flex"
+                  ms="4px"
+                  fontSize="sm"
+                  fontWeight="500"
+                  color={textColor}
+                  mb="8px"
+                >
+                  {tr('Trạng thái cư trú', 'Residence status')}<Text color={brandStars}>*</Text>
+                </FormLabel>
+                <Select id="signup-resident-status"
+                  isRequired={true}
+                  variant="auth"
+                  borderRadius="20px"
+                  borderColor="gray.300"
+                  _hover={{ borderColor: "gray.400" }}
+                  fontSize="sm"
+                  ms={{ base: '0px', md: '0px' }}
+                  placeholder={tr('Chọn trạng thái cư trú', 'Select residence status')}
+                  mb="24px"
+                  fontWeight="500"
+                  size="lg"
+                  value={residentStatus}
+                  onChange={(e) => setResidentStatus(e.target.value)}
+                >
+                  <option value="THUONGTRU">{tr('Thường trú', 'Permanent resident')}</option>
+                  <option value="TAMTRU">{tr('Tạm trú', 'Temporary resident')}</option>
                 </Select>
               </FormControl>
             </Box>

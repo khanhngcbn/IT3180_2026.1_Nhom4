@@ -1,5 +1,6 @@
 package com.example.demo.dto;
 
+import com.example.demo.enums.ResidentStatus;
 import com.example.demo.validation.ApartmentsExists;
 import com.example.demo.validation.UniqueEmail;
 import com.example.demo.validation.UniqueName;
@@ -43,4 +44,7 @@ public class UserDTO {
     @NotEmpty(message = "Vui lòng chọn căn hộ bạn đang ở")
     @ApartmentsExists(message = "Apartment không tồn tại trong hệ thống")
     private Set<String> apartmentNumbers;
+
+    /** Trạng thái cư trú cư dân tự khai khi đăng ký; bỏ trống thì tính là thường trú. */
+    private ResidentStatus status;
 }

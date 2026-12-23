@@ -5,6 +5,7 @@ import com.example.demo.dto.ResidentDTO;
 import com.example.demo.dto.UserDTO;
 import com.example.demo.entity.Resident;
 import com.example.demo.entity.User;
+import com.example.demo.enums.ResidentStatus;
 import com.example.demo.repository.ResidentRepository;
 import com.example.demo.repository.UserRepository;
 import com.example.demo.util.AppClock;
@@ -46,6 +47,7 @@ public class UserService {
         resident.setEmail(request.getEmail());
         resident.setApartmentNumbers(request.getApartmentNumbers() == null
                 ? new HashSet<>() : new HashSet<>(request.getApartmentNumbers()));
+        resident.setStatus(request.getStatus() == null ? ResidentStatus.THUONGTRU : request.getStatus());
         residentRepository.save(resident);
 
         User user = new User();
