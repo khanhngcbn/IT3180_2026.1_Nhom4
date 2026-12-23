@@ -1,0 +1,34 @@
+@startuml
+!include ../style.iuml
+title Thanh toán khoản thu bằng mã QR
+
+|Cư dân|
+start
+:Chọn khoản thu cần thanh toán;
+|Hệ thống BlueMoon|
+:Tạo mã QR theo số tiền và mã tham chiếu;
+|Cư dân|
+:Quét mã QR và chuyển khoản;
+|SePay|
+:Báo giao dịch tiền vào;
+|Hệ thống BlueMoon|
+:Tìm khoản thu theo mã tham chiếu;
+if (Tìm thấy khoản thu?) then (không)
+  :Bỏ qua giao dịch;
+  stop
+else (có)
+endif
+:Đối chiếu số tiền;
+if (Đúng số tiền?) then (không)
+  :Báo sai số tiền cho cư dân và Ban quản lý;
+  stop
+else (có)
+endif
+|CSDL PostgreSQL|
+:Lưu khoản thu đã thanh toán;
+|Hệ thống BlueMoon|
+:Gửi thông báo thanh toán thành công;
+|Cư dân|
+:Thấy khoản thu đã thanh toán;
+stop
+@enduml

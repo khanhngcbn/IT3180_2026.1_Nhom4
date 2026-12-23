@@ -1,0 +1,25 @@
+@startuml
+!include ../style.iuml
+title Xử lý phản ánh
+
+|Cư dân|
+start
+:Nhập tiêu đề, loại và nội dung phản ánh;
+|CSDL PostgreSQL|
+:Lưu phản ánh (chờ xử lý);
+|Ban quản lý|
+:Nhận thông báo có phản ánh mới;
+:Xem nội dung phản ánh;
+if (Tiếp nhận?) then (không)
+  :Chuyển sang "Đã từ chối";
+else (có)
+  :Chuyển sang "Đang xử lý";
+  :Giải quyết phản ánh;
+  :Chuyển sang "Đã giải quyết";
+endif
+|CSDL PostgreSQL|
+:Lưu trạng thái phản ánh;
+|Cư dân|
+:Nhận thông báo trạng thái mới;
+stop
+@enduml

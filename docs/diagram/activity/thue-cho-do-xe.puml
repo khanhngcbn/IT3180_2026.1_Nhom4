@@ -1,0 +1,30 @@
+@startuml
+!include ../style.iuml
+title Thuê chỗ đỗ xe
+
+|Cư dân|
+start
+:Mở màn hình đặt chỗ đỗ xe;
+|Hệ thống BlueMoon|
+:Lấy các chỗ còn trống;
+|Cư dân|
+:Chọn chỗ trống;
+:Nhập căn hộ, ngày bắt đầu, số tháng và biển số xe;
+|Hệ thống BlueMoon|
+:Kiểm tra ngày thuê, căn hộ và chỗ đỗ;
+if (Hợp lệ?) then (không)
+  |Cư dân|
+  :Báo lỗi đặt chỗ;
+  stop
+else (có)
+endif
+|CSDL PostgreSQL|
+:Lưu lượt thuê, đổi chỗ sang đã thuê;
+|Hệ thống BlueMoon|
+:Tính phí = đơn giá tháng × số tháng;
+|CSDL PostgreSQL|
+:Lưu khoản thu gửi xe chưa thanh toán;
+|Cư dân|
+:Nhận thông báo phí gửi xe và hạn thanh toán;
+stop
+@enduml
