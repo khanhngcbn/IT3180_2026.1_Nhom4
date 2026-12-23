@@ -12,11 +12,7 @@ import {
     useColorModeValue,
     Button,
     Icon,
-    Menu,
-    MenuButton,
     useDisclosure,
-    MenuList,
-    MenuItem,
     Link,
     IconButton,
     Tooltip,
@@ -43,13 +39,13 @@ import {
     getSortedRowModel,
     useReactTable,
   } from '@tanstack/react-table';
-  import { DeleteIcon } from '@chakra-ui/icons';
   import api from 'services/apiConfig';
-  import { MdCheckCircle, MdCancel, MdHourglassEmpty, MdAutorenew } from 'react-icons/md';
+  import { MdBlock, MdCheckCircle, MdCancel, MdDelete, MdHourglassEmpty, MdAutorenew } from 'react-icons/md';
   import Card from 'components/card/Card';
-  import TableMenu from 'components/menu/TableMenu'; // Renamed to avoid conflict with Chakra's Menu
+  import TableMenu from 'components/menu/TableMenu';
   import { useLanguage } from 'contexts/LanguageContext';
   import { complaintTypeLabel } from 'utils/complaintType';
+  import { complaintStatusText, nextComplaintStatus } from 'utils/complaintStatus';
   import { formatDateTime } from 'utils/vnFormat';
 
   const columnHelper = createColumnHelper();
@@ -69,12 +65,15 @@ import {
     const [selectedContent, setSelectedContent] = React.useState('');
     const deleteDisclosure = useDisclosure();
     const [deleting, setDeleting] = React.useState(null);
+    const [updatingId, setUpdatingId] = React.useState(null);
     const [isDeleting, setIsDeleting] = React.useState(false);
     const cancelDeleteRef = React.useRef();
     const rowsPerPage = 5;
     const [searchTerm, setSearchTerm] = React.useState('');
 
     const handleStatusChange = async (complaintId, newStatus) => {
+        if (updatingId !== null) return; // tránh bấm liên tiếp làm nhảy hai bước
+        setUpdatingId(complaintId);
         try {
           const token = localStorage.getItem('token');
           if (!token) {
@@ -104,7 +103,7 @@ import {
               duration: 2000,
               isClosable: true,
             });
-            refreshData();
+            await refreshData();
           } else {
             throw new Error(data?.message || tr(`Lỗi cập nhật trạng thái (${response.status})`, `Error updating status (${response.status})`));
           }
@@ -117,6 +116,8 @@ import {
             duration: 2000,
             isClosable: true,
           });
+        } finally {
+          setUpdatingId(null);
         }
       };
 
@@ -176,66 +177,40 @@ import {
           cell: (info) => {
             const value = info.getValue();
             if (accessor === 'status') {
-              let statusText, icon, iconColor;
-              switch (value) {
-                case 'PENDING':
-                  statusText = tr('Chờ xử lý', 'Pending');
-                  icon = MdHourglassEmpty;
-                  iconColor = 'yellow.500';
-                  break;
-                case 'IN_PROGRESS':
-                  statusText = tr('Đang xử lý', 'In Progress');
-                  icon = MdAutorenew;
-                  iconColor = 'blue.500';
-                  break;
-                case 'RESOLVED':
-                  statusText = tr('Đã giải quyết', 'Resolved');
-                  icon = MdCheckCircle;
-                  iconColor = 'green.500';
-                  break;
-                case 'REJECTED':
-                  statusText = tr('Từ chối', 'Rejected');
-                  icon = MdCancel;
-                  iconColor = 'red.500';
-                  break;
-                default:
-                  statusText = String(value);
-                  icon = null;
-                  iconColor = textColor;
-              }
+              const [icon, iconColor] = {
+                PENDING: [MdHourglassEmpty, 'yellow.500'],
+                IN_PROGRESS: [MdAutorenew, 'blue.500'],
+                RESOLVED: [MdCheckCircle, 'green.500'],
+                REJECTED: [MdCancel, 'red.500'],
+              }[value] || [MdHourglassEmpty, 'gray.500'];
+              const complaintId = info.row.original.id;
+              const statusText = complaintStatusText(value, tr);
+              const next = nextComplaintStatus(value);
+              const hint = tr(
+                `Bấm để chuyển sang "${complaintStatusText(next, tr)}"`,
+                `Click to change to "${complaintStatusText(next, tr)}"`,
+              );
+              // Bấm một lần là đổi trạng thái, giống ô trạng thái ở Quản lý tài khoản
               return (
-                <Flex align="center">
-                  {icon && (
-                    <Icon
-                      as={icon}
-                      w="20px"
-                      h="20px"
-                      color={iconColor}
+                <Tooltip label={hint} openDelay={400}>
+                  <Flex
+                    align="center"
+                    cursor={updatingId === null ? 'pointer' : 'progress'}
+                    opacity={updatingId === complaintId ? 0.5 : 1}
+                    onClick={() => handleStatusChange(complaintId, next)}
+                  >
+                    <IconButton
+                      aria-label={`${statusText}. ${hint}`}
+                      icon={<Icon as={icon} w="24px" h="24px" color={iconColor} />}
+                      size="sm"
+                      variant="ghost"
                       mr="8px"
                     />
-                  )}
-                  <Menu>
-                    <MenuButton as={Button} size="sm" width="150px" textAlign="left">
-                      <Text color={textColor} fontSize="sm" fontWeight="700">
+                    <Text color={textColor} fontSize="sm" fontWeight="700" whiteSpace="nowrap">
                       {statusText}
-                      </Text>
-                    </MenuButton>
-                    <MenuList>
-                      <MenuItem onClick={() => handleStatusChange(info.row.original.id, 'IN_PROGRESS')}>
-                        {tr('Đang xử lý', 'In Progress')}
-                      </MenuItem>
-                      <MenuItem onClick={() => handleStatusChange(info.row.original.id, 'PENDING')}>
-                        {tr('Chờ xử lý', 'Pending')}
-                      </MenuItem>
-                      <MenuItem onClick={() => handleStatusChange(info.row.original.id, 'RESOLVED')}>
-                        {tr('Đã giải quyết', 'Resolved')}
-                      </MenuItem>
-                      <MenuItem onClick={() => handleStatusChange(info.row.original.id, 'REJECTED')}>
-                        {tr('Từ chối', 'Rejected')}
-                      </MenuItem>
-                    </MenuList>
-                  </Menu>
-                </Flex>
+                    </Text>
+                  </Flex>
+                </Tooltip>
               );
             } else if (accessor === 'type') {
               return (
@@ -300,12 +275,24 @@ import {
             ? tr('Phản ánh đang xử lý, chưa xóa được', 'In progress, cannot be deleted yet')
             : tr('Xóa phản ánh', 'Delete complaint');
           return (
+            <Flex>
+              {(locked || complaint.status === 'PENDING') && (
+                <Tooltip label={tr('Từ chối phản ánh', 'Reject complaint')} shouldWrapChildren>
+                  <IconButton
+                    size="sm"
+                    variant="ghost"
+                    icon={<Icon as={MdBlock} w="24px" h="24px" color="orange.400" />}
+                    aria-label={tr('Từ chối phản ánh', 'Reject complaint')}
+                    isDisabled={updatingId !== null}
+                    onClick={() => handleStatusChange(complaint.id, 'REJECTED')}
+                  />
+                </Tooltip>
+              )}
             <Tooltip label={label} shouldWrapChildren>
               <IconButton
                 size="sm"
                 variant="ghost"
-                colorScheme="red"
-                icon={<DeleteIcon />}
+                icon={<Icon as={MdDelete} w="24px" h="24px" color="red.500" />}
                 aria-label={label}
                 isDisabled={locked}
                 onClick={() => {
@@ -314,6 +301,7 @@ import {
                 }}
               />
             </Tooltip>
+            </Flex>
           );
         },
       }),

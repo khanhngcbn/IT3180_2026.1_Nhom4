@@ -39,12 +39,13 @@ export const ageOn = (dateOfBirth, today) => {
 };
 
 /** Lọc danh sách cư dân theo từ khóa (tên, căn hộ, không phân biệt dấu), trạng thái và căn hộ. */
-export const filterResidents = (residents, { query = '', status = '', apartment = '' } = {}) => {
+export const filterResidents = (residents, { query = '', status = '', apartment = '', gender = '' } = {}) => {
   const fold = (s) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
   const q = fold(query.trim());
   return residents.filter((r) => {
     if (status && r.status !== status) return false;
-    if (apartment && r.apartmentNumber !== apartment) return false;
+    if (apartment && ![r.apartmentNumber, ...(r.apartmentNumbers || [])].includes(apartment)) return false;
+    if (gender && r.gender !== gender) return false;
     if (!q) return true;
     return fold(r.fullName).includes(q) || fold(r.apartmentNumber).includes(q);
   });

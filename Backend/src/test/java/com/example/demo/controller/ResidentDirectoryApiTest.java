@@ -84,6 +84,22 @@ class ResidentDirectoryApiTest {
     }
 
     @Test
+    void editingAResidentWithTwoApartmentsKeepsTheOther() throws Exception {
+        Resident two = residentRepository.findAll().stream()
+                .filter(r -> r.getApartmentNumbers().equals(java.util.Set.of("A0023", "A0024"))).findFirst().orElseThrow();
+        Map<String, String> form = new java.util.HashMap<>(Map.of("fullName", two.getFullName(), "dateOfBirth", "1997-09-08",
+                "gender", "Nữ", "apartmentNumber", "A0023", "status", "TAMTRU"));
+        assertThat(call(put("/api/admin/residents/" + two.getId()), form).getStatus()).isEqualTo(200);
+        assertThat(residentRepository.findById(two.getId()).orElseThrow().getApartmentNumbers())
+                .containsExactlyInAnyOrder("A0023", "A0024");
+
+        form.put("apartmentNumber", "A0025");
+        assertThat(call(put("/api/admin/residents/" + two.getId()), form).getStatus()).isEqualTo(200);
+        assertThat(residentRepository.findById(two.getId()).orElseThrow().getApartmentNumbers())
+                .containsExactlyInAnyOrder("A0024", "A0025");
+    }
+
+    @Test
     void invalidInputIsRejected() throws Exception {
         String tomorrow = LocalDate.now().plusDays(1).toString();
         MockHttpServletResponse future = call(post("/api/admin/residents"), Map.of(

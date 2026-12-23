@@ -93,11 +93,11 @@ public class ResidentDirectoryController {
         String target = form.apartmentNumber().trim();
         Set<String> current = resident.getApartmentNumbers() == null ? new HashSet<>() : new HashSet<>(resident.getApartmentNumbers());
         resident.setApartmentNumbers(new HashSet<>(current));
-        if (!current.equals(Set.of(target))) {
-            Set<String> removed = new HashSet<>(current);
-            removed.remove(target);
-            if (!removed.isEmpty()) apartmentService.deleteResident(removed, resident);
-            if (!current.contains(target)) apartmentService.updateResident(new HashSet<>(Set.of(target)), resident);
+        // Form chỉ có một ô căn hộ (căn đầu tiên): đổi thì thay đúng căn đó, các căn khác của cư dân giữ nguyên
+        if (!current.contains(target)) {
+            String shown = firstApartment(resident);
+            if (!shown.isEmpty()) apartmentService.deleteResident(new HashSet<>(Set.of(shown)), resident);
+            apartmentService.updateResident(new HashSet<>(Set.of(target)), resident);
         }
         resident = residentRepository.save(resident);
         return ResponseEntity.ok(toView(resident, userRepository.findByResidentId(id) != null));

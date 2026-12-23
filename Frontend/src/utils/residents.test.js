@@ -30,5 +30,7 @@ test('filter matches names without diacritics, by status and apartment', () => {
   expect(filterResidents(list, { query: 'do van dat' })[0].apartmentNumber).toBe('A0020');
   expect(filterResidents(list, { status: 'TAMTRU' })).toHaveLength(1);
   expect(filterResidents(list, { apartment: 'A0012' })[0].fullName).toBe('Trần Thị Bình');
+  expect(filterResidents([{ ...list[0], gender: 'Nữ' }, { ...list[1], gender: 'Nam' }], { gender: 'Nam' })).toHaveLength(1);
+  expect(filterResidents([{ ...list[0], apartmentNumbers: ['A0012', 'A0013'] }], { apartment: 'A0013' })).toHaveLength(1);
   expect(residentStatusLabel('TAMVANG', tr)).toBe('Tạm vắng');
 });

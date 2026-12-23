@@ -36,11 +36,11 @@ public class ResidentExcelExportController {
         Workbook workbook = ExcelExportUtil.createWorkbook();
         Sheet sheet = ExcelExportUtil.createSheet(workbook, "Danh sách cư dân");
 
-        ExcelExportUtil.createReportTitleRow(sheet, "DANH SÁCH CƯ DÂN", 8);
-        ExcelExportUtil.createExportInfoRow(sheet, 8);
+        ExcelExportUtil.createReportTitleRow(sheet, "DANH SÁCH CƯ DÂN", 9);
+        ExcelExportUtil.createExportInfoRow(sheet, 9);
 
         List<String> headers = Arrays.asList(
-                "ID", "Họ tên", "Email", "Số điện thoại", "Tuổi", "Giới tính", "Tình trạng cư trú", "Các căn hộ"
+                "ID", "Họ tên", "Email", "Số điện thoại", "Ngày sinh", "Tuổi", "Giới tính", "Tình trạng cư trú", "Các căn hộ"
         );
 
         ExcelExportUtil.createHeaderRow(sheet, headers, 3);
@@ -53,6 +53,7 @@ public class ResidentExcelExportController {
             rowData.add(resident.getFullName());
             rowData.add(resident.getEmail());
             rowData.add(resident.getPhone());
+            rowData.add(resident.getDateOfBirth() == null ? "" : resident.getDateOfBirth().format(com.example.demo.util.AppClock.DATE_FORMAT));
             rowData.add(resident.getAge());
             rowData.add(formatGender(resident.getGender()));
             rowData.add(formatResidentStatus(resident.getStatus() != null ? resident.getStatus().name() : ""));
