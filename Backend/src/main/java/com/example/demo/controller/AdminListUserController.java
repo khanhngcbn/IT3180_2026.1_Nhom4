@@ -1,5 +1,6 @@
 package com.example.demo.controller;
 
+import com.example.demo.util.ResidentProfile;
 import com.example.demo.dto.ManualUserDTO;
 import com.example.demo.dto.ResidentDTO;
 import com.example.demo.entity.Apartment;
@@ -159,7 +160,8 @@ public class AdminListUserController {
 
         ResidentDTO respDTO = new ResidentDTO();
         respDTO.setFullName(resident.getFullName());
-        respDTO.setAge(resident.getAge());
+        respDTO.setDateOfBirth(resident.getDateOfBirth());
+        respDTO.setGender(ResidentProfile.normalizeGender(resident.getGender()));
         respDTO.setPhone(resident.getPhone());
         respDTO.setRole(user.getRole());
         respDTO.setApartmentNumbers(resident.getApartmentNumbers());

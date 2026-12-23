@@ -1,5 +1,6 @@
 package com.example.demo.service;
 
+import com.example.demo.util.ResidentProfile;
 import com.example.demo.dto.ManualUserDTO;
 import com.example.demo.dto.ResidentDTO;
 import com.example.demo.dto.UserDTO;
@@ -42,7 +43,8 @@ public class UserService {
     public void addUser(UserDTO request) {
         Resident resident = new Resident();
         resident.setFullName(request.getFullName());
-        resident.setAge(request.getAge());
+        ResidentProfile.applyBirthDate(resident, request.getDateOfBirth());
+        ResidentProfile.applyGender(resident, request.getGender());
         resident.setPhone(request.getPhone());
         resident.setEmail(request.getEmail());
         resident.setApartmentNumbers(request.getApartmentNumbers() == null
@@ -95,7 +97,8 @@ public class UserService {
     public void addUser(ManualUserDTO request) {
         Resident resident = new Resident();
         resident.setFullName(request.getFullName());
-        resident.setAge(request.getAge());
+        ResidentProfile.applyBirthDate(resident, request.getDateOfBirth());
+        ResidentProfile.applyGender(resident, request.getGender());
         resident.setPhone(request.getPhone());
         resident.setEmail(request.getEmail());
         resident.setApartmentNumbers(request.getApartmentNumbers());

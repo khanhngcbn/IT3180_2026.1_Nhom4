@@ -21,7 +21,7 @@ class RegistrationStatusTest {
     private ResidentStatus register(String name, String extraJson) throws Exception {
         String email = name + "@example.com";
         UserDTO dto = objectMapper.readValue("{\"name\":\"" + name + "\",\"password\":\"Cutru@1357\","
-                + "\"fullName\":\"Cư Dân Mới\",\"email\":\"" + email + "\",\"phone\":\"0912345678\",\"age\":30,"
+                + "\"fullName\":\"Cư Dân Mới\",\"email\":\"" + email + "\",\"phone\":\"0912345678\",\"dateOfBirth\":\"1996-05-20\",\"gender\":\"female\","
                 + "\"apartmentNumbers\":[]" + extraJson + "}", UserDTO.class);
         userService.registerResident(dto);
         return residentRepository.findFirstByEmailIgnoreCase(email).getStatus();

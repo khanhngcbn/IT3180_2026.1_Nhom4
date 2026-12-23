@@ -1,4 +1,4 @@
-import { ageOn, filterResidents, residentStatusLabel } from './residents';
+import { ageOn, birthDateError, filterResidents, genderValue, residentStatusLabel } from './residents';
 
 const tr = (vi) => vi;
 
@@ -6,6 +6,19 @@ test('age counts whole years up to the given day', () => {
   expect(ageOn('1990-12-24', '2026-12-23')).toBe(35);
   expect(ageOn('1990-12-23', '2026-12-23')).toBe(36);
   expect(ageOn(null, '2026-12-23')).toBeNull();
+});
+
+test('birth date must be given, not in the future and at most 120 years ago', () => {
+  expect(birthDateError('', '2026-12-23')).toBe('missing');
+  expect(birthDateError('2026-12-24', '2026-12-23')).toBe('future');
+  expect(birthDateError('1900-01-01', '2026-12-23')).toBe('tooOld');
+  expect(birthDateError('2007-05-20', '2026-12-23')).toBeNull();
+});
+
+test('old gender values are shown in Vietnamese', () => {
+  expect(genderValue('male')).toBe('Nam');
+  expect(genderValue('Nữ')).toBe('Nữ');
+  expect(genderValue(null)).toBe('');
 });
 
 test('filter matches names without diacritics, by status and apartment', () => {

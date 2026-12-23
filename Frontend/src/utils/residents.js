@@ -18,6 +18,16 @@ export const residentStatusLabel = (status, tr) => {
 export const residentStatusColor = (status) =>
   ({ THUONGTRU: 'green', TAMTRU: 'blue', TAMVANG: 'orange' }[status] || 'gray');
 
+/** Hồ sơ cũ có thể lưu male/female; giao diện thống nhất dùng Nam/Nữ. */
+export const genderValue = (gender) => ({ male: 'Nam', female: 'Nữ' }[(gender || '').toLowerCase()] || gender || '');
+
+/** Lỗi của ngày sinh yyyy-MM-dd so với hôm nay: 'missing', 'future', 'tooOld' hoặc null nếu hợp lệ. */
+export const birthDateError = (dateOfBirth, today) => {
+  if (!dateOfBirth) return 'missing';
+  if (dateOfBirth > today) return 'future';
+  return ageOn(dateOfBirth, today) > 120 ? 'tooOld' : null;
+};
+
 /** Tuổi tròn tính đến ngày `today` (yyyy-MM-dd), từ ngày sinh yyyy-MM-dd. */
 export const ageOn = (dateOfBirth, today) => {
   if (!dateOfBirth || !today) return null;

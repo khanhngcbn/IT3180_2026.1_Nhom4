@@ -104,10 +104,10 @@ public class ComplaintController {
             }
         }
         try {
-            complaintService.deleteComplaintById(id);
+            complaintService.deleteComplaintById(id, access.isAdmin());
             return ResponseEntity.ok("Complaint deleted successfully");
         } catch (IllegalStateException e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body("Chỉ xóa được phản ánh đang chờ xử lý");
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error deleting complaint");
         }

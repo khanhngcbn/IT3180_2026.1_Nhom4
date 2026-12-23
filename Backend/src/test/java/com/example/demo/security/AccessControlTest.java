@@ -74,7 +74,8 @@ class AccessControlTest {
         dto.setFullName("Người Chờ Duyệt");
         dto.setEmail("choduyet01@example.com");
         dto.setPhone("0912345678");
-        dto.setAge(30L);
+        dto.setDateOfBirth(java.time.LocalDate.of(1996, 5, 20));
+        dto.setGender("Nam");
         dto.setApartmentNumbers(Set.of());
         userService.registerResident(dto);
 

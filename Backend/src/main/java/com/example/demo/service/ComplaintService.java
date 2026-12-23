@@ -109,12 +109,19 @@ public class ComplaintService {
                 "/users/my-complaints/"
         );
     }
-    public void deleteComplaintById(Long id) {
+    /**
+     * Cư dân chỉ rút lại được phản ánh đang chờ. Ban quản lý xóa được cả phản ánh đã xong
+     * (đã giải quyết, đã từ chối); phản ánh đang xử lý thì không ai xóa được.
+     */
+    public void deleteComplaintById(Long id, boolean byAdmin) {
         Complaint complaint = complaintRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Complaint with ID " + id + " not found."));
 
-        if (complaint.getStatus() != ComplaintStatus.PENDING) {
-            throw new IllegalStateException("Cannot delete a complaint that is currently IN_PROGRESS.");
+        if (byAdmin && complaint.getStatus() == ComplaintStatus.IN_PROGRESS) {
+            throw new IllegalStateException("Không xóa được phản ánh đang xử lý");
+        }
+        if (!byAdmin && complaint.getStatus() != ComplaintStatus.PENDING) {
+            throw new IllegalStateException("Chỉ xóa được phản ánh đang chờ xử lý");
         }
 
         complaintRepository.deleteById(id);

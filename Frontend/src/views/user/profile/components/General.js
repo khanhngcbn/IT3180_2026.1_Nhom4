@@ -8,6 +8,8 @@ import { useToast } from '@chakra-ui/react';
 import Information from "views/admin/profile/components/Information";
 import ChangePassModal from "./ChangePassModal";
 import { useLanguage } from "contexts/LanguageContext";
+import { genderValue } from 'utils/residents';
+import { formatDate } from 'utils/vnFormat';
 const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
 // Assets
 export default function GeneralInformation(props) {
@@ -31,6 +33,8 @@ export default function GeneralInformation(props) {
   // Chakra Color Mode
 
   const [user, setUser] = useState({});
+  const gender = genderValue(user?.gender);
+  const genderLabel = gender === 'Nam' ? tr('Nam', 'Male') : gender === 'Nữ' ? tr('Nữ', 'Female') : gender;
 
   useEffect(() => {
     const fetchUserData = async () => {
@@ -155,7 +159,8 @@ export default function GeneralInformation(props) {
           <Information boxShadow={cardShadow} title={tr('Họ và tên', 'Full Name')} value={user?.fullName || 'N/A'} />
           <Information boxShadow={cardShadow} title={tr('Email', 'Email')} value={user?.email || 'N/A'} />
           <Information boxShadow={cardShadow} title={tr('Số điện thoại', 'Phone')} value={user?.phone || 'N/A'} />
-          <Information boxShadow={cardShadow} title={tr('Tuổi', 'Age')} value={user?.age || 'N/A'} />
+          <Information boxShadow={cardShadow} title={tr('Ngày sinh', 'Date of birth')} value={user?.dateOfBirth ? formatDate(user.dateOfBirth) : 'N/A'} />
+          <Information boxShadow={cardShadow} title={tr('Giới tính', 'Gender')} value={genderLabel || 'N/A'} />
           <Button
                   gridColumn="1 / -1"
                   w="100%"

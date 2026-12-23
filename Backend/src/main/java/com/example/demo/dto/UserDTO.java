@@ -1,5 +1,10 @@
 package com.example.demo.dto;
 
+import com.example.demo.util.ResidentProfile;
+import java.time.LocalDate;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.AssertTrue;
 import com.example.demo.enums.ResidentStatus;
 import com.example.demo.validation.ApartmentsExists;
 import com.example.demo.validation.UniqueEmail;
@@ -28,9 +33,11 @@ public class UserDTO {
     @NotBlank(message = "Full name is required")
     private String fullName;
 
-    @Min(value = 1, message = "Age must be at least 1")
-    @Max(value = 120, message = "Age must be less than or equal to 120")
-    private Long age;
+    @NotNull(message = "Vui lòng nhập ngày sinh")
+    private LocalDate dateOfBirth;
+
+    @NotBlank(message = "Vui lòng chọn giới tính")
+    private String gender;
 
     @NotBlank(message = "Phone is required")
     @Pattern(regexp = "\\d{10}", message = "Phone must be 10 digits")
@@ -47,4 +54,11 @@ public class UserDTO {
 
     /** Trạng thái cư trú cư dân tự khai khi đăng ký; bỏ trống thì tính là thường trú. */
     private ResidentStatus status;
+
+    /** Bỏ trống đã có @NotNull báo riêng, ở đây chỉ kiểm tra khoảng hợp lệ. */
+    @JsonIgnore
+    @AssertTrue(message = "Ngày sinh không hợp lệ")
+    public boolean isBirthDateInRange() {
+        return dateOfBirth == null || ResidentProfile.isValidBirthDate(dateOfBirth);
+    }
 }

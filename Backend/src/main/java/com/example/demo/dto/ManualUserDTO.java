@@ -1,5 +1,9 @@
 package com.example.demo.dto;
 
+import com.example.demo.util.ResidentProfile;
+import java.time.LocalDate;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.validation.constraints.AssertTrue;
 import com.example.demo.enums.ResidentStatus;
 import com.example.demo.validation.ApartmentsExists;
 import com.example.demo.validation.UniqueEmail;
@@ -29,7 +33,8 @@ public class ManualUserDTO {
     private String role;
 
     private String fullName;
-    private Long age;
+    private LocalDate dateOfBirth;
+    private String gender;
     private String phone;
 
     @Email(message = "Email should be valid")
@@ -40,4 +45,10 @@ public class ManualUserDTO {
     private Set<String> apartmentNumbers;
 
     private ResidentStatus status;
+
+    @JsonIgnore
+    @AssertTrue(message = "Ngày sinh không hợp lệ")
+    public boolean isBirthDateInRange() {
+        return dateOfBirth == null || ResidentProfile.isValidBirthDate(dateOfBirth);
+    }
 }

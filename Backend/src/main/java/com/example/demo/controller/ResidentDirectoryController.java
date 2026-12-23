@@ -1,5 +1,6 @@
 package com.example.demo.controller;
 
+import com.example.demo.util.ResidentProfile;
 import com.example.demo.entity.ManualNotification;
 import com.example.demo.entity.Resident;
 import com.example.demo.entity.User;
@@ -155,7 +156,7 @@ public class ResidentDirectoryController {
         resident.setFullName(form.fullName().trim().replaceAll("\\s+", " "));
         resident.setDateOfBirth(dob);
         resident.setAge((long) Period.between(dob, LocalDate.now(VN)).getYears());
-        if (form.gender() != null && !form.gender().isBlank()) resident.setGender(form.gender().trim());
+        ResidentProfile.applyGender(resident, form.gender());
         resident.setStatus(parseStatus(form.status()));
     }
 
@@ -181,7 +182,7 @@ public class ResidentDirectoryController {
         m.put("age", r.getDateOfBirth() != null
                 ? Period.between(r.getDateOfBirth(), LocalDate.now(VN)).getYears()
                 : r.getAge());
-        m.put("gender", r.getGender());
+        m.put("gender", ResidentProfile.normalizeGender(r.getGender()));
         m.put("apartmentNumber", firstApartment(r));
         m.put("apartmentNumbers", r.getApartmentNumbers() == null ? List.of() : new TreeSet<>(r.getApartmentNumbers()));
         m.put("status", r.getStatus() == null ? null : r.getStatus().name());

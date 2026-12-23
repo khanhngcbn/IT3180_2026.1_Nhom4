@@ -1,5 +1,6 @@
 package com.example.demo.service;
 
+import com.example.demo.util.ResidentProfile;
 import com.example.demo.dto.ResidentDTO;
 import com.example.demo.entity.Apartment;
 import com.example.demo.entity.Resident;
@@ -66,7 +67,8 @@ public class ResidentService {
             return false;
         }
         resident.setFullName(user.getFullName());
-        resident.setAge(user.getAge());
+        ResidentProfile.applyBirthDate(resident, user.getDateOfBirth());
+        ResidentProfile.applyGender(resident, user.getGender());
         resident.setPhone(user.getPhone());
         resident.setApartmentNumbers(user.getApartmentNumbers());
         resident.setStatus(user.getStatus());

@@ -18,6 +18,14 @@ import {
     MenuList,
     MenuItem,
     Link,
+    IconButton,
+    Tooltip,
+    AlertDialog,
+    AlertDialogBody,
+    AlertDialogContent,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogOverlay,
     Modal,
     ModalOverlay,
     ModalContent,
@@ -35,7 +43,8 @@ import {
     getSortedRowModel,
     useReactTable,
   } from '@tanstack/react-table';
-  import axios from 'axios';
+  import { DeleteIcon } from '@chakra-ui/icons';
+  import api from 'services/apiConfig';
   import { MdCheckCircle, MdCancel, MdHourglassEmpty, MdAutorenew } from 'react-icons/md';
   import Card from 'components/card/Card';
   import TableMenu from 'components/menu/TableMenu'; // Renamed to avoid conflict with Chakra's Menu
@@ -58,6 +67,10 @@ import {
     const [isVisible, setIsVisible] = React.useState(true);
     const contentDisclosure = useDisclosure(); // For content view modal
     const [selectedContent, setSelectedContent] = React.useState('');
+    const deleteDisclosure = useDisclosure();
+    const [deleting, setDeleting] = React.useState(null);
+    const [isDeleting, setIsDeleting] = React.useState(false);
+    const cancelDeleteRef = React.useRef();
     const rowsPerPage = 5;
     const [searchTerm, setSearchTerm] = React.useState('');
 
@@ -106,6 +119,26 @@ import {
           });
         }
       };
+
+    const confirmDelete = async () => {
+      setIsDeleting(true);
+      try {
+        await api.delete(`/complaints/delete/${deleting.id}`);
+        toast({ title: tr('Đã xóa phản ánh', 'Complaint deleted'), status: 'success', duration: 2500, isClosable: true });
+        deleteDisclosure.onClose();
+        refreshData();
+      } catch (err) {
+        toast({
+          title: tr('Không xóa được', 'Could not delete'),
+          description: typeof err.response?.data === 'string' ? err.response.data : undefined,
+          status: 'error',
+          duration: 5000,
+          isClosable: true,
+        });
+      } finally {
+        setIsDeleting(false);
+      }
+    };
 
     React.useEffect(() => {
       if (Array.isArray(tableData)) {
@@ -253,7 +286,38 @@ import {
       );
     };
 
-    const columns = generateColumns(columnsConfig);
+    const columns = [
+      ...generateColumns(columnsConfig),
+      columnHelper.display({
+        id: 'actions',
+        header: () => (
+          <Text fontSize={{ sm: '10px', lg: '12px' }} color="gray.400">{tr('Thao tác', 'Actions')}</Text>
+        ),
+        cell: (info) => {
+          const complaint = info.row.original;
+          const locked = complaint.status === 'IN_PROGRESS';
+          const label = locked
+            ? tr('Phản ánh đang xử lý, chưa xóa được', 'In progress, cannot be deleted yet')
+            : tr('Xóa phản ánh', 'Delete complaint');
+          return (
+            <Tooltip label={label} shouldWrapChildren>
+              <IconButton
+                size="sm"
+                variant="ghost"
+                colorScheme="red"
+                icon={<DeleteIcon />}
+                aria-label={label}
+                isDisabled={locked}
+                onClick={() => {
+                  setDeleting(complaint);
+                  deleteDisclosure.onOpen();
+                }}
+              />
+            </Tooltip>
+          );
+        },
+      }),
+    ];
 
     const table = useReactTable({
       data,
@@ -391,6 +455,26 @@ import {
             </Flex>
           </>
         )}
+        <AlertDialog
+          isOpen={deleteDisclosure.isOpen}
+          leastDestructiveRef={cancelDeleteRef}
+          onClose={deleteDisclosure.onClose}
+          isCentered
+        >
+          <AlertDialogOverlay>
+            <AlertDialogContent>
+              <AlertDialogHeader>{tr('Xóa phản ánh', 'Delete complaint')}</AlertDialogHeader>
+              <AlertDialogBody>
+                {tr(`Xóa phản ánh số ${deleting?.id} "${deleting?.title}"? Không hoàn tác được.`,
+                  `Delete complaint #${deleting?.id} "${deleting?.title}"? This cannot be undone.`)}
+              </AlertDialogBody>
+              <AlertDialogFooter>
+                <Button ref={cancelDeleteRef} onClick={deleteDisclosure.onClose}>{tr('Hủy', 'Cancel')}</Button>
+                <Button colorScheme="red" ml={3} onClick={confirmDelete} isLoading={isDeleting}>{tr('Xóa', 'Delete')}</Button>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialogOverlay>
+        </AlertDialog>
         <Modal isOpen={contentDisclosure.isOpen} onClose={contentDisclosure.onClose} size="2xl">
           <ModalOverlay />
           <ModalContent>

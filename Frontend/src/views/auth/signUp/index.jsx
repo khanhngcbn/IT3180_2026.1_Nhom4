@@ -54,6 +54,8 @@ import illustration from 'assets/img/auth/auth.png';
 import { MdOutlineRemoveRedEye } from 'react-icons/md';
 import { RiEyeCloseLine } from 'react-icons/ri';
 import { useLanguage } from 'contexts/LanguageContext';
+import { birthDateError } from 'utils/residents';
+import { todayVn } from 'utils/vnFormat';
 
 const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
 
@@ -71,7 +73,7 @@ function SignUp() {
   const handleClick = () => setShow(!show);
 
   const [fullName, setFullName] = useState('');
-  const [age, setAge] = useState('');
+  const [dateOfBirth, setDateOfBirth] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [apartmentNumber, setApartmentNumber] = useState('');
@@ -99,6 +101,17 @@ function SignUp() {
       setError([tr('Tên đăng nhập và mật khẩu không được để trống.', 'Username and password must not be empty.')]);
       return;
     }
+    const dobError = birthDateError(dateOfBirth, todayVn());
+    if (dobError) {
+      setError([dobError === 'missing'
+        ? tr('Vui lòng nhập ngày sinh.', 'Please enter your date of birth.')
+        : tr('Ngày sinh không hợp lệ.', 'The date of birth is not valid.')]);
+      return;
+    }
+    if (!gender) {
+      setError([tr('Vui lòng chọn giới tính.', 'Please select your gender.')]);
+      return;
+    }
     if (!apartmentNumber) {
       setError([tr('Vui lòng chọn căn hộ bạn đang ở.', 'Please select your apartment.')]);
       return;
@@ -112,7 +125,7 @@ function SignUp() {
       fullName,
       email,
       phone,
-      age,
+      dateOfBirth,
       gender,
       name,
       password,
@@ -408,7 +421,7 @@ function SignUp() {
                   onChange={(e) => setFullName(e.target.value)}
                 />
 
-                <FormLabel htmlFor="signup-age"
+                <FormLabel htmlFor="signup-dob"
                   display="flex"
                   ms="4px"
                   fontSize="sm"
@@ -416,9 +429,9 @@ function SignUp() {
                   color={textColor}
                   mb="8px"
                 >
-                  {tr('Tuổi', 'Age')}<Text color={brandStars}>*</Text>
+                  {tr('Ngày sinh', 'Date of birth')}<Text color={brandStars}>*</Text>
                 </FormLabel>
-                <Input id="signup-age"
+                <Input id="signup-dob"
                   isRequired={true}
                   variant="auth"
                   borderRadius="20px"
@@ -426,13 +439,14 @@ function SignUp() {
                   _hover={{ borderColor: "gray.400" }}
                   fontSize="sm"
                   ms={{ base: '0px', md: '0px' }}
-                  type="text"
-                  inputMode="numeric"
+                  type="date"
+                  max={todayVn()}
+                  autoComplete="bday"
                   mb="24px"
                   fontWeight="500"
                   size="lg"
-                  value={age} // Thêm dòng này để liên kết state với input
-                  onChange={(e) => setAge(e.target.value)}
+                  value={dateOfBirth}
+                  onChange={(e) => setDateOfBirth(e.target.value)}
                 />
 
                 <FormLabel htmlFor="signup-gender"
@@ -460,8 +474,8 @@ function SignUp() {
                   value={gender} // Thêm dòng này để liên kết state với input
                   onChange={(e) => setGender(e.target.value)}
                 >
-                  <option value="male">{tr('Nam', 'Male')}</option>
-                  <option value="female">{tr('Nữ', 'Female')}</option>
+                  <option value="Nam">{tr('Nam', 'Male')}</option>
+                  <option value="Nữ">{tr('Nữ', 'Female')}</option>
                 </Select>
 
                 <FormLabel htmlFor="signup-apartment"

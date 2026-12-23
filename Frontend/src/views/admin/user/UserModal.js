@@ -22,6 +22,8 @@ import Select from 'components/select/Select';
   import { WarningIcon } from '@chakra-ui/icons';
   import { MdCheckCircle } from 'react-icons/md';
   import { useLanguage } from 'contexts/LanguageContext';
+  import { birthDateError, genderValue } from 'utils/residents';
+  import { todayVn } from 'utils/vnFormat';
   
   const UserModal = ({ isOpen, onClose, mode, userData, onSubmit, error }) => {
     const { tr } = useLanguage();
@@ -35,7 +37,8 @@ import Select from 'components/select/Select';
       phone: '',
       ...(mode !== 'view' ? { role: 'ADMIN' } : { status: 'THUONGTRU' }),
       fullName: '',
-      age: '',
+      dateOfBirth: '',
+      gender: '',
       apartmentNumbers: '',
     });
     const [isSubmitting, setIsSubmitting] = React.useState(false);
@@ -46,7 +49,8 @@ import Select from 'components/select/Select';
       if (mode === 'edit' || mode === 'view') {
         setFormData({
           fullName: userData.fullName || '',
-          age: userData.age || '',
+          dateOfBirth: userData.dateOfBirth || '',
+          gender: genderValue(userData.gender),
           phone: userData.phone || '',
           role: userData.role || 'ADMIN',
           status: userData.status || 'THUONGTRU',
@@ -63,7 +67,8 @@ import Select from 'components/select/Select';
           phone: '',
           role: 'ADMIN',
           fullName: '',
-          age: '',
+          dateOfBirth: '',
+          gender: '',
           status: 'THUONGTRU',
           apartmentNumbers: '',
         });
@@ -81,14 +86,16 @@ import Select from 'components/select/Select';
             formData.password.trim() !== '' &&
             formData.phone.trim() !== '' &&
             formData.fullName.trim() !== '' &&
-            formData.age !== '' && !isNaN(formData.age) &&
+            !birthDateError(formData.dateOfBirth, todayVn()) &&
+            formData.gender !== '' &&
             formData.apartmentNumbers.trim() !== '' &&
             formData.status !== ''
           );
         } else if (mode === 'edit') {
           return (
             formData.fullName.trim() !== '' &&
-            formData.age !== '' && !isNaN(formData.age) &&
+            !birthDateError(formData.dateOfBirth, todayVn()) &&
+            formData.gender !== '' &&
             formData.phone.trim() !== '' &&
             formData.apartmentNumbers.trim() !== '' &&
             formData.status !== '' &&
@@ -359,11 +366,12 @@ import Select from 'components/select/Select';
                       color={textColor}
                       mb="8px"
                     >
-                      {tr('Tuổi', 'Age')}<Text color={brandStars}>*</Text>
+                      {tr('Ngày sinh', 'Date of birth')}<Text color={brandStars}>*</Text>
                     </FormLabel>
                     <Input
-                      type="number"
-                      name="age"
+                      type="date"
+                      max={todayVn()}
+                      name="dateOfBirth"
                       isRequired={true}
                       variant="auth"
                       fontSize="sm"
@@ -371,10 +379,37 @@ import Select from 'components/select/Select';
                       mb="24px"
                       fontWeight="500"
                       size="lg"
-                      value={formData.age}
+                      value={formData.dateOfBirth}
                       onChange={handleChange}
                       isReadOnly={mode === 'view'}
                     />
+                    <FormLabel
+                      display="flex"
+                      ms="4px"
+                      fontSize="sm"
+                      fontWeight="500"
+                      color={textColor}
+                      mb="8px"
+                    >
+                      {tr('Giới tính', 'Gender')}<Text color={brandStars}>*</Text>
+                    </FormLabel>
+                    <Select
+                      name="gender"
+                      isRequired={true}
+                      variant="auth"
+                      fontSize="sm"
+                      ms={{ base: '0px', md: '0px' }}
+                      mb="24px"
+                      fontWeight="500"
+                      size="lg"
+                      placeholder={tr('Chọn giới tính', 'Select gender')}
+                      value={formData.gender}
+                      onChange={handleChange}
+                      isDisabled={mode === 'view'}
+                    >
+                      <option value="Nam">{tr('Nam', 'Male')}</option>
+                      <option value="Nữ">{tr('Nữ', 'Female')}</option>
+                    </Select>
                     <FormLabel
                       display="flex"
                       ms="4px"

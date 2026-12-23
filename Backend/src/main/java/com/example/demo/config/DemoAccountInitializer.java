@@ -1,5 +1,6 @@
 package com.example.demo.config;
 
+import java.time.LocalDate;
 import com.example.demo.dto.ManualUserDTO;
 import com.example.demo.entity.User;
 import com.example.demo.enums.ResidentStatus;
@@ -30,19 +31,19 @@ public class DemoAccountInitializer implements CommandLineRunner {
 
     private static final Logger log = LoggerFactory.getLogger(DemoAccountInitializer.class);
 
-    private record DemoAccount(String username, String password, String role, String fullName, long age,
+    private record DemoAccount(String username, String password, String role, String fullName, String dateOfBirth, String gender,
                                String phone, String email, Set<String> apartments, ResidentStatus status,
                                boolean active) {
     }
 
     static final List<DemoAccount> ACCOUNTS = List.of(
-            new DemoAccount("ketoan", "Ketoan@123", "ADMIN", "Lương Thị Hồng Nhung", 35,
+            new DemoAccount("ketoan", "Ketoan@123", "ADMIN", "Lương Thị Hồng Nhung", "1991-03-12", "Nữ",
                     "0901000002", "ketoan@bluemoon.test", Set.of(), ResidentStatus.THUONGTRU, true),
-            new DemoAccount("cudan01", "Cudan@123", "USER", "Trần Quốc Bảo", 42,
+            new DemoAccount("cudan01", "Cudan@123", "USER", "Trần Quốc Bảo", "1984-05-20", "Nam",
                     "0901000003", "cudan01@bluemoon.test", Set.of("A0012"), ResidentStatus.THUONGTRU, true),
-            new DemoAccount("cudan02", "Cudan@123", "USER", "Lê Thị Thu Hằng", 29,
+            new DemoAccount("cudan02", "Cudan@123", "USER", "Lê Thị Thu Hằng", "1997-09-08", "Nữ",
                     "0901000004", "cudan02@bluemoon.test", Set.of("A0023", "A0024"), ResidentStatus.TAMTRU, true),
-            new DemoAccount("cudan09", "Cudan@123", "USER", "Đặng Quang Huy", 50,
+            new DemoAccount("cudan09", "Cudan@123", "USER", "Đặng Quang Huy", "1976-02-17", "Nam",
                     "0901000005", "cudan09@bluemoon.test", Set.of(), ResidentStatus.TAMVANG, false)
     );
 
@@ -79,7 +80,8 @@ public class DemoAccountInitializer implements CommandLineRunner {
         dto.setPassword(account.password());
         dto.setRole(account.role());
         dto.setFullName(account.fullName());
-        dto.setAge(account.age());
+        dto.setDateOfBirth(LocalDate.parse(account.dateOfBirth()));
+        dto.setGender(account.gender());
         dto.setPhone(account.phone());
         dto.setEmail(account.email());
         dto.setApartmentNumbers(new HashSet<>(account.apartments()));
