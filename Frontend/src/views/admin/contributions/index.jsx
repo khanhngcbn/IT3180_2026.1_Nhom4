@@ -66,6 +66,7 @@ import { viewInvoice, markInvoiceAsPaid } from './services/invoiceService';
 // Custom components
 import Card from 'components/card/Card';
 import { useLanguage } from 'contexts/LanguageContext';
+import { formatDateTime } from 'utils/vnFormat';
 
 function Contributions() {
   const { tr, language } = useLanguage();
@@ -1101,7 +1102,7 @@ function Contributions() {
                               {getPaymentStatusLabel(contribution.paymentStatus)}
                             </Badge>
                           </Td>
-                          <Td>{formatDate(contribution.createdAt)}</Td>
+                          <Td>{formatDateTime(contribution.createdAt)}</Td>
                           <Td>
                             <Flex gap={2}>
                               <Tooltip label={tr('Xem chi tiết hóa đơn', 'View invoice details')}>
@@ -1203,7 +1204,7 @@ function Contributions() {
                               {tr('Đang hoạt động', 'Active')}
                             </Badge>
                           </Td>
-                          <Td>{formatDate(type.createdAt)}</Td>
+                          <Td>{formatDateTime(type.createdAt)}</Td>
                           <Td>
                             <Flex gap={2}>
                               <Tooltip label={tr('Chỉnh sửa', 'Edit')}>
@@ -1398,7 +1399,7 @@ function Contributions() {
                                   {getPaymentStatusLabel(item.paymentStatus)}
                                 </Badge>
                               </Td>
-                              <Td>{formatDate(item.createdAt)}</Td>
+                              <Td>{formatDateTime(item.createdAt)}</Td>
                             </Tr>
                           ))}
                         </Tbody>

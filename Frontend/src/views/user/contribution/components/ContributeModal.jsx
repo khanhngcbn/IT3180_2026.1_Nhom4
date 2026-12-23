@@ -29,6 +29,7 @@ import {
   contributeToContribution,
 } from 'views/admin/contributions/services/contributionService';
 import { useLanguage } from 'contexts/LanguageContext';
+import { formatDateTime } from 'utils/vnFormat';
 
 const ContributeModal = ({ isOpen, onClose, contribution, onRefresh }) => {
   const { tr, language } = useLanguage();
@@ -184,12 +185,6 @@ const ContributeModal = ({ isOpen, onClose, contribution, onRefresh }) => {
     return amount.toLocaleString(language === 'vi' ? 'vi-VN' : 'en-US') + ' USD';
   };
 
-  // Format date
-  const formatDate = (dateString) => {
-    if (!dateString) return tr('Không giới hạn', 'Unlimited');
-    return new Date(dateString).toLocaleDateString(language === 'vi' ? 'vi-VN' : 'en-US');
-  };
-
   return (
     <Modal isOpen={isOpen} onClose={handleClose} size="lg">
       <ModalOverlay />
@@ -233,7 +228,7 @@ const ContributeModal = ({ isOpen, onClose, contribution, onRefresh }) => {
                 </Flex>
                 <Flex justify="space-between">
                   <Text fontWeight="bold">{tr('Ngày tạo:', 'Created:')}</Text>
-                  <Text>{formatDate(invoice.createdDate)}</Text>
+                  <Text>{formatDateTime(invoice.createdDate)}</Text>
                 </Flex>
                 <Flex justify="space-between">
                   <Text fontWeight="bold">{tr('Trạng thái:', 'Status:')}</Text>

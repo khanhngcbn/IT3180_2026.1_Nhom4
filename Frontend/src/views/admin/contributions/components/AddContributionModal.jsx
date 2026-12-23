@@ -20,6 +20,7 @@ import {
 
 import { createAdminContribution } from '../services/contributionService';
 import { useLanguage } from 'contexts/LanguageContext';
+import { todayVn } from 'utils/vnFormat';
 
 const AddContributionModal = ({ isOpen, onClose, contributionTypes = [], onRefresh }) => {
   const { tr } = useLanguage();
@@ -88,9 +89,7 @@ const AddContributionModal = ({ isOpen, onClose, contributionTypes = [], onRefre
       return;
     }
 
-    const today = new Date();
-    const endDate = new Date(formData.endDate);
-    if (endDate <= today) {
+    if (formData.endDate <= todayVn()) {
       toast({
         title: tr('Lỗi', 'Error'),
         description: tr('Ngày kết thúc phải ở trong tương lai', 'End date must be in the future'),
@@ -246,7 +245,7 @@ const AddContributionModal = ({ isOpen, onClose, contributionTypes = [], onRefre
               size="lg"
               fontSize="sm"
               borderRadius="15px"
-              min={new Date().toISOString().split('T')[0]}
+              min={todayVn()}
             />
           </FormControl>
         </ModalBody>

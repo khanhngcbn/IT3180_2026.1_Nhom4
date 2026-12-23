@@ -1,4 +1,4 @@
-import { formatDate, formatMoney } from 'utils/vnFormat';
+import { formatDate, formatDateTime, formatMoney } from 'utils/vnFormat';
 import {
     Flex,
     Box,
@@ -214,7 +214,8 @@ import {
             let displayValue = cellValue;
             if (accessor === 'status') displayValue = translateBillStatus(cellValue);
             if (accessor === 'billType') displayValue = translateBillType(cellValue);
-            if (accessor === 'dueDate' || accessor === 'createdAt') displayValue = formatDate(cellValue);
+            if (accessor === 'dueDate') displayValue = formatDate(cellValue);
+            if (accessor === 'createdAt') displayValue = formatDateTime(cellValue);
             if (accessor === 'amount') displayValue = formatMoney(cellValue);
 
             return (

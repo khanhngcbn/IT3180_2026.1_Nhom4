@@ -15,6 +15,7 @@ import {
   getUserFormData,
 } from 'views/admin/contributions/services/contributionService';
 import { useLanguage } from 'contexts/LanguageContext';
+import { formatDateTime } from 'utils/vnFormat';
 import usePaymentWatcher from 'utils/usePaymentWatcher';
 
 function UserContribution() {
@@ -857,7 +858,7 @@ function UserContribution() {
                         {contributionInvoices.map((invoice) => (
                           <Tr key={invoice.id || Math.random()}>
                             <Td>{invoice.invoiceNumber || '-'}</Td>
-                            <Td>{formatDate(invoice.createdAt)}</Td>
+                            <Td>{formatDateTime(invoice.createdAt)}</Td>
                             <Td>{formatCurrency(invoice.totalAmount || 0)}</Td>
                             <Td>
                               <Badge 

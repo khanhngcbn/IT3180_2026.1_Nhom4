@@ -60,6 +60,7 @@ import {
   MdAddCircleOutline,
 } from 'react-icons/md';
 import { useLanguage } from 'contexts/LanguageContext';
+import { formatDateTime } from 'utils/vnFormat';
 
 const InvoicesAdmin = () => {
   const { tr, language } = useLanguage();
@@ -966,7 +967,7 @@ const InvoicesAdmin = () => {
                       <Td>{invoice.apartmentNumber}</Td>
                       <Td>{invoice.residentName}</Td>
                       <Td>{formatCurrency(invoice.totalAmount)}</Td>
-                      <Td>{formatDate(invoice.createdAt)}</Td>
+                      <Td>{formatDateTime(invoice.createdAt)}</Td>
                       <Td>{formatDate(invoice.dueDate)}</Td>
                       <Td>
                         <Badge colorScheme={getStatusColor(invoice.status)}>
@@ -1151,7 +1152,7 @@ const InvoicesAdmin = () => {
                   </FormControl>
                   <FormControl>
                     <FormLabel fontWeight='bold'>{tr('Ngày tạo', 'Created Date')}</FormLabel>
-                    <Text>{formatDate(invoiceDetail.createdAt)}</Text>
+                    <Text>{formatDateTime(invoiceDetail.createdAt)}</Text>
                   </FormControl>
                   <FormControl>
                     <FormLabel fontWeight='bold'>{tr('Hạn thanh toán', 'Due Date')}</FormLabel>

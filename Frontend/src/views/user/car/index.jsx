@@ -23,6 +23,7 @@ import {
 import api from 'services/apiConfig';
 import { FaCar, FaBuilding, FaDoorOpen, FaArrowUp, FaMotorcycle, FaSwimmingPool, FaCheck } from 'react-icons/fa';
 import { useLanguage } from 'contexts/LanguageContext';
+import { todayVn } from 'utils/vnFormat';
 const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
 
 export default function ParkingBookingPage() {
@@ -73,8 +74,6 @@ export default function ParkingBookingPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toDateStr = (d) =>
     `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  // Ngày hôm nay theo giờ máy (yyyy-mm-dd) làm ngày bắt đầu mặc định
-  const todayStr = () => toDateStr(new Date());
   // Ngày kết thúc mặc định: 30 ngày sau ngày bắt đầu, đúng một tháng tính phí
   const defaultEndDate = (startDate) => {
     if (!startDate) return '';
@@ -84,8 +83,8 @@ export default function ParkingBookingPage() {
   const [formData, setFormData] = useState({
     apartmentNumber: '',
     parkingLotCode: '',
-    startDate: todayStr(),
-    endDate: defaultEndDate(todayStr()),
+    startDate: todayVn(),
+    endDate: defaultEndDate(todayVn()),
     plate: '',
   });
   const [submitStatus, setSubmitStatus] = useState('idle'); // idle, loading, success
@@ -265,8 +264,8 @@ export default function ParkingBookingPage() {
         setFormData({
           apartmentNumber: '',
           parkingLotCode: '',
-          startDate: todayStr(),
-          endDate: defaultEndDate(todayStr()),
+          startDate: todayVn(),
+          endDate: defaultEndDate(todayVn()),
           plate: '',
         });
       }, 1000);
@@ -519,7 +518,7 @@ export default function ParkingBookingPage() {
         <Input
           name="startDate"
           type="date"
-          min={todayStr()}
+          min={todayVn()}
           value={formData.startDate}
           onChange={handleInputChange}
           bg={inputBg}
@@ -533,7 +532,7 @@ export default function ParkingBookingPage() {
         <Input
           name="endDate"
           type="date"
-          min={formData.startDate || todayStr()}
+          min={formData.startDate || todayVn()}
           value={formData.endDate}
           onChange={handleInputChange}
           bg={inputBg}

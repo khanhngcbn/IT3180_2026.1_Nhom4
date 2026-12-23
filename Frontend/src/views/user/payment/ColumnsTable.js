@@ -23,7 +23,7 @@ import {
     Link,
   } from '@chakra-ui/react';
 import { billTypeLabel } from 'utils/billType';
-  import { formatDate, formatMoney } from 'utils/vnFormat';
+  import { formatDate, formatDateTime, formatMoney } from 'utils/vnFormat';
   import * as React from 'react';
   import { useToast } from '@chakra-ui/react';
   import { HStack } from '@chakra-ui/react';
@@ -251,7 +251,7 @@ import { billTypeLabel } from 'utils/billType';
             } else if (accessor === 'dueDate' || accessor === 'createdAt') {
               return (
                 <Text color={textColor} fontSize="sm" fontWeight="700">
-                  {formatDate(value)}
+                  {accessor === 'createdAt' ? formatDateTime(value) : formatDate(value)}
                 </Text>
               );
             } else if (accessor === 'amount') {

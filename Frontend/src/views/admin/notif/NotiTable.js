@@ -24,6 +24,7 @@ import { createColumnHelper, flexRender, getCoreRowModel, useReactTable } from '
 import Card from 'components/card/Card';
 import NotificationModal from './NotifModal';
 import { useLanguage } from 'contexts/LanguageContext';
+import { formatDateTime } from 'utils/vnFormat';
 
 const columnHelper = createColumnHelper();
 
@@ -162,7 +163,7 @@ export default function NotiTable({ tableData }) {
                 ),
                 cell: (info) => (
                     <Text color={textColor} fontSize="sm" fontWeight="700">
-                        {new Date(info.getValue()).toLocaleString(language === 'vi' ? 'vi-VN' : 'en-US')}
+                        {formatDateTime(info.getValue())}
                     </Text>
                 ),
             }),

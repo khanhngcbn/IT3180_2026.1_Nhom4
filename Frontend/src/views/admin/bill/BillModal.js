@@ -20,6 +20,7 @@ import {
   import { WarningIcon } from '@chakra-ui/icons'; 
   import api from 'services/apiConfig';
   import { useLanguage } from 'contexts/LanguageContext';
+  import { todayVn } from 'utils/vnFormat';
 
   // Các loại khoản thu (khớp enum BillType ở backend)
   const BILL_TYPES = [
@@ -30,12 +31,6 @@ import {
     { value: 'OTHER', labelVi: 'Khoản thu khác', labelEn: 'OTHER - Other' },
   ];
 
-  // Ngày hôm nay theo giờ máy, dạng yyyy-MM-dd (dùng cho ô chọn hạn đóng)
-  const todayIso = () => {
-    const d = new Date();
-    const pad = (n) => String(n).padStart(2, '0');
-    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-  };
   
   const BillModal = ({ isOpen, onClose, mode, userData, onSubmit, error }) => {
     const { tr } = useLanguage();
@@ -210,7 +205,7 @@ import {
                       </FormLabel>
                       <Input
                         type={mode === 'view' ? 'text' : 'date'}
-                        min={mode === 'create' ? todayIso() : undefined}
+                        min={mode === 'create' ? todayVn() : undefined}
                         name="dueDate"
                         isRequired={true}
                         variant="auth"

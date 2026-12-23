@@ -606,7 +606,7 @@ public class InvoiceService {
         }).collect(Collectors.toList());
     }
     
-    @Scheduled(cron = "0 0 9 * * ?") // Chạy lúc 9 giờ sáng mỗi ngày
+    @Scheduled(cron = "0 0 9 * * ?", zone = "Asia/Ho_Chi_Minh") // Chạy lúc 9 giờ sáng mỗi ngày
     @Transactional
     public void sendInvoicePaymentReminders() {
         LocalDate today = LocalDate.now();

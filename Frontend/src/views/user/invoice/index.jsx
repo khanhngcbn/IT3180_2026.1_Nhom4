@@ -62,6 +62,7 @@ import {
 } from 'react-icons/md';
 import { FaFileExcel } from 'react-icons/fa';
 import { useLanguage } from 'contexts/LanguageContext';
+import { formatDateTime } from 'utils/vnFormat';
 import { billTypeLabel } from 'utils/billType';
 import { useSearchParams } from 'react-router-dom';
 import usePaymentWatcher from 'utils/usePaymentWatcher';
@@ -857,7 +858,7 @@ const UserInvoice = () => {
                           <Td>{bill.id}</Td>
                           <Td>{bill.billNumber}</Td>
                           <Td>{bill.billTypeName || billTypeLabel(bill.billType, tr)}</Td>
-                          <Td>{formatDate(bill.createdAt)}</Td>
+                          <Td>{formatDateTime(bill.createdAt)}</Td>
                           <Td>{formatDate(bill.dueDate)}</Td>
                           <Td isNumeric>{formatCurrency(bill.amount)}</Td>
                           <Td>{bill.description || ''}</Td>
@@ -961,7 +962,7 @@ const UserInvoice = () => {
                       {invoices.map((invoice) => (
                         <Tr key={invoice.id}>
                           <Td>{invoice.invoiceNumber}</Td>
-                          <Td>{formatDate(invoice.createdAt)}</Td>
+                          <Td>{formatDateTime(invoice.createdAt)}</Td>
                           <Td>{formatDate(invoice.dueDate)}</Td>
                           <Td isNumeric>{formatCurrency(invoice.totalAmount)}</Td>
                           <Td>
@@ -1055,7 +1056,7 @@ const UserInvoice = () => {
                   </FormControl>
                   <FormControl>
                     <FormLabel fontWeight='bold'>{tr('Ngày tạo', 'Created Date')}</FormLabel>
-                    <Text>{formatDate(invoiceDetail.createdAt)}</Text>
+                    <Text>{formatDateTime(invoiceDetail.createdAt)}</Text>
                   </FormControl>
                   <FormControl>
                     <FormLabel fontWeight='bold'>{tr('Hạn thanh toán', 'Due Date')}</FormLabel>

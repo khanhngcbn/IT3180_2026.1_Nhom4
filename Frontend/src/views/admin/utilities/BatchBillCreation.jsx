@@ -34,6 +34,7 @@ import {
 import api from 'services/apiConfig';
 import { MdAdd, MdSave, MdRefresh, MdSearch } from 'react-icons/md';
 import { useLanguage } from 'contexts/LanguageContext';
+import { todayVn } from 'utils/vnFormat';
 
 const BatchBillCreation = () => {
   const { tr } = useLanguage();
@@ -304,10 +305,7 @@ const BatchBillCreation = () => {
     }
   };
 
-  const getCurrentMonth = () => {
-    const date = new Date();
-    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
-  };
+  const getCurrentMonth = () => todayVn().slice(0, 7);
 
   const formatCurrency = (amount) => {
     return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);

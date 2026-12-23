@@ -382,7 +382,7 @@ public class BillService {
         }
     }
 
-    @Scheduled(cron = "0 0 8 * * ?")
+    @Scheduled(cron = "0 0 8 * * ?", zone = "Asia/Ho_Chi_Minh")
     @Transactional
     public void sendPaymentReminders() {
         LocalDate today = LocalDate.now();
