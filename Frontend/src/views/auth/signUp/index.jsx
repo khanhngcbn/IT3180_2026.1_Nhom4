@@ -570,6 +570,14 @@ function SignUp() {
           >
             {tr('Đăng ký', 'Sign Up')}
           </Button>
+          <Text color={textColorDetails} fontWeight="400" fontSize="14px">
+            {tr('Đã có tài khoản?', 'Already have an account?')}
+            <NavLink to="/auth/sign-in">
+              <Text color={textColorBrand} as="span" ms="5px" fontWeight="500">
+                {tr('Đăng nhập', 'Sign In')}
+              </Text>
+            </NavLink>
+          </Text>
         </Flex>
       </Flex>
     </DefaultAuth>
