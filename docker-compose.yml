@@ -1,0 +1,68 @@
+# Chạy BlueMoon trên máy bằng một lệnh:  docker compose up --build
+#   frontend  React (Nginx)   http://localhost:3000
+#   backend   Spring Boot     http://localhost:9090, dùng chung database PostgreSQL trên Aiven với bản web
+# Chỉ cần file .env chứa DB_PASSWORD của Aiven (xem .env.example).
+#
+# Chạy hoàn toàn cục bộ, không cần Aiven (thêm container PostgreSQL và tài khoản mẫu):
+#   docker compose --profile local-db up --build   với DB_URL=jdbc:postgresql://db:5432/chungcu_db trong .env
+services:
+  db:
+    profiles: ["local-db"]
+    image: postgres:16
+    environment:
+      POSTGRES_DB: chungcu_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${LOCAL_DB_PASSWORD:-bluemoon}
+    ports:
+      - "${LOCAL_DB_PORT:-5432}:5432"
+    volumes:
+      - bluemoon_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d chungcu_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build: ./Backend
+    ports:
+      - "9090:9090"
+    environment:
+      # Mặc định: database Aiven của bản web (mật khẩu lấy từ .env)
+      DB_URL: ${DB_URL:-jdbc:postgresql://bluemoonse04-khanhnd1219-dbproject.f.aivencloud.com:22768/defaultdb?sslmode=require}
+      DB_USERNAME: ${DB_USERNAME:-avnadmin}
+      DB_PASSWORD: ${DB_PASSWORD:?Thiếu DB_PASSWORD. Sao chép .env.example thành .env và điền mật khẩu Aiven}
+      DB_POOL_SIZE: ${DB_POOL_SIZE:-2}
+      # Khóa ký JWT chỉ dùng trên máy; đặt JWT_SECRET trong .env nếu muốn
+      JWT_SECRET: ${JWT_SECRET:-Ymx1ZW1vb24tc2UwNC1sb2NhbC1kZXYtand0LXNlY3JldC0zMmI=}
+      # Dùng chung database với bản web: không tạo tài khoản mẫu, không chạy tác vụ định kỳ
+      # (bản trên Render đã làm, chạy thêm ở máy sẽ gửi thông báo nhắc hạn hai lần)
+      SEED_DEMO_ACCOUNTS: ${SEED_DEMO_ACCOUNTS:-false}
+      APP_SCHEDULING_ENABLED: ${APP_SCHEDULING_ENABLED:-false}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-BlueMoon SE04}
+      MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-}
+      GMAIL_CLIENT_ID: ${GMAIL_CLIENT_ID:-}
+      GMAIL_CLIENT_SECRET: ${GMAIL_CLIENT_SECRET:-}
+      GMAIL_REFRESH_TOKEN: ${GMAIL_REFRESH_TOKEN:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      SEPAY_API_TOKEN: ${SEPAY_API_TOKEN:-}
+      SEPAY_ACCOUNT_NUMBER: ${SEPAY_ACCOUNT_NUMBER:-}
+      SEPAY_ACCOUNT_NAME: ${SEPAY_ACCOUNT_NAME:-BLUEMOON}
+      SEPAY_ACCOUNT_BANK: ${SEPAY_ACCOUNT_BANK:-MBBank}
+      JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=75
+
+  frontend:
+    build:
+      context: ./Frontend
+      args:
+        REACT_APP_API_BASE_URL: ${REACT_APP_API_BASE_URL:-http://localhost:9090}
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  bluemoon_pgdata:

@@ -1,9 +1,14 @@
+# Backend Spring Boot (Java 17). Dùng cho Render và cho docker compose ở thư mục gốc.
 FROM maven:3.9.4-eclipse-temurin-17 AS build
 WORKDIR /app
-COPY . .
-RUN mvn clean install -DskipTests
+# Tải thư viện trước để lần build sau dùng lại cache khi chỉ đổi mã nguồn
+COPY pom.xml .
+RUN mvn -q -B dependency:go-offline
+COPY src ./src
+RUN mvn -q -B clean package -DskipTests
 
-FROM eclipse-temurin:25-jre
+FROM eclipse-temurin:17-jre
 WORKDIR /app
 COPY --from=build /app/target/*.jar app.jar
+EXPOSE 9090
 ENTRYPOINT ["java", "-jar", "app.jar"]

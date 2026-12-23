@@ -26,43 +26,74 @@
 | `Frontend/` | React + Chakra UI: trang trong `src/views` (`admin`, `user`, `auth`), thành phần dùng chung trong `src/components`, tiện ích trong `src/utils`, bản dịch trong `src/i18n` |
 | `docs/diagram/` | Sơ đồ UML và ERD (PlantUML) |
 | `docs/qa/` | Kế hoạch, test case, kết quả và báo cáo kiểm thử |
+| `docker-compose.yml`, `.env.example` | Chạy cả hệ thống trên máy bằng Docker (xem [Cài đặt và chạy](#cài-đặt-và-chạy)) |
 | `render.yaml`, `Frontend/vercel.json` | Cấu hình triển khai backend (Render) và frontend (Vercel) |
 
 ## Cài đặt và chạy
 
-Cần **JDK 17**, **Node.js 18** trở lên kèm npm, Git, Docker Desktop đang chạy và một tài khoản Gmail có **App Password** để gửi OTP. Backend dùng Maven Wrapper, không cần cài Maven riêng. Lần chạy đầu cần mạng để tải thư viện.
+Hệ thống gồm 3 thành phần, mỗi thành phần chạy trong một container, khai báo chung trong [`docker-compose.yml`](docker-compose.yml) ở thư mục gốc:
 
-Chạy backend trong một cửa sổ PowerShell. Các biến môi trường phải được đặt trong cùng cửa sổ trước khi chạy Docker Compose và backend (giải thích ở mục [Cấu hình kết nối](#cấu-hình-kết-nối)):
+| Container | Build từ | Địa chỉ trên máy | Ghi chú |
+|---|---|---|---|
+| `frontend` | [`Frontend/Dockerfile`](Frontend/Dockerfile) (React build, phục vụ bằng Nginx) | http://localhost:3000 | Gọi backend ở `http://localhost:9090` |
+| `backend` | [`Backend/Dockerfile`](Backend/Dockerfile) (Spring Boot, Java 17) | http://localhost:9090 | Mặc định nối tới **PostgreSQL trên Aiven**, dùng chung dữ liệu với bản web |
+| `db` | Ảnh `postgres:16` | `localhost:5432` | Chỉ chạy khi cần database cục bộ (profile `local-db`) |
+
+### Chạy bằng một lệnh (dùng chung dữ liệu với bản web)
+
+Chỉ cần **Git** và **Docker Desktop** đang chạy; không cần cài Java hay Node.js.
+
+1. Tải mã nguồn và tạo file `.env` từ mẫu:
+
+   ```powershell
+   git clone https://github.com/khanhngcbn/IT3180_2026.1_Nhom4.git
+   ```
+
+   ```powershell
+   Set-Location IT3180_2026.1_Nhom4; Copy-Item .env.example .env
+   ```
+
+2. Mở `.env`, điền `DB_PASSWORD` là mật khẩu database Aiven của nhóm (hỏi nhóm trưởng; file `.env` đã được `.gitignore`, không commit). Các dòng khác để trống cũng chạy được.
+
+3. Chạy:
+
+   ```powershell
+   docker compose up --build
+   ```
+
+Lần đầu mất khoảng 3–5 phút để build hai ảnh; các lần sau nhanh hơn nhờ cache. Khi log backend hiện `Started DemoApplication`, mở http://localhost:3000 và đăng nhập bằng tài khoản đang dùng trên https://bluemoon-se04.vercel.app. Mọi thay đổi (khoản thu, căn hộ, thanh toán…) ghi thẳng vào database Aiven nên bản web thấy ngay, và ngược lại.
+
+Khi dùng chung database với bản web, container `backend` **không tạo tài khoản mẫu** và **không chạy tác vụ định kỳ** (nhắc hạn khoản thu, hóa đơn, trả chỗ đỗ hết hạn), vì bản trên Render đã làm; chạy thêm ở máy sẽ gửi thông báo nhắc hạn hai lần. Pool kết nối ở máy giữ 2 kết nối để không vượt giới hạn của gói Aiven miễn phí.
+
+Dừng hệ thống: `Ctrl+C`, hoặc `docker compose down`. Cập nhật mã mới: `git pull` rồi chạy lại `docker compose up --build`.
+
+### Chạy hoàn toàn cục bộ (không cần Aiven)
+
+Trong `.env`, bỏ dấu `#` ở 5 dòng cuối (`DB_URL=jdbc:postgresql://db:5432/chungcu_db`, …) rồi chạy:
 
 ```powershell
-git clone https://github.com/khanhngcbn/IT3180_2026.1_Nhom4.git
-Set-Location IT3180_2026.1_Nhom4\Backend
-$env:DB_PASSWORD = 'mat-khau-cua-ban'
-$env:MAIL_USERNAME = 'ban@gmail.com'
-$env:MAIL_PASSWORD = 'app-password-gmail'
-$env:JWT_SECRET = [Convert]::ToBase64String((1..32 | ForEach-Object { Get-Random -Maximum 256 }) -as [byte[]])
-docker compose up -d
-docker compose ps
+docker compose --profile local-db up --build
 ```
 
-Chờ dịch vụ `db` (PostgreSQL 16) hiện trạng thái `Up` trong `docker compose ps`, rồi chạy backend tại `http://localhost:9090`:
+Lệnh này chạy thêm container `db`; backend tự tạo bảng, 50 căn hộ mẫu và các [tài khoản mẫu](#tài-khoản-mẫu).
 
-```powershell
-.\mvnw.cmd spring-boot:run
-```
+### Chạy để phát triển (không dùng Docker cho frontend, backend)
 
-Docker Compose chỉ chạy PostgreSQL; backend chạy bằng Java trên máy.
+Cần **JDK 17** và **Node.js 18** trở lên. Backend dùng Maven Wrapper, không cần cài Maven.
 
-Chạy giao diện trong một cửa sổ PowerShell khác, từ thư mục gốc của repo:
+- **Backend:** sao chép `Backend/.env.example` thành `Backend/.env`, điền `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` (Aiven hoặc PostgreSQL cục bộ), `JWT_SECRET`, rồi chạy trong thư mục `Backend`:
 
-```powershell
-Set-Location Frontend
-Set-Content .env 'REACT_APP_API_BASE_URL=http://localhost:9090'
-npm install --legacy-peer-deps --ignore-scripts
-npm start
-```
+  ```powershell
+  .\mvnw.cmd spring-boot:run
+  ```
 
-Giao diện mở tại `http://localhost:3000`. `--legacy-peer-deps` tránh lỗi xung đột phiên bản thư viện; `--ignore-scripts` bỏ qua bước `preinstall` (`npx npm-force-resolutions`).
+- **Frontend:** trong thư mục `Frontend`:
+
+  ```powershell
+  npm ci --legacy-peer-deps --ignore-scripts; npm start
+  ```
+
+  Giao diện mở tại http://localhost:3000 và gọi backend theo `REACT_APP_API_BASE_URL` trong `Frontend/.env` (mặc định `http://localhost:9090`). `package-lock.json` đã được commit nên mọi máy cài đúng cùng phiên bản thư viện; `--legacy-peer-deps` tránh lỗi xung đột phiên bản, `--ignore-scripts` bỏ qua bước `preinstall` (`npx npm-force-resolutions`).
 
 ### Tài khoản mẫu
 
@@ -104,14 +135,13 @@ Màn hình đăng nhập nhận **tên đăng nhập** và mật khẩu (không 
 
 Backend dùng Hibernate với `ddl-auto=update`: mỗi lần khởi động tự tạo bảng và thêm cột mới nếu thiếu, nhưng không xóa hay đổi tên cột cũ. Khi khởi động, backend tạo 50 căn hộ mẫu nếu bảng căn hộ đang trống: `A0001`–`A0050`, 10 tầng, mỗi tầng 5 căn; tầng 1 là `KIOT`, các tầng còn lại là `STANDARD`; tất cả ở trạng thái trống (`VACANT`) với diện tích ngẫu nhiên. Sau đó backend tạo các [tài khoản mẫu](#tài-khoản-mẫu) còn thiếu.
 
-Dữ liệu PostgreSQL nằm trong volume Docker `bluemoon_pgdata`. Để làm lại từ database trống, sao lưu dữ liệu cần giữ rồi chạy trong thư mục `Backend`, với `DB_PASSWORD` đã đặt:
+Dữ liệu của database cục bộ (profile `local-db`) nằm trong volume Docker `bluemoon_pgdata`. Để làm lại từ database trống, chạy ở thư mục gốc:
 
 ```powershell
-docker compose down -v
-docker compose up -d
+docker compose --profile local-db down -v
 ```
 
-Lệnh `down -v` xóa toàn bộ dữ liệu trong volume. Lần chạy backend tiếp theo sẽ tạo lại bảng, 50 căn hộ mẫu và các tài khoản mẫu.
+Lệnh `down -v` xóa toàn bộ dữ liệu trong volume, không ảnh hưởng database Aiven. Lần chạy tiếp theo sẽ tạo lại bảng, 50 căn hộ mẫu và các tài khoản mẫu.
 
 ## Triển khai
 
