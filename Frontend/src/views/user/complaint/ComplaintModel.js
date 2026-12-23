@@ -113,7 +113,7 @@ import Select from 'components/select/Select';
                   >
                     <option value="Security">{tr('An ninh', 'Security')}</option>
                     <option value="Technical">{tr('Kỹ thuật', 'Technical')}</option>
-                    <option value="Noise-Order">{tr('Tiếng ồn - Trật tự', 'Noise-Order')}</option>
+                    <option value="Noise-Order">{tr('Tiếng ồn - Trật tự', 'Noise / Order')}</option>
                     <option value="Resident Rights">{tr('Quyền lợi cư dân', 'Resident Rights')}</option>
                     <option value="Other">{tr('Khác', 'Other')}</option>
                   </Select>

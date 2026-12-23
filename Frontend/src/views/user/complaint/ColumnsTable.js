@@ -41,6 +41,8 @@ import {
   import Menu from 'components/menu/TableMenu';
   import ComplaintModal from './ComplaintModel';
   import { useLanguage } from 'contexts/LanguageContext';
+  import { complaintTypeLabel } from 'utils/complaintType';
+  import { formatDateTime } from 'utils/vnFormat';
   
   const columnHelper = createColumnHelper();
   const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
@@ -191,22 +193,7 @@ import {
       setCurrentPage(1);
     }, [searchTerm, originalData]);
   
-    const translateComplaintType = (typeVal) => {
-      switch (typeVal) {
-        case 'Security':
-          return tr('An ninh', 'Security');
-        case 'Technical':
-          return tr('Kỹ thuật', 'Technical');
-        case 'Noise-Order':
-          return tr('Tiếng ồn - Trật tự', 'Noise-Order');
-        case 'Resident Rights':
-          return tr('Quyền lợi cư dân', 'Resident Rights');
-        case 'Other':
-          return tr('Khác', 'Other');
-        default:
-          return typeVal;
-      }
-    };
+    const translateComplaintType = (typeVal) => complaintTypeLabel(typeVal, tr);
 
     const generateColumns = (columnsConfig) => {
         const dataColumns = columnsConfig.map(({ Header, HeaderVi, accessor }) =>
@@ -263,6 +250,12 @@ import {
                       {statusText}
                     </Text>
                   </Flex>
+                );
+              } else if (accessor === 'createdAt') {
+                return (
+                  <Text color={textColor} fontSize="sm" fontWeight="700">
+                    {formatDateTime(value)}
+                  </Text>
                 );
               } else if (accessor === 'type') {
                 return (

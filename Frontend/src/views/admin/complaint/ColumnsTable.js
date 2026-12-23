@@ -40,6 +40,8 @@ import {
   import Card from 'components/card/Card';
   import TableMenu from 'components/menu/TableMenu'; // Renamed to avoid conflict with Chakra's Menu
   import { useLanguage } from 'contexts/LanguageContext';
+  import { complaintTypeLabel } from 'utils/complaintType';
+  import { formatDateTime } from 'utils/vnFormat';
 
   const columnHelper = createColumnHelper();
   const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
@@ -201,6 +203,18 @@ import {
                     </MenuList>
                   </Menu>
                 </Flex>
+              );
+            } else if (accessor === 'type') {
+              return (
+                <Text color={textColor} fontSize="sm" fontWeight="700">
+                  {complaintTypeLabel(value, tr)}
+                </Text>
+              );
+            } else if (accessor === 'createdAt') {
+              return (
+                <Text color={textColor} fontSize="sm" fontWeight="700">
+                  {formatDateTime(value)}
+                </Text>
               );
             } else if (accessor === 'content') {
                 if (value.length > 300) {

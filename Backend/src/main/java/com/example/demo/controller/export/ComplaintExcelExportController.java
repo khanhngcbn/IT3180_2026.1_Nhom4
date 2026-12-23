@@ -55,7 +55,7 @@ public class ComplaintExcelExportController {
             rowData.add(complaint.getId());
             rowData.add(complaint.getTitle());
             rowData.add(complaint.getContent());
-            rowData.add(complaint.getType());
+            rowData.add(typeVi(complaint.getType()));
             rowData.add(complaint.getCreatedAt());
 
             Resident resident = complaint.getResident();
@@ -75,4 +75,19 @@ public class ComplaintExcelExportController {
         workbook.write(response.getOutputStream());
         workbook.close();
     }
-} 
+
+    /** Loại phản ánh lưu bằng mã tiếng Anh; file Excel ghi tiếng Việt. */
+    static String typeVi(String type) {
+        if (type == null) {
+            return "";
+        }
+        return switch (type) {
+            case "Security" -> "An ninh";
+            case "Technical" -> "Kỹ thuật";
+            case "Noise-Order" -> "Tiếng ồn - Trật tự";
+            case "Resident Rights" -> "Quyền lợi cư dân";
+            case "Other" -> "Khác";
+            default -> type;
+        };
+    }
+}
