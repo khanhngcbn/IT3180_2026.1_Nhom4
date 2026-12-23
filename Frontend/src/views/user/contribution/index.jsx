@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import {  Box,  Flex,  Text,  Spinner,  useColorModeValue,  useToast,  Card,  Button,  FormControl,  FormLabel,  Input,  InputGroup,  InputLeftElement,  SimpleGrid,  Stat,  StatLabel,  StatNumber,  StatHelpText,  StatArrow,  Progress,  Modal,  ModalOverlay,  ModalContent,  ModalHeader,  ModalBody,  ModalCloseButton,  ModalFooter,  useDisclosure,  Badge,  Divider,  NumberInput,  NumberInputField,  NumberInputStepper,  NumberIncrementStepper,  NumberDecrementStepper,  Tabs,  TabList,  TabPanels,  Tab,  TabPanel,  Table,  Thead,  Tbody,  Tr,  Th,  Td,  Image,  VStack,  Icon,  Link,  Tooltip,  HStack,  Heading,} from '@chakra-ui/react';
+import {  Box,  Flex,  Text,  Spinner,  useColorModeValue,  useToast,  Card,  Button,  FormControl,  FormLabel,  Input,  InputGroup,  InputLeftElement,  SimpleGrid,  Stat,  StatLabel,  StatNumber,  StatHelpText,  StatArrow,  Progress,  Modal,  ModalOverlay,  ModalContent,  ModalHeader,  ModalBody,  ModalCloseButton,  ModalFooter,  useDisclosure,  Badge,  Divider,  NumberInput,  NumberInputField,  NumberInputStepper,  NumberIncrementStepper,  NumberDecrementStepper,  Tabs,  TabList,  TabPanels,  Tab,  TabPanel,  Table,  TableContainer,  Thead,  Tbody,  Tr,  Th,  Td,  Image,  VStack,  Icon,  Link,  Tooltip,  HStack,  Heading,} from '@chakra-ui/react';
 import Select from 'components/select/Select';
 import { MdFilterList, MdFileDownload, MdSearch, MdRefresh, MdPayment, MdAddCircle, MdHistory, MdOutlineInfo, MdArrowForward, MdOutlineFileDownload, MdAssignment } from 'react-icons/md';
 import { FaRegHandshake, FaHandHoldingUsd } from 'react-icons/fa';
@@ -781,9 +781,9 @@ function UserContribution() {
       </Card>
 
       {/* Detail Modal */}
-      <Modal isOpen={isDetailOpen} onClose={onDetailClose} size="xl">
+      <Modal isOpen={isDetailOpen} onClose={onDetailClose} size="3xl">
         <ModalOverlay />
-        <ModalContent>
+        <ModalContent mx={{ base: 2, md: 4 }}>
           <ModalHeader>{tr('Chi tiết khoản đóng góp', 'Contribution Details')}</ModalHeader>
           <ModalCloseButton />
           <ModalBody>
@@ -841,52 +841,54 @@ function UserContribution() {
                 <Divider my={4} />
                 
                 {/* Hiển thị danh sách hóa đơn liên quan đến đóng góp */}
-                <Box>
+                <Box mb={5}>
                   <Heading size="sm" mb={3}>{tr('Hóa đơn đóng góp của bạn', 'Your Contribution Invoices')}</Heading>
                   
                   {contributionInvoices && contributionInvoices.length > 0 ? (
-                    <Table variant="simple" size="sm">
-                      <Thead>
-                        <Tr>
-                          <Th>{tr('SỐ HÓA ĐƠN', 'INVOICE NUMBER')}</Th>
-                          <Th>{tr('NGÀY TẠO', 'CREATED DATE')}</Th>
-                          <Th>{tr('SỐ TIỀN', 'AMOUNT')}</Th>
-                          <Th>{tr('TRẠNG THÁI', 'STATUS')}</Th>
-                          <Th>{tr('THAO TÁC', 'ACTIONS')}</Th>
-                        </Tr>
-                      </Thead>
-                      <Tbody>
-                        {contributionInvoices.map((invoice) => (
-                          <Tr key={invoice.id || Math.random()}>
-                            <Td>{invoice.invoiceNumber || '-'}</Td>
-                            <Td>{formatDateTime(invoice.createdAt)}</Td>
-                            <Td>{formatCurrency(invoice.totalAmount || 0)}</Td>
-                            <Td>
-                              <Badge 
-                                colorScheme={getStatusColor(invoice.status)}
-                                px={2}
-                                py={1}
-                                borderRadius="full"
-                              >
-                                {getStatusText(invoice.status)}
-                              </Badge>
-                            </Td>
-                            <Td>
-                              {invoice.status === 'UNPAID' && (
-                                <Button 
-                                  colorScheme="green" 
-                                  size="xs"
-                                  leftIcon={<MdPayment />}
-                                  onClick={() => showPaymentQr(invoice)}
-                                >
-                                  {tr('Thanh toán', 'Pay')}
-                                </Button>
-                              )}
-                            </Td>
+                    <TableContainer w="100%" overflowX="auto">
+                      <Table variant="simple" size="sm">
+                        <Thead>
+                          <Tr>
+                            <Th px={3}>{tr('SỐ HÓA ĐƠN', 'INVOICE NUMBER')}</Th>
+                            <Th px={3}>{tr('NGÀY TẠO', 'CREATED DATE')}</Th>
+                            <Th px={3}>{tr('SỐ TIỀN', 'AMOUNT')}</Th>
+                            <Th px={3}>{tr('TRẠNG THÁI', 'STATUS')}</Th>
+                            <Th px={3}>{tr('THAO TÁC', 'ACTIONS')}</Th>
                           </Tr>
-                        ))}
-                      </Tbody>
-                    </Table>
+                        </Thead>
+                        <Tbody>
+                          {contributionInvoices.map((invoice, index) => (
+                            <Tr key={invoice.id ?? invoice.invoiceNumber ?? index}>
+                              <Td px={3}>{invoice.invoiceNumber || '-'}</Td>
+                              <Td px={3}>{formatDateTime(invoice.createdAt)}</Td>
+                              <Td px={3}>{formatCurrency(invoice.totalAmount || 0)}</Td>
+                              <Td px={3}>
+                                <Badge 
+                                  colorScheme={getStatusColor(invoice.status)}
+                                  px={2}
+                                  py={1}
+                                  borderRadius="full"
+                                >
+                                  {getStatusText(invoice.status)}
+                                </Badge>
+                              </Td>
+                              <Td px={3}>
+                                {invoice.status === 'UNPAID' && (
+                                  <Button 
+                                    colorScheme="green" 
+                                    size="xs"
+                                    leftIcon={<MdPayment />}
+                                    onClick={() => showPaymentQr(invoice)}
+                                  >
+                                    {tr('Thanh toán', 'Pay')}
+                                  </Button>
+                                )}
+                              </Td>
+                            </Tr>
+                          ))}
+                        </Tbody>
+                      </Table>
+                    </TableContainer>
                   ) : (
                     <Text color="gray.500">
                       {tr(

@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1060" width="1600" height="1060" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1600" height="1060" fill="#f8fafc"/>
+
+  <!-- Title Header -->
+  <rect x="0" y="0" width="1600" height="72" fill="url(#headerGrad)"/>
+  <text x="800" y="34" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700" letter-spacing="0.5">KIẾN TRÚC TỔNG THỂ HỆ THỐNG BLUEMOON (CONCEPTUAL ARCHITECTURE)</text>
+  <text x="800" y="57" text-anchor="middle" fill="#dbeafe" font-size="14" font-weight="400">Hệ thống Quản lý Chung cư — React 18 (Chakra UI) • Spring Boot 3.4 (Java 17) • PostgreSQL 16 (Docker)</text>
+
+  <!-- ==================== LAYER 1: ACTORS / USERS ==================== -->
+  <g transform="translate(40, 92)">
+    <text x="0" y="14" fill="#334155" font-size="13" font-weight="700" letter-spacing="0.8">1. TẦNG NGƯỜI DÙNG (ACTORS)</text>
+
+    <!-- Admin -->
+    <rect x="0" y="24" width="485" height="72" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="0" y="24" width="8" height="72" rx="4" fill="#2563eb"/>
+    <text x="24" y="50" fill="#0f172a" font-size="15" font-weight="700">Ban quản lý (Super Admin / ADMIN)</text>
+    <text x="24" y="72" fill="#475569" font-size="12.5">Quản trị tài khoản, căn hộ, cư dân, khiếu nại, thông báo, sự kiện, bãi đỗ xe</text>
+
+    <!-- Accountant -->
+    <rect x="517" y="24" width="486" height="72" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="517" y="24" width="8" height="72" rx="4" fill="#0ea5e9"/>
+    <text x="541" y="50" fill="#0f172a" font-size="15" font-weight="700">Kế toán (ADMIN)</text>
+    <text x="541" y="72" fill="#475569" font-size="12.5">Thiết lập đơn giá, tạo khoản thu điện/nước hàng loạt, đóng góp, xuất Excel/PDF</text>
+
+    <!-- Resident -->
+    <rect x="1035" y="24" width="485" height="72" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="1035" y="24" width="8" height="72" rx="4" fill="#10b981"/>
+    <text x="1059" y="50" fill="#0f172a" font-size="15" font-weight="700">Cư dân (USER)</text>
+    <text x="1059" y="72" fill="#475569" font-size="12.5">Đăng ký OTP, xem hồ sơ &amp; căn hộ, thanh toán hóa đơn, đóng góp, khiếu nại, gửi xe</text>
+  </g>
+
+  <!-- Arrows Layer 1 -> Layer 2 -->
+  <line x1="282" y1="188" x2="282" y2="226" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="800" y1="188" x2="800" y2="226" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="1317" y1="188" x2="1317" y2="226" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="705" y="196" width="190" height="22" rx="11" fill="#e2e8f0"/>
+  <text x="800" y="211" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="600">HTTPS / Trình duyệt Web</text>
+
+  <!-- ==================== LAYER 2: PRESENTATION LAYER ==================== -->
+  <g transform="translate(40, 232)">
+    <rect x="0" y="0" width="1520" height="190" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="2" filter="url(#shadow)"/>
+    <text x="20" y="26" fill="#1e40af" font-size="14" font-weight="700">2. TẦNG TRÌNH DIỄN (PRESENTATION LAYER) — Frontend SPA (React 18 • Chakra UI / Horizon UI • React Router v6 • ApexCharts)</text>
+
+    <!-- Auth UI -->
+    <rect x="20" y="40" width="340" height="92" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>
+    <text x="36" y="63" fill="#1e3a8a" font-size="13.5" font-weight="700">Phân hệ Xác thực (/auth/*)</text>
+    <text x="36" y="83" fill="#475569" font-size="12">• Đăng nhập / Đăng ký tài khoản</text>
+    <text x="36" y="101" fill="#475569" font-size="12">• Xác minh Email qua mã OTP</text>
+    <text x="36" y="119" fill="#475569" font-size="12">• Quên mật khẩu &amp; Đặt lại mật khẩu</text>
+
+    <!-- Admin Portal -->
+    <rect x="380" y="40" width="600" height="92" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>
+    <text x="396" y="63" fill="#1e3a8a" font-size="13.5" font-weight="700">Cổng Quản trị &amp; Kế toán (/admin/*)</text>
+    <text x="396" y="83" fill="#475569" font-size="12">• Dashboard tổng quan &amp; Lịch sự kiện cộng đồng</text>
+    <text x="396" y="101" fill="#475569" font-size="12">• Quản lý Tài khoản, Cư dân, Căn hộ, Khiếu nại, Thông báo, Bãi đỗ xe</text>
+    <text x="396" y="119" fill="#475569" font-size="12">• Đơn giá phí, Tạo phí điện/nước hàng loạt, Hóa đơn, Đóng góp, Xuất Excel</text>
+
+    <!-- User Portal -->
+    <rect x="1000" y="40" width="500" height="92" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>
+    <text x="1016" y="63" fill="#1e3a8a" font-size="13.5" font-weight="700">Cổng Cư dân (/user/*)</text>
+    <text x="1016" y="83" fill="#475569" font-size="12">• Trang chủ, Lịch sự kiện &amp; Hồ sơ cá nhân (Đổi mật khẩu)</text>
+    <text x="1016" y="101" fill="#475569" font-size="12">• Tra cứu Hóa đơn, Thanh toán khoản thu &amp; Đăng ký Đóng góp</text>
+    <text x="1016" y="119" fill="#475569" font-size="12">• Gửi Khiếu nại / Phản ánh &amp; Đăng ký chỗ đỗ xe</text>
+
+    <!-- Axios API Client bar -->
+    <rect x="20" y="144" width="1480" height="32" rx="6" fill="#dbeafe" stroke="#60a5fa" stroke-width="1"/>
+    <text x="760" y="165" text-anchor="middle" fill="#1e3a8a" font-size="12.5" font-weight="700">API Client Layer: Axios + JWT Request Interceptor (Tự động đính kèm Authorization: Bearer &lt;JWT&gt;)</text>
+  </g>
+
+  <!-- Arrow Layer 2 -> Layer 3 -->
+  <line x1="800" y1="422" x2="800" y2="462" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="615" y="431" width="370" height="22" rx="11" fill="#e2e8f0"/>
+  <text x="800" y="446" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="600">REST API (HTTP/JSON • CORS • JWT Bearer Token)</text>
+
+  <!-- ==================== LAYER 3: APPLICATION LAYER ==================== -->
+  <g transform="translate(40, 468)">
+    <rect x="0" y="0" width="1520" height="288" rx="12" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2" filter="url(#shadow)"/>
+    <text x="20" y="26" fill="#4c1d95" font-size="14" font-weight="700">3. TẦNG ỨNG DỤNG &amp; NGHIỆP VỤ (APPLICATION LAYER) — Backend Server (Spring Boot 3.4 • Java 17 • Port 9090)</text>
+
+    <!-- Security Bar -->
+    <rect x="20" y="40" width="1480" height="42" rx="8" fill="#ede9fe" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="760" y="58" text-anchor="middle" fill="#4c1d95" font-size="13" font-weight="700">Cổng Bảo mật &amp; Phân quyền (Spring Security 6 • HomeSecurity)</text>
+    <text x="760" y="74" text-anchor="middle" fill="#5b21b6" font-size="11.5">JwtAuthenticationFilter (JWT 1h) • RBAC (ROLE_ADMIN / ROLE_USER) • CORS Policy • BCrypt PasswordEncoder • Passay Policy</text>
+
+    <!-- Controllers Row -->
+    <rect x="20" y="94" width="660" height="50" rx="8" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.5"/>
+    <text x="350" y="115" text-anchor="middle" fill="#4c1d95" font-size="13" font-weight="700">REST API Controllers</text>
+    <text x="350" y="133" text-anchor="middle" fill="#64748b" font-size="11.5">/api/auth/** • /api/admin/** • /api/user/** • /api/invoices/** • /api/bills/**</text>
+
+    <rect x="700" y="94" width="400" height="50" rx="8" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.5"/>
+    <text x="900" y="115" text-anchor="middle" fill="#4c1d95" font-size="13" font-weight="700">Export &amp; Report Controllers</text>
+    <text x="900" y="133" text-anchor="middle" fill="#64748b" font-size="11.5">Xuất báo cáo Excel (Apache POI) • Hóa đơn PDF (iTextPDF)</text>
+
+    <rect x="1120" y="94" width="380" height="50" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+    <text x="1310" y="115" text-anchor="middle" fill="#9a3412" font-size="13" font-weight="700">Payment Webhook Controller</text>
+    <text x="1310" y="133" text-anchor="middle" fill="#c2410c" font-size="11.5">POST /api/webhook/sepay (Đối soát thanh toán tự động)</text>
+
+    <!-- Business Services Row -->
+    <text x="20" y="164" fill="#5b21b6" font-size="12" font-weight="700">TẦNG DỊCH VỤ NGHIỆP VỤ (BUSINESS SERVICES)</text>
+
+    <rect x="20" y="174" width="284" height="98" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
+    <text x="34" y="196" fill="#4c1d95" font-size="13" font-weight="700">Xác thực &amp; Tài khoản</text>
+    <text x="34" y="216" fill="#475569" font-size="11.5">• JwtService (Cấp &amp; xác thực token)</text>
+    <text x="34" y="234" fill="#475569" font-size="11.5">• OtpService (Tạo OTP 5 phút, giới</text>
+    <text x="34" y="250" fill="#475569" font-size="11.5">  hạn 3 lần/15p) &amp; UserService</text>
+
+    <rect x="319" y="174" width="284" height="98" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
+    <text x="333" y="196" fill="#4c1d95" font-size="13" font-weight="700">Căn hộ &amp; Cư dân</text>
+    <text x="333" y="216" fill="#475569" font-size="11.5">• Quản lý căn hộ (KIOT/STANDARD,</text>
+    <text x="333" y="232" fill="#475569" font-size="11.5">  VACANT/RENT), cập nhật hàng loạt</text>
+    <text x="333" y="250" fill="#475569" font-size="11.5">• Hồ sơ cư dân (quan hệ 1–N căn hộ)</text>
+
+    <rect x="618" y="174" width="284" height="98" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
+    <text x="632" y="196" fill="#4c1d95" font-size="13" font-weight="700">Thu phí &amp; Hóa đơn</text>
+    <text x="632" y="216" fill="#475569" font-size="11.5">• Đơn giá (m², kWh, m³, gửi xe)</text>
+    <text x="632" y="234" fill="#475569" font-size="11.5">• Tạo khoản thu điện/nước hàng loạt</text>
+    <text x="632" y="250" fill="#475569" font-size="11.5">• Quản lý Hóa đơn &amp; Thanh toán</text>
+
+    <rect x="917" y="174" width="284" height="98" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
+    <text x="931" y="196" fill="#4c1d95" font-size="13" font-weight="700">Đóng góp &amp; Sự kiện</text>
+    <text x="931" y="216" fill="#475569" font-size="11.5">• Loại &amp; đợt đóng góp (mục tiêu, hạn)</text>
+    <text x="931" y="234" fill="#475569" font-size="11.5">• Đóng/mở đợt, gán toàn bộ căn hộ</text>
+    <text x="931" y="250" fill="#475569" font-size="11.5">• Lịch sự kiện cộng đồng sắp tới</text>
+
+    <rect x="1216" y="174" width="284" height="98" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
+    <text x="1230" y="196" fill="#4c1d95" font-size="13" font-weight="700">Tiện ích &amp; Tương tác</text>
+    <text x="1230" y="216" fill="#475569" font-size="11.5">• Tiếp nhận &amp; xử lý Khiếu nại</text>
+    <text x="1230" y="234" fill="#475569" font-size="11.5">• Dịch vụ Thông báo cư dân</text>
+    <text x="1230" y="250" fill="#475569" font-size="11.5">• Quản lý &amp; Đặt chỗ Bãi đỗ xe</text>
+  </g>
+
+  <!-- ==================== LAYER 4: DATA ACCESS LAYER ==================== -->
+  <line x1="560" y1="756" x2="560" y2="790" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <g transform="translate(40, 796)">
+    <rect x="0" y="0" width="960" height="62" rx="10" fill="#ecfeff" stroke="#67e8f9" stroke-width="2" filter="url(#shadow)"/>
+    <text x="480" y="25" text-anchor="middle" fill="#155e75" font-size="13.5" font-weight="700">4. TẦNG TRUY CẬP DỮ LIỆU (DATA ACCESS LAYER) — Spring Data JPA / Hibernate ORM</text>
+    <text x="480" y="46" text-anchor="middle" fill="#0e7490" font-size="12">User • Resident • Apartment • Bill • Invoice • FeeUnit • Contribution • ParkingRental • Notification • Complaint Repositories</text>
+  </g>
+
+  <!-- ==================== LAYER 5: DATA STORAGE & EXTERNAL SERVICES ==================== -->
+  <!-- Arrows to DB & Cache -->
+  <line x1="310" y1="858" x2="310" y2="906" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <line x1="760" y1="756" x2="760" y2="790" stroke="#059669" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <line x1="760" y1="858" x2="760" y2="906" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+
+  <!-- Left: Data Storage & Cache -->
+  <g transform="translate(40, 912)">
+    <rect x="0" y="0" width="960" height="120" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2" filter="url(#shadow)"/>
+    <text x="20" y="24" fill="#065f46" font-size="13.5" font-weight="700">5A. TẦNG LƯU TRỮ &amp; BỘ NHỚ ĐỆM (DATA STORAGE &amp; CACHE)</text>
+
+    <!-- PostgreSQL -->
+    <rect x="20" y="36" width="540" height="70" rx="8" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5"/>
+    <text x="38" y="60" fill="#065f46" font-size="14" font-weight="700">PostgreSQL 16 (Docker Container — chungcu_db)</text>
+    <text x="38" y="80" fill="#475569" font-size="12">CSDL quan hệ chính (Port 5432, Volume bluemoon_pgdata)</text>
+    <text x="38" y="96" fill="#64748b" font-size="11.5">Tự động khởi tạo schema (ddl-auto=update) &amp; dữ liệu mẫu ban đầu</text>
+
+    <!-- Caffeine Cache -->
+    <rect x="580" y="36" width="360" height="70" rx="8" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5"/>
+    <text x="598" y="60" fill="#065f46" font-size="14" font-weight="700">Caffeine Cache (In-Memory)</text>
+    <text x="598" y="80" fill="#475569" font-size="12">Lưu trữ mã OTP &amp; phiên đăng ký tạm (TTL 5p)</text>
+    <text x="598" y="96" fill="#64748b" font-size="11.5">Kiểm soát giới hạn yêu cầu OTP (rate-limiting)</text>
+  </g>
+
+  <!-- Right: External Services -->
+  <!-- Arrows to/from External Services -->
+  <line x1="1150" y1="756" x2="1150" y2="906" stroke="#d97706" stroke-width="2.2" marker-end="url(#arrow-orange)"/>
+  <rect x="1072" y="814" width="156" height="22" rx="11" fill="#fef3c7"/>
+  <text x="1150" y="829" text-anchor="middle" fill="#92400e" font-size="11" font-weight="600">SMTP / TLS (Gửi OTP)</text>
+
+  <line x1="1410" y1="906" x2="1410" y2="756" stroke="#d97706" stroke-width="2.2" marker-end="url(#arrow-orange)"/>
+  <rect x="1325" y="814" width="170" height="22" rx="11" fill="#fef3c7"/>
+  <text x="1410" y="829" text-anchor="middle" fill="#92400e" font-size="11" font-weight="600">Webhook (Xác nhận CK)</text>
+
+  <g transform="translate(1024, 912)">
+    <rect x="0" y="0" width="536" height="120" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="2" filter="url(#shadow)"/>
+    <text x="20" y="24" fill="#92400e" font-size="13.5" font-weight="700">5B. DỊCH VỤ BÊN NGOÀI (EXTERNAL SERVICES)</text>
+
+    <!-- Gmail SMTP -->
+    <rect x="20" y="36" width="240" height="70" rx="8" fill="#ffffff" stroke="#fde68a" stroke-width="1.5"/>
+    <text x="34" y="60" fill="#92400e" font-size="13.5" font-weight="700">Gmail SMTP Server</text>
+    <text x="34" y="80" fill="#475569" font-size="11.5">Spring Mail + App Password</text>
+    <text x="34" y="96" fill="#64748b" font-size="11">Gửi OTP đăng ký &amp; quên MK</text>
+
+    <!-- SePay -->
+    <rect x="276" y="36" width="240" height="70" rx="8" fill="#ffffff" stroke="#fde68a" stroke-width="1.5"/>
+    <text x="290" y="60" fill="#92400e" font-size="13.5" font-weight="700">SePay Payment Gateway</text>
+    <text x="290" y="80" fill="#475569" font-size="11.5">Cổng đối soát chuyển khoản</text>
+    <text x="290" y="96" fill="#64748b" font-size="11">Gọi /api/webhook/sepay</text>
+  </g>
+</svg>
