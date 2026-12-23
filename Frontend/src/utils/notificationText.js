@@ -53,6 +53,9 @@ const describe = (text, en) => {
     .replace(/^Phí thuê căn hộ\s*/i, 'Apartment rent ')
     .replace(/^Phí dịch vụ căn hộ\s*/i, 'Apartment service fee ')
     .replace(/^Phí quản lý căn hộ\s*/i, 'Apartment management fee ')
+    .replace(/^Phí dịch vụ tháng\s*/i, 'Service fee for ')
+    .replace(/^Phí quản lý tháng\s*/i, 'Management fee for ')
+    .replace(/ căn hộ (?=\S+(?: \(|$))/i, ', apartment ')
     .replace(/^Phí gửi xe ô tô chỗ\s*/i, 'Car parking fee, spot ')
     .replace(/^Phí gửi xe xe máy chỗ\s*/i, 'Motorbike parking fee, spot ')
     .replace(/^Tiền điện\s*/i, 'Electricity ')
@@ -74,6 +77,11 @@ const RULES = [
     re: new RegExp(`^(?:Khoản thu(?: (${TYPE}))? mới|Khoản thu mới \\((.+?)\\)|(?:Hóa|Hoá) đơn ([A-Z_]+) mới) cho căn hộ (\\S+)\\. Số tiền: (.+?) VNĐ\\. Hạn thanh toán: (.+)$`),
     vi: (m) => `${billName(m[1] || m[2] || m[3])} mới cho căn hộ ${m[4]}. Số tiền: ${m[5]} VNĐ. Hạn thanh toán: ${m[6]}`,
     en: (m) => `New ${billNameEn(m[1] || m[2] || m[3])} for apartment ${m[4]}. Amount: ${m[5]} VND. Due date: ${m[6]}`,
+  },
+  // Khoản thu tạo một lần cho tất cả căn hộ
+  {
+    re: /^Khoản thu mới: (.+)\. Số tiền: ([\d.,]+) VNĐ\. Hạn thanh toán: (\S+)$/,
+    en: (m) => `New charge: ${describe(m[1], true)}. Amount: ${m[2]} VND. Due date: ${m[3]}`,
   },
   // Khoản thu điện/nước tạo hàng loạt
   {

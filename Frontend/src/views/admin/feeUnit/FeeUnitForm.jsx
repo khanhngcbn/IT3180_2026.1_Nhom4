@@ -34,6 +34,7 @@ const FeeUnitForm = () => {
   const [feeUnit, setFeeUnit] = useState({
     apartmentPricePerM2: 0,
     serviceFeePerM2: 0,
+    managementFeePerM2: 0,
     motorbikeParkingFeeByMonth: 0,
     motorbikeParkingFeeByHour: 0,
     carParkingFeeByMonth: 0,
@@ -208,6 +209,22 @@ const FeeUnitForm = () => {
                         clampValueOnBlur={false}
                         value={feeUnit.serviceFeePerM2}
                         onChange={(valueStr, valueNum) => handleInputChange('serviceFeePerM2', valueNum)}
+                    >
+                    <InputGroup>
+                      <NumberInputField />
+                      <InputRightAddon>{tr('VND/m²/tháng', 'VND/m²/month')}</InputRightAddon>
+                    </InputGroup>
+                </NumberInput>
+              </FormControl>
+
+              <FormControl>
+                <FormLabel>{tr('Phí quản lý (VND/m²/tháng)', 'Management Fee (VND/m²/month)')}</FormLabel>
+                <NumberInput
+                        min={0}
+                        keepWithinRange={false}
+                        clampValueOnBlur={false}
+                        value={feeUnit.managementFeePerM2}
+                        onChange={(valueStr, valueNum) => handleInputChange('managementFeePerM2', valueNum)}
                     >
                     <InputGroup>
                       <NumberInputField />

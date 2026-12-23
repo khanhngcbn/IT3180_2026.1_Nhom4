@@ -24,6 +24,7 @@ import {
     ModalBody,
     ModalCloseButton,
   } from '@chakra-ui/react';
+import { Link } from 'react-router-dom';
 import Select from 'components/select/Select';
   import * as React from 'react';
   import { useToast } from '@chakra-ui/react';
@@ -730,6 +731,20 @@ import Select from 'components/select/Select';
               }}
             >
               {tr('Tạo khoản thu', 'New Bill')}
+            </Button>
+            <Button
+              as={Link}
+              to="/admin/bulk-bills"
+              leftIcon={<FiPlus />}
+              variant="darkBrand"
+              color="white"
+              fontSize="sm"
+              fontWeight="500"
+              borderRadius="10px"
+              px="15px"
+              py="5px"
+            >
+              {tr('Tạo cho tất cả căn hộ', 'Bills for All Apartments')}
             </Button>
             <Button
               leftIcon={<FiFilter />}

@@ -92,3 +92,12 @@ describe('notificationText', () => {
       .toBe('New parking fee for apartment 0601: spot A12 (car) from 21/12/2026 to 20/03/2027. Amount: 3.600.000 VND. Due date: 28/12/2026');
   });
 });
+
+test('khoản thu tạo một lần cho tất cả căn hộ', () => {
+  const service = 'Khoản thu mới: Phí dịch vụ tháng 12/2026 căn hộ A0012 (80 m² × 15.000đ). Số tiền: 1.200.000 VNĐ. Hạn thanh toán: 02/01/2027';
+  expect(notificationText(service, 'vi')).toBe(service);
+  expect(notificationText(service, 'en')).toBe(
+    'New charge: Service fee for 12/2026, apartment A0012 (80 m² × 15.000đ). Amount: 1.200.000 VND. Due date: 02/01/2027');
+  expect(notificationText('Khoản thu mới: Phí sửa thang máy căn hộ A0012. Số tiền: 50.000 VNĐ. Hạn thanh toán: 02/01/2027', 'en'))
+    .toBe('New charge: Phí sửa thang máy, apartment A0012. Amount: 50.000 VND. Due date: 02/01/2027');
+});

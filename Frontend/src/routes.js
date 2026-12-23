@@ -1,6 +1,7 @@
 import React from 'react';
 import { Icon } from '@chakra-ui/react';
 import {
+  MdPlaylistAdd,
   MdBarChart,
   MdPerson,
   MdLock,
@@ -11,7 +12,6 @@ import {
   MdLocalParking,
   MdAttachMoney,
   MdReceiptLong,
-  MdWaterDrop,
   MdElectricalServices,
   MdLibraryBooks,
   MdSell,
@@ -33,7 +33,7 @@ import InvoicesAdmin from "views/admin/invoices";
 import UserInvoice from "views/user/invoice";
 import FeeUnitList from "views/admin/feeUnit/FeeUnitList";
 import FeeUnitForm from "views/admin/feeUnit/FeeUnitForm";
-// import BatchBillCreation from "views/admin/utilities/BatchBillCreation";
+import BulkBillCreation from "views/admin/utilities/BulkBillCreation";
 import UtilityBillsCreation from "views/admin/utilities/UtilityBillsCreation";
 import Notif from "views/admin/notif";
 import Bill from "views/admin/bill";
@@ -144,13 +144,14 @@ export const adminRoutes = [
     icon: <Icon as={MdSell} width="20px" height="20px" color="inherit" />,
     component: <FeeUnitForm />,
   },
-  // {
-  //   name: 'Batch Utility Bills',
-  //   layout: '/admin',
-  //   path: '/batch-bills',
-  //   icon: <Icon as={MdWaterDrop} width="20px" height="20px" color="inherit" />,
-  //   component: <BatchBillCreation />,
-  // },
+  {
+    name: 'Bills for All Apartments',
+    nameKey: 'route.admin.bulkBills',
+    layout: '/admin',
+    path: '/bulk-bills',
+    icon: <Icon as={MdPlaylistAdd} width="20px" height="20px" color="inherit" />,
+    component: <BulkBillCreation />,
+  },
   {
     name: 'Utility Bills Creation',
     nameKey: 'route.admin.utilityBills',

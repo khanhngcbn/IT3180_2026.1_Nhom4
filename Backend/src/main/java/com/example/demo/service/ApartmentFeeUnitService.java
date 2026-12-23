@@ -11,6 +11,9 @@ import com.example.demo.repository.ApartmentFeeUnitRepository;
 @Service
 public class ApartmentFeeUnitService {
 
+    /** Phí quản lý theo đề bài: 7.000đ/m². */
+    static final long DEFAULT_MANAGEMENT_FEE_PER_M2 = 7000L;
+
     @Autowired
     private ApartmentFeeUnitRepository feeUnitRepository;
     
@@ -22,8 +25,9 @@ public class ApartmentFeeUnitService {
             if (feeUnit.getMotorbikeParkingFeeByMonth() == null
                     || feeUnit.getMotorbikeParkingFeeByHour() == null
                     || feeUnit.getCarParkingFeeByMonth() == null
-                    || feeUnit.getCarParkingFeeByHour() == null) {
-                fillMissingParkingFees(feeUnit);
+                    || feeUnit.getCarParkingFeeByHour() == null
+                    || feeUnit.getManagementFeePerM2() == null) {
+                fillMissingFees(feeUnit);
                 feeUnit = feeUnitRepository.save(feeUnit);
             }
             return feeUnit;
@@ -34,6 +38,7 @@ public class ApartmentFeeUnitService {
         defaultUnit.setId(1L);
         defaultUnit.setApartmentPricePerM2(300000L);
         defaultUnit.setServiceFeePerM2(15000L);
+        defaultUnit.setManagementFeePerM2(DEFAULT_MANAGEMENT_FEE_PER_M2);
         // Phí gửi xe tháng theo đề bài (RAW-030): xe máy 70.000đ, ô tô 1.200.000đ
         defaultUnit.setMotorbikeParkingFeeByMonth(70000L);
         defaultUnit.setMotorbikeParkingFeeByHour(5000L);
@@ -47,11 +52,18 @@ public class ApartmentFeeUnitService {
     }
     
     public ApartmentFeeUnit saveFeeUnit(ApartmentFeeUnit feeUnit) {
-        fillMissingParkingFees(feeUnit);
+        if (feeUnit.getManagementFeePerM2() == null) {
+            // Nơi gọi chưa biết trường này: giữ đơn giá đang dùng
+            feeUnitRepository.findById(1L).ifPresent(saved -> feeUnit.setManagementFeePerM2(saved.getManagementFeePerM2()));
+        }
+        fillMissingFees(feeUnit);
         return feeUnitRepository.save(feeUnit);
     }
 
-    private static void fillMissingParkingFees(ApartmentFeeUnit feeUnit) {
+    private static void fillMissingFees(ApartmentFeeUnit feeUnit) {
+        if (feeUnit.getManagementFeePerM2() == null) {
+            feeUnit.setManagementFeePerM2(DEFAULT_MANAGEMENT_FEE_PER_M2);
+        }
         if (feeUnit.getMotorbikeParkingFeeByMonth() == null) {
             feeUnit.setMotorbikeParkingFeeByMonth(0L);
         }

@@ -37,6 +37,7 @@ class ApartmentFeeUnitServiceTest {
         assertEquals(1L, result.getId());
         assertEquals(300000L, result.getApartmentPricePerM2());
         assertEquals(15000L, result.getServiceFeePerM2());
+        assertEquals(7000L, result.getManagementFeePerM2());
         assertEquals(15000L, result.getWaterFeePerM3());
         assertEquals(3500L, result.getElectricityFeePerKWh());
         assertEquals(70000L, result.getMotorbikeParkingFeeByMonth());
@@ -66,6 +67,7 @@ class ApartmentFeeUnitServiceTest {
         assertEquals(0L, result.getMotorbikeParkingFeeByHour());
         assertEquals(0L, result.getCarParkingFeeByMonth());
         assertEquals(0L, result.getCarParkingFeeByHour());
+        assertEquals(7000L, result.getManagementFeePerM2());
         verify(feeUnitRepository).save(legacy);
     }
 
@@ -77,6 +79,7 @@ class ApartmentFeeUnitServiceTest {
         existing.setMotorbikeParkingFeeByHour(5000L);
         existing.setCarParkingFeeByMonth(1500000L);
         existing.setCarParkingFeeByHour(15000L);
+        existing.setManagementFeePerM2(8000L);
 
         when(feeUnitRepository.findById(1L)).thenReturn(Optional.of(existing));
 

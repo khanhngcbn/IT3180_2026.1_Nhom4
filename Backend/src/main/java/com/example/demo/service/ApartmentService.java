@@ -142,7 +142,7 @@ public class ApartmentService {
                     billService.saveApartmentBill(apartment, "Phí thuê căn hộ ", apartmentFeeUnit.getApartmentPricePerM2());
                 }
                 billService.saveApartmentBill(apartment, "Phí dịch vụ căn hộ ", apartmentFeeUnit.getServiceFeePerM2());
-                billService.saveApartmentBill(apartment, "Phí quản lý căn hộ ", 7000L);
+                billService.saveApartmentBill(apartment, "Phí quản lý căn hộ ", apartmentFeeUnit.getManagementFeePerM2());
             }
         }
     }

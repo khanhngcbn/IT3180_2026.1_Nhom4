@@ -55,10 +55,16 @@ public class SepayQrService {
             "https://qr.sepay.vn/img?acc=%s&bank=%s&amount=%s&des=%s",
             accountNumber,
             bankName,
-            amount.toString(),
+            Math.round(amount),
             encodedDescription
         );
         
+        // Cột qr_code_url dài tối đa 255 ký tự; mô tả dài thì chỉ giữ mã tham chiếu, đủ để đối soát
+        if (qrCodeUrl.length() > 255) {
+            qrCodeUrl = String.format("https://qr.sepay.vn/img?acc=%s&bank=%s&amount=%s&des=%s",
+                    accountNumber, bankName, Math.round(amount), bill.getPaymentReferenceCode());
+        }
+
         return qrCodeUrl;
     }
 

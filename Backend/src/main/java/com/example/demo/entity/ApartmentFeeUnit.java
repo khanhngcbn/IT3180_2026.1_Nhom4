@@ -19,6 +19,9 @@ public class ApartmentFeeUnit {
     private Long apartmentPricePerM2;
     @Column(name = "service_fee_per_m2", nullable = false)
     private Long serviceFeePerM2;
+    // Cho phép null vì bảng đã có dữ liệu trước khi thêm cột; ApartmentFeeUnitService điền giá mặc định
+    @Column(name = "management_fee_per_m2")
+    private Long managementFeePerM2;
     @Column(name = "motorbike_parking_fee_by_month", nullable = false)
     private Long motorbikeParkingFeeByMonth;
     @Column(name = "motorbike_parking_fee_by_hour", nullable = false)

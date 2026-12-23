@@ -39,6 +39,7 @@ public class ApartmentFeeUnitController {
 
         if (isNegative(feeUnit.getApartmentPricePerM2()) ||
             isNegative(feeUnit.getServiceFeePerM2()) ||
+            isNegative(feeUnit.getManagementFeePerM2()) ||
             isNegative(feeUnit.getWaterFeePerM3()) ||
             isNegative(feeUnit.getElectricityFeePerKWh()) ||
             isNegative(feeUnit.getMotorbikeParkingFeeByMonth()) ||
