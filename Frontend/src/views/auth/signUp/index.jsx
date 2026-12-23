@@ -194,7 +194,7 @@ function SignUp() {
   return (
     <DefaultAuth illustrationBackground={illustration} image={illustration}>
       <Flex
-        maxW="100%"
+        maxW={{ base: '100%', md: 'max-content' }}
         w="100%"
         mx={{ base: 'auto', lg: '0px' }}
         me="auto"
@@ -225,7 +225,6 @@ function SignUp() {
           direction="column"
           w="100%"
           maxW="670px"
-          maxW="100%"
           background="transparent"
           borderRadius="15px"
           mx={{ base: 'auto', lg: 'unset' }}
@@ -479,6 +478,14 @@ function SignUp() {
                   variant="auth"
                   borderRadius="20px"
                   borderColor="gray.300"
+                  bg="white"
+                  color={textColor}
+                  cursor="pointer"
+                  iconColor={textColorBrand}
+                  iconSize="18px"
+                  h="50px"
+                  pe="2.5rem"
+                  boxShadow="0 1px 2px rgba(15, 23, 42, 0.06)"
                   _hover={{ borderColor: "gray.400" }}
                   _focusVisible={{ borderColor: "blue.400", boxShadow: "0 0 0 1px #3182ce" }}
                   fontSize="sm"
@@ -509,6 +516,14 @@ function SignUp() {
                   variant="auth"
                   borderRadius="20px"
                   borderColor="gray.300"
+                  bg="white"
+                  color={textColor}
+                  cursor="pointer"
+                  iconColor={textColorBrand}
+                  iconSize="18px"
+                  h="50px"
+                  pe="2.5rem"
+                  boxShadow="0 1px 2px rgba(15, 23, 42, 0.06)"
                   _hover={{ borderColor: "gray.400" }}
                   _focusVisible={{ borderColor: "blue.400", boxShadow: "0 0 0 1px #3182ce" }}
                   fontSize="sm"
