@@ -19,6 +19,7 @@ class Resident {
   - email : String
   - phone : String
   - age : Long
+  - dateOfBirth : LocalDate
   - apartmentNumbers : Set<String>
   - status : ResidentStatus
 }
@@ -36,6 +37,7 @@ class Apartment {
 class ApartmentFeeUnit {
   - apartmentPricePerM2 : Long
   - serviceFeePerM2 : Long
+  - managementFeePerM2 : Long
   - waterFeePerM3 : Long
   - electricityFeePerKWh : Long
   - motorbikeParkingFeeByMonth : Long

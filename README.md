@@ -7,8 +7,8 @@
 - Cư dân tự đăng ký tài khoản và xác minh email bằng OTP; đăng nhập bằng JWT, đổi mật khẩu, quên mật khẩu thì đặt lại bằng OTP gửi tới email đã đăng ký.
 - Quản trị tài khoản: thêm, sửa, đổi vai trò, kích hoạt hoặc vô hiệu hóa từng tài khoản hoặc hàng loạt, xóa và xuất Excel.
 - Quản lý căn hộ (số căn hộ, số phòng, tầng, diện tích, loại, trạng thái), cập nhật trạng thái hàng loạt, lọc theo nhiều tiêu chí và xem cư dân trong từng căn hộ; hồ sơ cư dân gắn với một hoặc nhiều căn hộ.
-- Thiết lập đơn giá: phí căn hộ và phí dịch vụ theo m², điện theo kWh, nước theo m³, gửi xe theo tháng và theo giờ.
-- Tạo, sửa, xóa và tìm khoản thu theo căn hộ; tạo khoản thu điện, nước hàng loạt từ lượng tiêu thụ; xác nhận thanh toán tiền mặt. Cư dân chỉ xem được khoản thu của căn hộ mình.
+- Thiết lập đơn giá: phí căn hộ, phí dịch vụ và phí quản lý theo m², điện theo kWh, nước theo m³, gửi xe theo tháng và theo giờ.
+- Tạo, sửa, xóa và tìm khoản thu theo căn hộ; tạo phí dịch vụ, phí quản lý (theo diện tích) và phí khác một lần cho tất cả căn hộ; tạo khoản thu điện, nước hàng loạt từ lượng tiêu thụ; xác nhận thanh toán tiền mặt. Cư dân chỉ xem được khoản thu của căn hộ mình.
 - Trang chủ của cư dân có lịch đánh dấu các hạn đóng tiền của căn hộ mình.
 - Quản lý loại và đợt đóng góp (mục tiêu số tiền, thời gian), đóng, hủy, mở lại đợt, tạo khoản đóng góp cho toàn bộ căn hộ và xuất Excel; cư dân xem và đăng ký đóng góp.
 - Gộp khoản chưa thanh toán thành hóa đơn tổng hợp, tải Word/PDF; thanh toán bằng mã QR SePay và đối soát tự động qua webhook.
@@ -25,7 +25,7 @@
 | `Backend/scripts/` | Công cụ chạy thử cục bộ (SMTP giả để nhận OTP) |
 | `Frontend/` | React + Chakra UI: trang trong `src/views` (`admin`, `user`, `auth`), thành phần dùng chung trong `src/components`, tiện ích trong `src/utils`, bản dịch trong `src/i18n` |
 | `docs/diagram/` | Sơ đồ UML và ERD (PlantUML) |
-| `docs/wireframe/` | Wireframe 25 màn hình và 2 hộp thoại (SVG, PNG) |
+| `docs/wireframe/` | Wireframe 26 màn hình và 2 hộp thoại (SVG, PNG) |
 | `docs/qa/` | Kế hoạch, test case, kết quả và báo cáo kiểm thử |
 | `docker-compose.yml`, `.env.example` | Chạy cả hệ thống trên máy bằng Docker (xem [Cài đặt và chạy](#cài-đặt-và-chạy)) |
 | `render.yaml`, `Frontend/vercel.json` | Cấu hình triển khai backend (Render) và frontend (Vercel) |

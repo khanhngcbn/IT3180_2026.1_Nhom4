@@ -30,9 +30,9 @@
 <text x="385" y="408" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Số điện thoại *</text>
 <rect x="385" y="416" width="235" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
 <text x="395" y="439.0" font-size="13" fill="#777" text-anchor="start"></text>
-<text x="130" y="476" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Tuổi *</text>
+<text x="130" y="476" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Ngày sinh *</text>
 <rect x="130" y="484" width="235" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
-<text x="140" y="507.0" font-size="13" fill="#777" text-anchor="start"></text>
+<text x="140" y="507.0" font-size="13" fill="#777" text-anchor="start">dd/mm/yyyy</text>
 <text x="385" y="476" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Giới tính *</text>
 <rect x="385" y="484" width="235" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
 <text x="395" y="507.0" font-size="13" fill="#777" text-anchor="start">Chọn giới tính</text>

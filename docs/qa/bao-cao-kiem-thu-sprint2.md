@@ -59,3 +59,31 @@ Các điểm dưới đây đã được cập nhật vào tài liệu W02 và Q
 - US21: tài khoản tự đăng ký phải được Ban quản lý duyệt (kích hoạt) mới đăng nhập được.
 - US22: đăng nhập được bằng tài khoản Google có cùng email với tài khoản đã có.
 - Thuật ngữ trên giao diện và file Excel thống nhất: Bill là **khoản thu**, Invoice là **hóa đơn tổng hợp**, Complaint là **phản ánh**.
+
+## 6. Bổ sung sau Sprint 2 (23/12/2026): tạo khoản thu cho tất cả căn hộ
+
+Phần này mở rộng US06 và US05, không nằm trong 62 test case của bộ tài liệu Sprint 1. Ban quản lý chọn phí dịch vụ, phí quản lý, phí khác rồi tạo một lần ở trang **Tạo khoản thu tất cả căn** (`/admin/bulk-bills`).
+
+**Quy tắc**
+
+- Phí dịch vụ, phí quản lý = diện tích × đơn giá, làm tròn tới đồng. Đơn giá phí quản lý sửa được ở trang đơn giá, mặc định 7.000 đ/m².
+- Phí khác có tên và một số tiền, giống nhau ở mọi căn.
+- Mặc định tạo cho căn hộ đang có người ở; có ô chọn để tính cả căn trống.
+- Mỗi căn chỉ có một phí dịch vụ và một phí quản lý mỗi tháng, tính cả khoản tự sinh khi cư dân đầu tiên vào ở. Phí khác cùng tên không tạo lại trong cùng tháng.
+
+**Kịch bản và kết quả** (`BulkBillApiTest`)
+
+| Kịch bản | Kết quả mong đợi | Kết quả |
+|---|---|:---:|
+| Tạo cả ba loại phí trong một lần | Mỗi căn đang có người ở nhận đủ 3 khoản đúng số tiền, có mã QR; mỗi cư dân nhận 3 thông báo | Đạt |
+| Xem trước rồi tạo | Xem trước không lưu gì; danh sách tạo ra giống bản xem trước | Đạt |
+| Tạo lại trong cùng tháng, rồi tạo cho tháng sau | Lần hai trả 409, không tạo trùng; tháng sau tạo được | Đạt |
+| Căn đã có phí dịch vụ tự sinh trong tháng | Bỏ qua khoản đó, vẫn tạo phí quản lý | Đạt |
+| Phí khác cùng tên và khác tên | Cùng tên bị bỏ qua, tên mới tạo được | Đạt |
+| Chọn tính cả căn trống | Mọi căn hộ đều có khoản thu | Đạt |
+| Căn hộ chưa có diện tích | Bỏ qua, nêu lý do | Đạt |
+| Thiếu loại phí, tên, số tiền; hạn đóng là hôm nay; tháng thu quá xa | Trả 400, không tạo khoản nào | Đạt |
+| Chưa đăng nhập | Bị từ chối, không tạo khoản nào | Đạt |
+| Tên phí dài, số tiền 12.000.000 đ | Mã QR đúng số tiền, đường dẫn không quá 255 ký tự | Đạt |
+
+Đã thử trên trình duyệt với tài khoản `ketoan` (bản chạy trên máy, dữ liệu mẫu): 17 căn hộ, tạo 45 khoản, bỏ qua 6 khoản đã có; cư dân `cudan02` thấy khoản mới và thông báo.

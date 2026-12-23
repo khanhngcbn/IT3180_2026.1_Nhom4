@@ -28,11 +28,13 @@
 <rect x="24" y="475" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
 <text x="50" y="488" font-size="13" fill="#222" text-anchor="start">Quản lý đơn giá phí</text>
 <rect x="24" y="517" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
-<text x="50" y="530" font-size="13" fill="#222" text-anchor="start">Tạo khoản thu điện nước</text>
+<text x="50" y="530" font-size="13" fill="#222" text-anchor="start">Tạo khoản thu tất cả căn</text>
 <rect x="24" y="559" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
-<text x="50" y="572" font-size="13" fill="#222" text-anchor="start">Dịch vụ thông báo</text>
+<text x="50" y="572" font-size="13" fill="#222" text-anchor="start">Tạo khoản thu điện nước</text>
 <rect x="24" y="601" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
-<text x="50" y="614" font-size="13" fill="#222" text-anchor="start">Quản lý bãi đỗ xe</text>
+<text x="50" y="614" font-size="13" fill="#222" text-anchor="start">Dịch vụ thông báo</text>
+<rect x="24" y="643" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="656" font-size="13" fill="#222" text-anchor="start">Quản lý bãi đỗ xe</text>
 <rect x="262" y="18" width="996" height="50" rx="10" fill="#fff" stroke="#999" stroke-width="1"/>
 <text x="282" y="49" font-size="18" fill="#222" text-anchor="start" font-weight="700">Phản ánh cư dân</text>
 <rect x="1086" y="29" width="46" height="28" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
@@ -49,42 +51,55 @@
 <text x="290" y="175.0" font-size="13" fill="#777" text-anchor="start">⌕  Tìm kiếm theo tiêu đề...</text>
 <rect x="280" y="206" width="960" height="36" rx="0" fill="#f1f1f1" stroke="none" stroke-width="1"/>
 <text x="290" y="228.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">ID</text>
-<text x="344.54545454545456" y="228.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">TIÊU ĐỀ</text>
-<text x="540.909090909091" y="228.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">NỘI DUNG</text>
-<text x="824.5454545454546" y="228.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">NGÀY TẠO</text>
-<text x="955.4545454545455" y="228.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">LOẠI</text>
-<text x="1086.3636363636365" y="228.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">TRẠNG THÁI</text>
+<text x="339.4845360824742" y="228.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">TIÊU ĐỀ</text>
+<text x="507.7319587628866" y="228.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">NỘI DUNG</text>
+<text x="755.1546391752578" y="228.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">NGÀY TẠO</text>
+<text x="864.020618556701" y="228.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">LOẠI</text>
+<text x="1012.4742268041238" y="228.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">TRẠNG THÁI</text>
+<text x="1151.0309278350517" y="228.0" font-size="11.5" fill="#777" text-anchor="start" font-weight="700">THAO TÁC</text>
 <text x="290" y="270.0" font-size="13" fill="#222" text-anchor="start">12</text>
-<text x="344.54545454545456" y="270.0" font-size="13" fill="#222" text-anchor="start">Đèn hành lang hỏng</text>
-<text x="540.909090909091" y="270.0" font-size="13" fill="#222" text-anchor="start">Đèn tầng 3 không sáng…  Xem thêm</text>
-<text x="824.5454545454546" y="270.0" font-size="13" fill="#222" text-anchor="start">22/12/2026</text>
-<text x="955.4545454545455" y="270.0" font-size="13" fill="#222" text-anchor="start">Kỹ thuật</text>
-<rect x="1084.3636363636365" y="254.0" width="96.4" height="22" rx="11" fill="#ddd" stroke="none" stroke-width="1"/>
-<text x="1132.5636363636365" y="269.5" font-size="12" fill="#222" text-anchor="middle">Chờ xử lý  ▾</text>
+<text x="339.4845360824742" y="270.0" font-size="13" fill="#222" text-anchor="start">Đèn hành lang hỏng</text>
+<text x="507.7319587628866" y="270.0" font-size="13" fill="#222" text-anchor="start">Đèn tầng 3 không sáng</text>
+<text x="755.1546391752578" y="270.0" font-size="13" fill="#222" text-anchor="start">22/12/2026</text>
+<text x="864.020618556701" y="270.0" font-size="13" fill="#222" text-anchor="start">Kỹ thuật</text>
+<rect x="1010.4742268041238" y="254.0" width="76.30000000000001" height="22" rx="11" fill="#ddd" stroke="none" stroke-width="1"/>
+<text x="1048.6242268041237" y="269.5" font-size="12" fill="#222" text-anchor="middle">Chờ xử lý</text>
+<rect x="1149.0309278350517" y="252.0" width="26" height="26" rx="5" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="1162.0309278350517" y="270.0" font-size="13" fill="#222" text-anchor="middle">⊘</text>
+<rect x="1181.0309278350517" y="252.0" width="26" height="26" rx="5" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="1194.0309278350517" y="270.0" font-size="13" fill="#222" text-anchor="middle">🗑︎</text>
 <line x1="280" y1="288" x2="1240" y2="288" stroke="#ddd" stroke-width="1"/>
 <text x="290" y="316.0" font-size="13" fill="#222" text-anchor="start">11</text>
-<text x="344.54545454545456" y="316.0" font-size="13" fill="#222" text-anchor="start">Ồn sau 23 giờ</text>
-<text x="540.909090909091" y="316.0" font-size="13" fill="#222" text-anchor="start">Căn hộ bên cạnh mở nhạc…  Xem thêm</text>
-<text x="824.5454545454546" y="316.0" font-size="13" fill="#222" text-anchor="start">22/12/2026</text>
-<text x="955.4545454545455" y="316.0" font-size="13" fill="#222" text-anchor="start">Tiếng ồn - Trật tự</text>
-<rect x="1084.3636363636365" y="300.0" width="103.10000000000001" height="22" rx="11" fill="#ddd" stroke="none" stroke-width="1"/>
-<text x="1135.9136363636364" y="315.5" font-size="12" fill="#222" text-anchor="middle">Đang xử lý  ▾</text>
+<text x="339.4845360824742" y="316.0" font-size="13" fill="#222" text-anchor="start">Ồn sau 23 giờ</text>
+<text x="507.7319587628866" y="316.0" font-size="13" fill="#222" text-anchor="start">Căn hộ bên cạnh mở nhạc</text>
+<text x="755.1546391752578" y="316.0" font-size="13" fill="#222" text-anchor="start">22/12/2026</text>
+<text x="864.020618556701" y="316.0" font-size="13" fill="#222" text-anchor="start">Tiếng ồn - Trật tự</text>
+<rect x="1010.4742268041238" y="300.0" width="83.0" height="22" rx="11" fill="#ddd" stroke="none" stroke-width="1"/>
+<text x="1051.9742268041236" y="315.5" font-size="12" fill="#222" text-anchor="middle">Đang xử lý</text>
+<rect x="1149.0309278350517" y="298.0" width="26" height="26" rx="5" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="1162.0309278350517" y="316.0" font-size="13" fill="#222" text-anchor="middle">⊘</text>
+<rect x="1181.0309278350517" y="298.0" width="26" height="26" rx="5" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="1194.0309278350517" y="316.0" font-size="13" fill="#222" text-anchor="middle">🗑︎</text>
 <line x1="280" y1="334" x2="1240" y2="334" stroke="#ddd" stroke-width="1"/>
 <text x="290" y="362.0" font-size="13" fill="#222" text-anchor="start">10</text>
-<text x="344.54545454545456" y="362.0" font-size="13" fill="#222" text-anchor="start">Cửa từ không mở</text>
-<text x="540.909090909091" y="362.0" font-size="13" fill="#222" text-anchor="start">Thẻ từ không nhận…  Xem thêm</text>
-<text x="824.5454545454546" y="362.0" font-size="13" fill="#222" text-anchor="start">22/12/2026</text>
-<text x="955.4545454545455" y="362.0" font-size="13" fill="#222" text-anchor="start">An ninh</text>
-<rect x="1084.3636363636365" y="346.0" width="123.2" height="22" rx="11" fill="#ddd" stroke="none" stroke-width="1"/>
-<text x="1145.9636363636364" y="361.5" font-size="12" fill="#222" text-anchor="middle">Đã giải quyết  ▾</text>
+<text x="339.4845360824742" y="362.0" font-size="13" fill="#222" text-anchor="start">Cửa từ không mở</text>
+<text x="507.7319587628866" y="362.0" font-size="13" fill="#222" text-anchor="start">Thẻ từ không nhận</text>
+<text x="755.1546391752578" y="362.0" font-size="13" fill="#222" text-anchor="start">22/12/2026</text>
+<text x="864.020618556701" y="362.0" font-size="13" fill="#222" text-anchor="start">An ninh</text>
+<rect x="1010.4742268041238" y="346.0" width="103.10000000000001" height="22" rx="11" fill="#ddd" stroke="none" stroke-width="1"/>
+<text x="1062.0242268041238" y="361.5" font-size="12" fill="#222" text-anchor="middle">Đã giải quyết</text>
+<rect x="1149.0309278350517" y="344.0" width="26" height="26" rx="5" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="1162.0309278350517" y="362.0" font-size="13" fill="#222" text-anchor="middle">🗑︎</text>
 <line x1="280" y1="380" x2="1240" y2="380" stroke="#ddd" stroke-width="1"/>
 <text x="290" y="408.0" font-size="13" fill="#222" text-anchor="start">9</text>
-<text x="344.54545454545456" y="408.0" font-size="13" fill="#222" text-anchor="start">Đổi chỗ đỗ xe</text>
-<text x="540.909090909091" y="408.0" font-size="13" fill="#222" text-anchor="start">Xin đổi chỗ đỗ…  Xem thêm</text>
-<text x="824.5454545454546" y="408.0" font-size="13" fill="#222" text-anchor="start">22/12/2026</text>
-<text x="955.4545454545455" y="408.0" font-size="13" fill="#222" text-anchor="start">Khác</text>
-<rect x="1084.3636363636365" y="392.0" width="83.0" height="22" rx="11" fill="#ddd" stroke="none" stroke-width="1"/>
-<text x="1125.8636363636365" y="407.5" font-size="12" fill="#222" text-anchor="middle">Từ chối  ▾</text>
+<text x="339.4845360824742" y="408.0" font-size="13" fill="#222" text-anchor="start">Đổi chỗ đỗ xe</text>
+<text x="507.7319587628866" y="408.0" font-size="13" fill="#222" text-anchor="start">Xin đổi chỗ đỗ</text>
+<text x="755.1546391752578" y="408.0" font-size="13" fill="#222" text-anchor="start">22/12/2026</text>
+<text x="864.020618556701" y="408.0" font-size="13" fill="#222" text-anchor="start">Khác</text>
+<rect x="1010.4742268041238" y="392.0" width="62.9" height="22" rx="11" fill="#ddd" stroke="none" stroke-width="1"/>
+<text x="1041.9242268041237" y="407.5" font-size="12" fill="#222" text-anchor="middle">Từ chối</text>
+<rect x="1149.0309278350517" y="390.0" width="26" height="26" rx="5" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="1162.0309278350517" y="408.0" font-size="13" fill="#222" text-anchor="middle">🗑︎</text>
 <line x1="280" y1="426" x2="1240" y2="426" stroke="#ddd" stroke-width="1"/>
 <rect x="990" y="726" width="70" height="30" rx="6" fill="#fff" stroke="#555" stroke-width="1"/>
 <text x="1025.0" y="746.0" font-size="13" fill="#222" text-anchor="middle">Trước</text>
@@ -96,10 +111,7 @@
 <text x="1151.0" y="746.0" font-size="13" fill="#222" text-anchor="middle">3</text>
 <rect x="1170" y="726" width="60" height="30" rx="6" fill="#fff" stroke="#555" stroke-width="1"/>
 <text x="1200.0" y="746.0" font-size="13" fill="#222" text-anchor="middle">Sau</text>
-<rect x="1048" y="496" width="180" height="146" rx="4" fill="#fff" stroke="#555" stroke-width="1"/>
-<text x="1064" y="522" font-size="13" fill="#222" text-anchor="start">Đang xử lý</text>
-<text x="1064" y="556" font-size="13" fill="#222" text-anchor="start">Chờ xử lý</text>
-<text x="1064" y="590" font-size="13" fill="#222" text-anchor="start">Đã giải quyết</text>
-<text x="1064" y="624" font-size="13" fill="#222" text-anchor="start">Từ chối</text>
-<text x="1033" y="522" font-size="12" fill="#777" text-anchor="end">Menu đổi trạng thái →</text>
+<text x="280" y="458" font-size="12.5" fill="#777" text-anchor="start">Bấm vào ô trạng thái: Chờ xử lý → Đang xử lý → Đã giải quyết; bấm lại để mở lại phản ánh.</text>
+<text x="280" y="484" font-size="12.5" fill="#777" text-anchor="start">⊘  Từ chối phản ánh (khi đang chờ hoặc đang xử lý).</text>
+<text x="280" y="510" font-size="12.5" fill="#777" text-anchor="start">🗑︎  Xóa phản ánh, có hộp thoại xác nhận; phản ánh đang xử lý thì chưa xóa được.</text>
 </svg>

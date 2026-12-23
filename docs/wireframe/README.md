@@ -1,6 +1,6 @@
 # Wireframe BlueMoon
 
-Bản khung giao diện (đen trắng, chưa có màu và hình thật) của 25 màn hình và 2 hộp thoại chính. Wireframe vẽ theo giao diện của phiên bản hiện tại; dữ liệu trong hình là dữ liệu mẫu.
+Bản khung giao diện (đen trắng, chưa có màu và hình thật) của 26 màn hình và 2 hộp thoại chính. Wireframe vẽ theo giao diện của phiên bản hiện tại; dữ liệu trong hình là dữ liệu mẫu.
 
 Mỗi màn hình có bản SVG (mở và sửa được bằng Figma, Inkscape, draw.io) và bản PNG.
 
@@ -17,12 +17,12 @@ Mỗi màn hình có bản SVG (mở và sửa được bằng Figma, Inkscape, 
 | | |
 |---|---|
 | **Trang chủ Quản trị**<br>Dashboard: số liệu chung, yêu cầu cư dân, thu phí, cư dân, thông báo, công việc<br>![Trang chủ Quản trị](admin/01-trang-chu.png) | **Hồ sơ cá nhân**<br>Thông tin tài khoản và căn hộ của quản trị viên<br>![Hồ sơ cá nhân](admin/02-ho-so.png) |
-| **Phản ánh cư dân**<br>Xem phản ánh và đổi trạng thái xử lý<br>![Phản ánh cư dân](admin/03-phan-anh.png) | **Quản lý căn hộ**<br>Danh sách, lọc, thêm, đổi trạng thái căn hộ<br>![Quản lý căn hộ](admin/04-can-ho.png) |
-| **Quản lý cư dân**<br>Hồ sơ người đang ở trong chung cư, thêm và sửa cư dân<br>![Quản lý cư dân](admin/05-cu-dan.png) | **Quản lý tài khoản**<br>Tài khoản đăng nhập: duyệt, khóa, lọc và gửi thông báo<br>![Quản lý tài khoản](admin/06-tai-khoan.png) |
+| **Phản ánh cư dân**<br>Xem phản ánh, bấm để đổi trạng thái, từ chối hoặc xóa<br>![Phản ánh cư dân](admin/03-phan-anh.png) | **Quản lý căn hộ**<br>Danh sách, lọc, thêm, đổi trạng thái căn hộ<br>![Quản lý căn hộ](admin/04-can-ho.png) |
+| **Quản lý cư dân**<br>Hồ sơ người đang ở trong chung cư: lọc, thêm, sửa, xóa, xuất Excel<br>![Quản lý cư dân](admin/05-cu-dan.png) | **Quản lý tài khoản**<br>Tài khoản đăng nhập: duyệt, khóa, lọc và gửi thông báo<br>![Quản lý tài khoản](admin/06-tai-khoan.png) |
 | **Quản lý khoản thu**<br>Danh sách, lọc, tạo và xuất khoản thu<br>![Quản lý khoản thu](admin/07-khoan-thu.png) | **Quản lý đóng góp**<br>Khoản đóng góp, lượt đóng góp của cư dân, loại đóng góp<br>![Quản lý đóng góp](admin/08-dong-gop.png) |
 | **Quản lý phiếu thu**<br>Hóa đơn tổng hợp: lọc, tạo, đánh dấu đã thu, xuất Word/PDF<br>![Quản lý phiếu thu](admin/09-phieu-thu.png) | **Quản lý đơn giá phí**<br>Đơn giá căn hộ, dịch vụ, gửi xe, điện, nước<br>![Quản lý đơn giá phí](admin/10-don-gia-phi.png) |
-| **Tạo khoản thu điện nước**<br>Nhập chỉ số và tạo khoản thu cho nhiều căn hộ<br>![Tạo khoản thu điện nước](admin/11-dien-nuoc.png) | **Dịch vụ thông báo**<br>Danh sách thông báo đã gửi và gửi thông báo mới<br>![Dịch vụ thông báo](admin/12-thong-bao.png) |
-| **Quản lý bãi đỗ xe**<br>Sơ đồ chỗ đỗ và thông tin chỗ đã đặt<br>![Quản lý bãi đỗ xe](admin/13-bai-do-xe.png) | |
+| **Tạo khoản thu tất cả căn**<br>Tạo phí dịch vụ, phí quản lý, phí khác một lần cho mọi căn hộ<br>![Tạo khoản thu tất cả căn](admin/11-tat-ca-can.png) | **Tạo khoản thu điện nước**<br>Nhập chỉ số và tạo khoản thu cho nhiều căn hộ<br>![Tạo khoản thu điện nước](admin/12-dien-nuoc.png) |
+| **Dịch vụ thông báo**<br>Danh sách thông báo đã gửi và gửi thông báo mới<br>![Dịch vụ thông báo](admin/13-thong-bao.png) | **Quản lý bãi đỗ xe**<br>Sơ đồ chỗ đỗ và thông tin chỗ đã đặt<br>![Quản lý bãi đỗ xe](admin/14-bai-do-xe.png) |
 
 ## Cư dân
 

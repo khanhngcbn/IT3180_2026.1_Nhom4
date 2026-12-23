@@ -31,7 +31,9 @@ entity "RESIDENTS" as residents {
   varchar email <b>UK</b>
   varchar phone
   bigint age
+  date date_of_birth
   varchar gender
+  boolean sample_data
   enum role
   enum status
 }
@@ -85,6 +87,7 @@ entity "APARTMENT_FEE_UNITS" as apartment_fee_units {
   --
   bigint apartment_price_per_m2
   bigint service_fee_per_m2
+  bigint management_fee_per_m2
   bigint water_fee_per_m3
   bigint electricity_fee_per_kwh
   bigint motorbike_parking_fee_by_month

@@ -28,11 +28,13 @@
 <rect x="24" y="475" width="16" height="16" rx="3" fill="#fff" stroke="#555" stroke-width="1"/>
 <text x="50" y="488" font-size="13" fill="#222" text-anchor="start" font-weight="700">Quản lý đơn giá phí</text>
 <rect x="24" y="517" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
-<text x="50" y="530" font-size="13" fill="#222" text-anchor="start">Tạo khoản thu điện nước</text>
+<text x="50" y="530" font-size="13" fill="#222" text-anchor="start">Tạo khoản thu tất cả căn</text>
 <rect x="24" y="559" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
-<text x="50" y="572" font-size="13" fill="#222" text-anchor="start">Dịch vụ thông báo</text>
+<text x="50" y="572" font-size="13" fill="#222" text-anchor="start">Tạo khoản thu điện nước</text>
 <rect x="24" y="601" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
-<text x="50" y="614" font-size="13" fill="#222" text-anchor="start">Quản lý bãi đỗ xe</text>
+<text x="50" y="614" font-size="13" fill="#222" text-anchor="start">Dịch vụ thông báo</text>
+<rect x="24" y="643" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="50" y="656" font-size="13" fill="#222" text-anchor="start">Quản lý bãi đỗ xe</text>
 <rect x="262" y="18" width="996" height="50" rx="10" fill="#fff" stroke="#999" stroke-width="1"/>
 <text x="282" y="49" font-size="18" fill="#222" text-anchor="start" font-weight="700">Quản lý đơn giá phí</text>
 <rect x="1086" y="29" width="46" height="28" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
@@ -46,7 +48,7 @@
 <text x="1063.0" y="112.0" font-size="13" fill="#222" text-anchor="middle">Đặt lại</text>
 <rect x="1118" y="90" width="140" height="34" rx="6" fill="#555" stroke="#555" stroke-width="1"/>
 <text x="1188.0" y="112.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">Lưu thay đổi</text>
-<rect x="262" y="140" width="996" height="136" rx="8" fill="#fff" stroke="#999" stroke-width="1"/>
+<rect x="262" y="140" width="996" height="208" rx="8" fill="#fff" stroke="#999" stroke-width="1"/>
 <text x="280" y="170" font-size="16" fill="#222" text-anchor="start" font-weight="700">Cài đặt phí căn hộ</text>
 <text x="280" y="202" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Giá căn hộ (VND/m²)</text>
 <rect x="280" y="210" width="474" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
@@ -58,38 +60,43 @@
 <text x="776" y="233.0" font-size="13" fill="#777" text-anchor="start">0</text>
 <rect x="1130" y="210" width="110" height="36" rx="4" fill="#f1f1f1" stroke="#999" stroke-width="1"/>
 <text x="1185" y="233" font-size="12" fill="#777" text-anchor="middle">VND/m²/tháng</text>
-<rect x="262" y="292" width="996" height="208" rx="8" fill="#fff" stroke="#999" stroke-width="1"/>
-<text x="280" y="322" font-size="16" fill="#222" text-anchor="start" font-weight="700">Cài đặt phí gửi xe</text>
-<text x="280" y="354" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Phí gửi xe máy theo tháng</text>
-<rect x="280" y="362" width="474" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
-<text x="290" y="385.0" font-size="13" fill="#777" text-anchor="start">0</text>
-<rect x="644" y="362" width="110" height="36" rx="4" fill="#f1f1f1" stroke="#999" stroke-width="1"/>
-<text x="699" y="385" font-size="12" fill="#777" text-anchor="middle">VND/tháng</text>
-<text x="766" y="354" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Phí gửi xe máy theo giờ</text>
-<rect x="766" y="362" width="474" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
-<text x="776" y="385.0" font-size="13" fill="#777" text-anchor="start">0</text>
-<rect x="1130" y="362" width="110" height="36" rx="4" fill="#f1f1f1" stroke="#999" stroke-width="1"/>
-<text x="1185" y="385" font-size="12" fill="#777" text-anchor="middle">VND/giờ</text>
-<text x="280" y="426" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Phí gửi ô tô theo tháng</text>
+<text x="280" y="274" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Phí quản lý (VND/m²/tháng)</text>
+<rect x="280" y="282" width="474" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="290" y="305.0" font-size="13" fill="#777" text-anchor="start">0</text>
+<rect x="644" y="282" width="110" height="36" rx="4" fill="#f1f1f1" stroke="#999" stroke-width="1"/>
+<text x="699" y="305" font-size="12" fill="#777" text-anchor="middle">VND/m²/tháng</text>
+<rect x="262" y="364" width="996" height="208" rx="8" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="280" y="394" font-size="16" fill="#222" text-anchor="start" font-weight="700">Cài đặt phí gửi xe</text>
+<text x="280" y="426" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Phí gửi xe máy theo tháng</text>
 <rect x="280" y="434" width="474" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
 <text x="290" y="457.0" font-size="13" fill="#777" text-anchor="start">0</text>
 <rect x="644" y="434" width="110" height="36" rx="4" fill="#f1f1f1" stroke="#999" stroke-width="1"/>
 <text x="699" y="457" font-size="12" fill="#777" text-anchor="middle">VND/tháng</text>
-<text x="766" y="426" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Phí gửi ô tô theo giờ</text>
+<text x="766" y="426" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Phí gửi xe máy theo giờ</text>
 <rect x="766" y="434" width="474" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
 <text x="776" y="457.0" font-size="13" fill="#777" text-anchor="start">0</text>
 <rect x="1130" y="434" width="110" height="36" rx="4" fill="#f1f1f1" stroke="#999" stroke-width="1"/>
 <text x="1185" y="457" font-size="12" fill="#777" text-anchor="middle">VND/giờ</text>
-<rect x="262" y="516" width="996" height="136" rx="8" fill="#fff" stroke="#999" stroke-width="1"/>
-<text x="280" y="546" font-size="16" fill="#222" text-anchor="start" font-weight="700">Cài đặt phí tiện ích</text>
-<text x="280" y="578" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Đơn giá nước (VND/m³)</text>
-<rect x="280" y="586" width="474" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
-<text x="290" y="609.0" font-size="13" fill="#777" text-anchor="start">0</text>
-<rect x="644" y="586" width="110" height="36" rx="4" fill="#f1f1f1" stroke="#999" stroke-width="1"/>
-<text x="699" y="609" font-size="12" fill="#777" text-anchor="middle">VND/m³</text>
-<text x="766" y="578" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Đơn giá điện (VND/kWh)</text>
-<rect x="766" y="586" width="474" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
-<text x="776" y="609.0" font-size="13" fill="#777" text-anchor="start">0</text>
-<rect x="1130" y="586" width="110" height="36" rx="4" fill="#f1f1f1" stroke="#999" stroke-width="1"/>
-<text x="1185" y="609" font-size="12" fill="#777" text-anchor="middle">VND/kWh</text>
+<text x="280" y="498" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Phí gửi ô tô theo tháng</text>
+<rect x="280" y="506" width="474" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="290" y="529.0" font-size="13" fill="#777" text-anchor="start">0</text>
+<rect x="644" y="506" width="110" height="36" rx="4" fill="#f1f1f1" stroke="#999" stroke-width="1"/>
+<text x="699" y="529" font-size="12" fill="#777" text-anchor="middle">VND/tháng</text>
+<text x="766" y="498" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Phí gửi ô tô theo giờ</text>
+<rect x="766" y="506" width="474" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="776" y="529.0" font-size="13" fill="#777" text-anchor="start">0</text>
+<rect x="1130" y="506" width="110" height="36" rx="4" fill="#f1f1f1" stroke="#999" stroke-width="1"/>
+<text x="1185" y="529" font-size="12" fill="#777" text-anchor="middle">VND/giờ</text>
+<rect x="262" y="588" width="996" height="136" rx="8" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="280" y="618" font-size="16" fill="#222" text-anchor="start" font-weight="700">Cài đặt phí tiện ích</text>
+<text x="280" y="650" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Đơn giá nước (VND/m³)</text>
+<rect x="280" y="658" width="474" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="290" y="681.0" font-size="13" fill="#777" text-anchor="start">0</text>
+<rect x="644" y="658" width="110" height="36" rx="4" fill="#f1f1f1" stroke="#999" stroke-width="1"/>
+<text x="699" y="681" font-size="12" fill="#777" text-anchor="middle">VND/m³</text>
+<text x="766" y="650" font-size="12.5" fill="#222" text-anchor="start" font-weight="700">Đơn giá điện (VND/kWh)</text>
+<rect x="766" y="658" width="474" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="776" y="681.0" font-size="13" fill="#777" text-anchor="start">0</text>
+<rect x="1130" y="658" width="110" height="36" rx="4" fill="#f1f1f1" stroke="#999" stroke-width="1"/>
+<text x="1185" y="681" font-size="12" fill="#777" text-anchor="middle">VND/kWh</text>
 </svg>

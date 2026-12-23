@@ -1,0 +1,30 @@
+@startuml
+!include ../style.iuml
+title Tạo khoản thu cho tất cả căn hộ
+
+|Ban quản lý|
+start
+:Mở màn hình tạo khoản thu tất cả căn;
+:Chọn phí dịch vụ, phí quản lý, phí khác, tháng thu và hạn đóng;
+|Hệ thống BlueMoon|
+:Lấy căn hộ đang có người ở, diện tích và đơn giá;
+:Tính phí dịch vụ, phí quản lý theo diện tích × đơn giá,\nphí khác cùng một số tiền;
+:Bỏ qua căn đã có khoản thu này hoặc chưa có diện tích;
+|Ban quản lý|
+:Xem trước số tiền từng căn;
+:Bấm tạo khoản thu;
+|Hệ thống BlueMoon|
+if (Dữ liệu hợp lệ và còn khoản cần tạo?) then (không)
+  |Ban quản lý|
+  :Báo lý do, không tạo khoản nào;
+  stop
+else (có)
+  |CSDL PostgreSQL|
+  :Lưu toàn bộ khoản thu chưa thanh toán;
+endif
+|Hệ thống BlueMoon|
+:Tạo mã QR và gửi thông báo cho cư dân từng căn;
+|Ban quản lý|
+:Báo số khoản thu đã tạo;
+stop
+@enduml

@@ -17,6 +17,7 @@ rectangle BlueMoon {
   usecase "Quản lý căn hộ" as Apartments
   usecase "Thiết lập đơn giá" as Fees
   usecase "Quản lý khoản thu" as Bills
+  usecase "Tạo khoản thu cho tất cả căn hộ" as BulkBills
   usecase "Tạo khoản thu điện, nước" as Utilities
   usecase "Xác nhận thanh toán" as Pay
   usecase "Quản lý đợt đóng góp" as Contrib
@@ -55,6 +56,7 @@ Residents -- A
 Apartments -- A
 Fees -- A
 Bills -- A
+BulkBills -- A
 Utilities -- A
 Pay -- A
 Contrib -- A
