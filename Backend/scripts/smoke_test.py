@@ -53,7 +53,7 @@ for num,fl in [("A0101",1),("A0202",2)]:
 c,t=call("GET","/api/admin/apartment-list",tok=adm); chk("US02 list apartments",c==200 and len(t)>=2,(c,str(t)[:100]))
 # --- US21 register
 cj={}
-reg={"name":"cudan1","password":"Passw0rd!x","fullName":"Nguyen Van A","age":30,"phone":"0912345678","email":"cudan1@test.local","apartmentNumbers":["A0101"]}
+reg={"name":"cudan1","password":"Passw0rd!x","fullName":"Nguyen Van A","dateOfBirth":"1996-05-20","gender":"Nam","phone":"0912345678","email":"cudan1@test.local","apartmentNumbers":["A0101"]}
 c,t=call("POST","/api/auth/register",{**reg,"phone":"123"},cj=cj); chk("US21 register invalid phone rejected",c==400,(c,t))
 c,t=call("POST","/api/auth/register",reg,cj=cj); chk("US21 register ok (session)",c==200,(c,t))
 c,t=call("GET","/api/auth/send-otp",cj=cj); chk("US21 send OTP",c==200,(c,t))
@@ -95,13 +95,13 @@ c,t=call("POST",f"/api/admin/users/deactivate/{nv2}",tok=adm); chk("US23 deactiv
 c,t=login("nv2","Passw0rd!x"); chk("US23 locked account cannot login",c in (401,403),(c,t))
 c,t=call("POST",f"/api/admin/users/activate/{nv2}",tok=adm); chk("US23 activate user",c==200,(c,t))
 c,t=login("nv2","Passw0rd!x"); chk("US23 re-activated can login",c==200,(c,t))
-c,t=call("POST",f"/api/admin/users/edit/{nv2}",{"fullName":"Bao Tran","age":28,"phone":"0987654321","role":"ADMIN","apartmentNumbers":["A0202"],"status":"THUONGTRU"},adm); chk("US23 admin changes role",c==200,(c,t))
+c,t=call("POST",f"/api/admin/users/edit/{nv2}",{"fullName":"Bao Tran","dateOfBirth":"1998-03-15","gender":"Nam","phone":"0987654321","role":"ADMIN","apartmentNumbers":["A0202"],"status":"THUONGTRU"},adm); chk("US23 admin changes role",c==200,(c,t))
 c,t=call("POST","/api/admin/users/batch/activate",{"ids":[nv2,cd1]},adm); chk("US23 batch activate",c==200,(c,t))
 c,t=call("POST","/api/admin/users/add",{"name":"nv3","password":"Passw0rd!x","role":"USER","fullName":"C","email":"c@test.local","apartmentNumbers":["A9999"],"status":"THUONGTRU"},adm); chk("US23 add user with bad apartment rejected",c==400,(c,t))
 c,t=call("POST","/api/admin/users/add",{"name":"nv4","password":"short","role":"USER","fullName":"D","email":"d@test.local","apartmentNumbers":[]},adm); chk("US23 add user weak password rejected",c==400,(c,t))
 # US01/02/03
 c,t=call("GET","/api/residents/admin/filter?fullName=Nguyen",tok=adm); chk("US01 filter residents",c==200 and any("Nguyen" in r.get("fullName","") for r in t),(c,str(t)[:120]))
-c,t=call("POST",f"/api/admin/users/edit/{cd1}",{"fullName":"Nguyen Van A2","age":31,"phone":"0912345678","role":"USER","apartmentNumbers":["A0101"],"status":"THUONGTRU"},adm); chk("US01 edit resident",c==200,(c,t))
+c,t=call("POST",f"/api/admin/users/edit/{cd1}",{"fullName":"Nguyen Van A2","dateOfBirth":"1995-05-20","gender":"Nam","phone":"0912345678","role":"USER","apartmentNumbers":["A0101"],"status":"THUONGTRU"},adm); chk("US01 edit resident",c==200,(c,t))
 c,t=call("POST",f"/api/admin/users/edit/{cd1}",{"fullName":"x","role":"BOSS","apartmentNumbers":["A0101"]},adm); chk("US01 edit resident invalid role rejected",c==400,(c,t))
 c,t=call("GET","/api/admin/apartment-list",tok=adm); apts={a["apartmentNumber"]:a for a in t}
 c,t=call("POST","/api/admin/apartment-list/edit-apartment",{**apts["A0101"],"area":80.0},adm); chk("US02 edit apartment",c==200,(c,t))

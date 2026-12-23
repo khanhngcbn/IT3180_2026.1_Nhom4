@@ -77,6 +77,7 @@ const AdminDashboard = () => {
   const iconBg = useColorModeValue('#EEF3FA', 'navy.700');
   const highlightBg = useColorModeValue('#FFFBEB', 'whiteAlpha.100');
   const chartText = useColorModeValue('#4A5568', '#CBD5E0');
+  const chartValue = useColorModeValue('#1A202C', '#FFFFFF');
   const donutStroke = useColorModeValue('#fff', '#111c44');
 
   useEffect(() => {
@@ -171,7 +172,28 @@ const AdminDashboard = () => {
     legend: { show: false },
     dataLabels: { enabled: false },
     stroke: { width: 2, colors: [donutStroke] },
-    plotOptions: { pie: { donut: { size: '72%' } } },
+    // Nhãn giữa do biểu đồ tự vẽ nên luôn đúng tâm vòng tròn
+    plotOptions: {
+      pie: {
+        donut: {
+          size: '72%',
+          labels: {
+            show: true,
+            value: { show: true, fontSize: '28px', fontWeight: 700, color: chartValue, offsetY: -10 },
+            name: { show: true, fontSize: '13px', color: chartText, offsetY: 24 },
+            total: {
+              show: true,
+              showAlways: true,
+              label: tr('cư dân', 'residents'),
+              fontSize: '13px',
+              fontWeight: 400,
+              color: chartText,
+              formatter: () => String(residentTotal),
+            },
+          },
+        },
+      },
+    },
     tooltip: { y: { formatter: (v) => `${v} ${tr('cư dân', 'residents')}` } },
   };
 
@@ -264,7 +286,7 @@ const AdminDashboard = () => {
         </Flex>
       </Card>
 
-      <Grid templateColumns={{ base: '1fr', xl: '13fr 7fr' }} gap={4} mb={4}>
+      <Grid templateColumns={{ base: '1fr', xl: 'minmax(0, 13fr) minmax(0, 7fr)' }} gap={4} mb={4}>
         <GridItem>
           <Card h="100%" display="flex" flexDirection="column">
             <Box p={5} pb={0} flex="1">
@@ -279,28 +301,24 @@ const AdminDashboard = () => {
         </GridItem>
         <GridItem>
           <Card h="100%" display="flex" flexDirection="column">
-            <Box p={5} flex="1">
+            <Box p={5} flex="1" display="flex" flexDirection="column">
               <Text fontWeight="700" color={text}>{tr('Thống kê cư dân', 'Residents')}</Text>
               <Text fontSize="sm" color={muted}>{tr('Theo tình trạng cư trú hiện tại', 'By residence status')}</Text>
-              <Flex align="center" gap={4} mt={3} direction={{ base: 'column', sm: 'row' }}>
-                <Box position="relative" w="170px" h="170px" flexShrink={0}>
-                  {data && <Chart type="donut" width={170} height={170} options={donutOptions} series={donutSeries} />}
-                  <Flex position="absolute" inset={0} direction="column" align="center" justify="center" pointerEvents="none">
-                    <Text fontSize="2xl" fontWeight="700" color={text} lineHeight="1">{residentTotal}</Text>
-                    <Text fontSize="xs" color={muted}>{tr('cư dân', 'residents')}</Text>
-                  </Flex>
+              <Flex flex="1" align="center" justify="center" gap={4} mt={3} direction={{ base: 'column', md: 'row' }}>
+                <Box w="160px" mx="-4px" flexShrink={0} display="flex" justifyContent="center">
+                  {data && <Chart type="donut" width={200} height={210} options={donutOptions} series={donutSeries} />}
                 </Box>
-                <Box flex="1" w="100%">
+                <Box flex={{ base: 'none', md: '1' }} w="100%">
                   {statusKeys.map((k, i) => {
                     const n = byStatus[k] || 0;
                     const pct = residentTotal ? ((n / residentTotal) * 100).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) : '0';
                     return (
                       <Flex key={k} justify="space-between" align="center" py={2} fontSize="sm">
                         <Flex align="center" gap={2}>
-                          <Box w="8px" h="8px" borderRadius="full" bg={DONUT_COLORS[i]} />
-                          <Text color={text}>{residentStatusLabel(k, tr)}</Text>
+                          <Box w="8px" h="8px" flexShrink={0} borderRadius="full" bg={DONUT_COLORS[i]} />
+                          <Text color={text} whiteSpace="nowrap">{residentStatusLabel(k, tr)}</Text>
                         </Flex>
-                        <Text color={text} fontWeight="600" ml={3} whiteSpace="nowrap">{n} <Text as="span" color={muted} fontWeight="400" fontSize="xs">({pct}%)</Text></Text>
+                        <Text color={text} fontWeight="600" ml={2} whiteSpace="nowrap">{n} <Text as="span" color={muted} fontWeight="400" fontSize="xs">({pct}%)</Text></Text>
                       </Flex>
                     );
                   })}
@@ -312,7 +330,7 @@ const AdminDashboard = () => {
         </GridItem>
       </Grid>
 
-      <Grid templateColumns={{ base: '1fr', xl: '13fr 7fr' }} gap={4}>
+      <Grid templateColumns={{ base: '1fr', xl: 'minmax(0, 13fr) minmax(0, 7fr)' }} gap={4}>
         <GridItem>
           <Card h="100%" display="flex" flexDirection="column">
             <Flex p={5} pb={2} justify="space-between">

@@ -112,7 +112,7 @@ def short(value, limit=160):
 
 def register(username, email, password="Dangky@123", apartments=None, phone="0912000001"):
     session = Session()
-    form = {"name": username, "password": password, "fullName": "Cư dân kiểm thử", "age": 30,
+    form = {"name": username, "password": password, "fullName": "Cư dân kiểm thử", "dateOfBirth": "1996-05-20", "gender": "Nam",
             "phone": phone, "email": email, "apartmentNumbers": apartments or []}
     status, body = http("POST", "/api/auth/register", form, session=session)
     return session, status, body
@@ -240,11 +240,11 @@ def cn09():
 @case("CN-10", "Ban quản lý đổi vai trò tài khoản")
 def cn10():
     uid = users_by_name(admin())["qa_cn01"]["id"]
-    status, body = http("POST", f"/api/admin/users/edit/{uid}", {"fullName": "Cư dân kiểm thử", "age": 30,
+    status, body = http("POST", f"/api/admin/users/edit/{uid}", {"fullName": "Cư dân kiểm thử", "dateOfBirth": "1996-05-20", "gender": "Nam",
                         "phone": "0912000001", "role": "ADMIN", "apartmentNumbers": [], "status": "THUONGTRU"}, admin())
     token = login(("qa_cn01", "MoiMoi@123"))
     role = jwt_role(token) if token else None
-    http("POST", f"/api/admin/users/edit/{uid}", {"fullName": "Cư dân kiểm thử", "age": 30, "phone": "0912000001",
+    http("POST", f"/api/admin/users/edit/{uid}", {"fullName": "Cư dân kiểm thử", "dateOfBirth": "1996-05-20", "gender": "Nam", "phone": "0912000001",
          "role": "USER", "apartmentNumbers": [], "status": "THUONGTRU"}, admin())
     return status == 200 and role == "ROLE_ADMIN", f"{status} {short(body, 40)}; vai trò sau khi đổi: {role}"
 
@@ -282,7 +282,7 @@ def cn13():
 @case("CN-14", "Thêm hồ sơ cư dân và gắn với căn hộ")
 def cn14():
     status, body = http("POST", "/api/admin/users/add", {"name": "qa_cn14", "password": "CuDan@1234", "role": "USER",
-                        "fullName": "Hộ thử nghiệm", "age": 40, "phone": "0912000014", "email": "qa.cn14@bluemoon.test",
+                        "fullName": "Hộ thử nghiệm", "dateOfBirth": "1986-05-20", "gender": "Nam", "phone": "0912000014", "email": "qa.cn14@bluemoon.test",
                         "apartmentNumbers": ["A0031"], "status": "THUONGTRU"}, admin())
     user = users_by_name(admin()).get("qa_cn14", {})
     apt = apartments_by_number(admin())["A0031"]
@@ -530,7 +530,7 @@ def th07():
 def th08():
     ketoan = login(KETOAN)
     admin_id = users_by_name(admin())["admin"]["id"]
-    demote = {"fullName": "Admin User", "age": 30, "phone": "0123456789", "role": "USER",
+    demote = {"fullName": "Admin User", "dateOfBirth": "1996-05-20", "gender": "Nam", "phone": "0123456789", "role": "USER",
               "apartmentNumbers": [], "status": "THUONGTRU"}
     s_batch, b_batch = http("POST", "/api/admin/users/batch/deactivate", {"ids": [admin_id]}, ketoan)
     s_single, _ = http("POST", f"/api/admin/users/deactivate/{admin_id}", token=ketoan)
