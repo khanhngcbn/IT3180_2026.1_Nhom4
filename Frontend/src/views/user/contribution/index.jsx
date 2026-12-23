@@ -15,6 +15,7 @@ import {
   getUserFormData,
 } from 'views/admin/contributions/services/contributionService';
 import { useLanguage } from 'contexts/LanguageContext';
+import usePaymentWatcher from 'utils/usePaymentWatcher';
 
 function UserContribution() {
   const { tr, language } = useLanguage();
@@ -387,6 +388,22 @@ function UserContribution() {
       setIsLoading(false);
     }
   };
+
+  // Cửa sổ QR đang mở: SePay báo tiền về thì tự đóng và tải lại lịch sử đóng góp
+  usePaymentWatcher(
+    isQrOpen && paymentQrCode?.invoiceId ? `/invoices/${paymentQrCode.invoiceId}` : null,
+    () => {
+      onQrClose();
+      toast({
+        title: tr('Thanh toán thành công!', 'Payment received!'),
+        description: tr('Khoản đóng góp của bạn đã được thanh toán.', 'Your contribution has been paid.'),
+        status: 'success',
+        duration: 4000,
+        isClosable: true,
+      });
+      fetchData();
+    },
+  );
 
   const showPaymentQr = async (invoice) => {
     setIsLoading(true);

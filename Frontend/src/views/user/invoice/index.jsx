@@ -64,6 +64,7 @@ import { FaFileExcel } from 'react-icons/fa';
 import { useLanguage } from 'contexts/LanguageContext';
 import { billTypeLabel } from 'utils/billType';
 import { useSearchParams } from 'react-router-dom';
+import usePaymentWatcher from 'utils/usePaymentWatcher';
 
 const UserInvoice = () => {
   const { tr, language } = useLanguage();
@@ -341,6 +342,26 @@ const UserInvoice = () => {
       });
     }
   };
+
+  // Cửa sổ QR đang mở: SePay báo tiền về thì tự đóng và cập nhật danh sách
+  usePaymentWatcher(
+    isQrOpen && paymentQrCode?.invoiceId ? `/invoices/${paymentQrCode.invoiceId}` : null,
+    () => {
+      onQrClose();
+      setInvoices((prev) => prev.map((inv) => (inv.id === paymentQrCode.invoiceId ? { ...inv, status: 'PAID' } : inv)));
+      toast({
+        title: tr('Thanh toán thành công!', 'Payment received!'),
+        description: tr(`Hóa đơn ${paymentQrCode.invoiceNumber || ''} đã được thanh toán.`, `Invoice ${paymentQrCode.invoiceNumber || ''} has been paid.`),
+        status: 'success',
+        duration: 4000,
+        isClosable: true,
+      });
+      if (selectedApartment?.apartmentNumber) {
+        fetchUnpaidBills(selectedApartment.apartmentNumber);
+        fetchUserInvoicesForApartment(selectedApartment.apartmentNumber);
+      }
+    },
+  );
 
   // Hiển thị QR code cho thanh toán
   const showPaymentQr = async (invoice) => {

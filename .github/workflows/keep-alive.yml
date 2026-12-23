@@ -1,0 +1,26 @@
+# Render gói miễn phí tạm dừng backend sau 15 phút không có request; lần truy cập sau phải chờ
+# khoảng một phút, và webhook SePay đến lúc đó có thể bị lỡ. Gọi backend 10 phút một lần để nó luôn chạy.
+name: Keep backend awake
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping backend health endpoint
+        run: |
+          for i in 1 2 3; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 90 \
+              https://bluemoon-se04-backend.onrender.com/api/auth/google/client-id) || code=000
+            echo "Lần $i: HTTP $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 20
+          done
+          echo "::warning::Backend không trả lời sau 3 lần thử"

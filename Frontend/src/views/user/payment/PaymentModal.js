@@ -77,7 +77,7 @@ const PaymentModal = ({ isOpen, onClose, id, onPaid }) => {
     fetchQrCode();
   }, [isOpen, id]);
 
-  // Chờ SePay báo tiền về: kiểm tra trạng thái khoản thu mỗi 5 giây khi cửa sổ đang mở
+  // Chờ SePay báo tiền về: kiểm tra trạng thái khoản thu mỗi 3 giây khi cửa sổ đang mở
   useEffect(() => {
     if (!isOpen || !id || !billData || billData.status === 'PAID') return undefined;
     const timer = setInterval(async () => {
@@ -102,7 +102,7 @@ const PaymentModal = ({ isOpen, onClose, id, onPaid }) => {
       } catch (e) {
         // Bỏ qua lỗi mạng tạm thời, lần sau thử lại
       }
-    }, 5000);
+    }, 3000);
     return () => clearInterval(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, id, billData]);
