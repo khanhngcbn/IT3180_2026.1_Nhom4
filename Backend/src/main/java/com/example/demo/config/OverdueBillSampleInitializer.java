@@ -22,11 +22,12 @@ import java.time.format.DateTimeFormatter;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.function.Supplier;
 
 /**
  * Khoản thu mẫu để trình bày tính năng quá hạn, tạo cho căn hộ của tài khoản cudan01:
- * 2 khoản quá hạn chưa nộp và 1 khoản đã nộp nhưng nộp muộn.
- * Chỉ tạo khi chưa có khoản nào mang dấu "(mẫu quá hạn)". Tắt bằng SEED_SAMPLE_RESIDENTS=false.
+ * chạy trên máy (A0012) có 2 khoản quá hạn chưa nộp và 1 khoản nộp muộn; trang đang chạy (0601) có 1 khoản quá hạn.
+ * Chỉ tạo khi căn hộ chưa có khoản nào mang dấu "(mẫu quá hạn)". Tắt bằng SEED_SAMPLE_RESIDENTS=false.
  */
 @Component
 @Order(5)
@@ -35,6 +36,7 @@ public class OverdueBillSampleInitializer implements CommandLineRunner {
     private static final Logger log = LoggerFactory.getLogger(OverdueBillSampleInitializer.class);
 
     public static final String APARTMENT = "A0012";
+    public static final String LIVE_APARTMENT = "0601";
     public static final String MARK = "(mẫu quá hạn)";
 
     @Value("${app.seed.sample-residents:true}")
@@ -49,22 +51,33 @@ public class OverdueBillSampleInitializer implements CommandLineRunner {
     public void run(String... args) {
         if (!enabled) return;
         try {
-            if (!seed().isEmpty()) log.info("Đã tạo 3 khoản thu mẫu quá hạn cho căn hộ {}", APARTMENT);
+            int created = seed().size() + seedLive().size();
+            if (created > 0) log.info("Đã tạo {} khoản thu mẫu quá hạn", created);
         } catch (RuntimeException e) {
             log.warn("Không tạo được khoản thu mẫu quá hạn: {}", e.getMessage());
         }
     }
 
     public List<Bill> seed() {
-        Apartment apartment = apartmentRepository.findByApartmentNumber(APARTMENT);
-        if (apartment == null || !billRepository.findByDescriptionContainingIgnoreCase(MARK).isEmpty()) {
+        LocalDate today = AppClock.today();
+        return seed(APARTMENT, () -> List.of(
+                bill(APARTMENT, BillType.SERVICE_COST, "Phí dịch vụ", 1_200_000, today.minusDays(30), null),
+                bill(APARTMENT, BillType.ELECTRICITY, "Tiền điện", 850_000, today.minusDays(12), null),
+                bill(APARTMENT, BillType.FIXED_COST, "Phí quản lý", 1_000_000, today.minusDays(40), today.minusDays(25))));
+    }
+
+    public List<Bill> seedLive() {
+        return seed(LIVE_APARTMENT, () -> List.of(bill(LIVE_APARTMENT, BillType.SERVICE_COST, "Phí dịch vụ",
+                1_200_000, AppClock.today().minusDays(30), null)));
+    }
+
+    private List<Bill> seed(String apartmentNumber, Supplier<List<Bill>> samples) {
+        Apartment apartment = apartmentRepository.findByApartmentNumber(apartmentNumber);
+        if (apartment == null || billRepository.findByDescriptionContainingIgnoreCase(MARK).stream()
+                .anyMatch(b -> apartmentNumber.equals(b.getApartmentNumber()))) {
             return List.of();
         }
-        LocalDate today = AppClock.today();
-        List<Bill> bills = List.of(
-                bill(BillType.SERVICE_COST, "Phí dịch vụ", 1_200_000, today.minusDays(30), null),
-                bill(BillType.ELECTRICITY, "Tiền điện", 850_000, today.minusDays(12), null),
-                bill(BillType.FIXED_COST, "Phí quản lý", 1_000_000, today.minusDays(40), today.minusDays(25)));
+        List<Bill> bills = samples.get();
 
         Set<Long> ids = apartment.getBillIds() == null ? new HashSet<>() : new HashSet<>(apartment.getBillIds());
         bills.forEach(b -> ids.add(b.getId()));
@@ -75,9 +88,9 @@ public class OverdueBillSampleInitializer implements CommandLineRunner {
         return bills;
     }
 
-    private Bill bill(BillType type, String name, double amount, LocalDate dueDate, LocalDate paidDate) {
+    private Bill bill(String apartmentNumber, BillType type, String name, double amount, LocalDate dueDate, LocalDate paidDate) {
         Bill bill = new Bill();
-        bill.setApartmentNumber(APARTMENT);
+        bill.setApartmentNumber(apartmentNumber);
         bill.setBillType(type);
         bill.setAmount(amount);
         bill.setDueDate(dueDate);

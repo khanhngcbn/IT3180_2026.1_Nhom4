@@ -1,4 +1,5 @@
 import { ageOn, birthDateError, filterResidents, genderValue, residentStatusLabel } from './residents';
+import { isAllVisibleSelected, keepVisible } from './selection';
 
 const tr = (vi) => vi;
 
@@ -33,4 +34,13 @@ test('filter matches names without diacritics, by status and apartment', () => {
   expect(filterResidents([{ ...list[0], gender: 'Nữ' }, { ...list[1], gender: 'Nam' }], { gender: 'Nam' })).toHaveLength(1);
   expect(filterResidents([{ ...list[0], apartmentNumbers: ['A0012', 'A0013'] }], { apartment: 'A0013' })).toHaveLength(1);
   expect(residentStatusLabel('TAMVANG', tr)).toBe('Tạm vắng');
+});
+
+test('after filtering, only visible rows stay selected and count for select all', () => {
+  const all = [1, 2, 3, 4];
+  expect(keepVisible(all, [2, 3])).toEqual([2, 3]);
+  expect(keepVisible(all, all)).toBe(all);
+  expect(isAllVisibleSelected([2, 3], [2, 3])).toBe(true);
+  expect(isAllVisibleSelected([2, 3], all)).toBe(false);
+  expect(isAllVisibleSelected([], [])).toBe(false);
 });

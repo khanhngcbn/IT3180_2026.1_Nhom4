@@ -45,6 +45,7 @@ import columnsDataIcon from '../dataTables/components/AppartmentIconButton';
 import UserListModal from '../dataTables/components/UserListModal';
 import { FiPlus, FiFilter, FiCheckSquare, FiXSquare, FiDownload, FiEdit, FiUpload } from 'react-icons/fi';
 import { useLanguage } from 'contexts/LanguageContext';
+import { isAllVisibleSelected, useVisibleSelection } from 'utils/selection';
 
 const columnHelper = createColumnHelper();
 const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
@@ -251,7 +252,6 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
   const [selectedRows, setSelectedRows] = React.useState([]);
   const [selectedStatus, setSelectedStatus] = React.useState('');
   const [searchTerm, setSearchTerm] = React.useState('');
-  const [isAllSelected, setIsAllSelected] = React.useState(false);
 
   const [newUser, setNewUser] = React.useState({
     apartmentNumber: '',
@@ -526,14 +526,6 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
     }
   };
 
-  const handleSelectAll = () => {
-    setSelectedRows(data.map((item) => item.id));
-  };
-
-  const handleDeselectAll = () => {
-    setSelectedRows([]);
-  };
-
   const handleSetStatus = async () => {
     if (!selectedRows.length) {
       toast({
@@ -640,10 +632,8 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
   const handleToggleSelectAll = () => {
     if (isAllSelected) {
       setSelectedRows([]);
-      setIsAllSelected(false);
     } else {
-      setSelectedRows(data.map((item) => item.id));
-      setIsAllSelected(true);
+      setSelectedRows(selectableIds);
     }
   };
 
@@ -679,6 +669,11 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
       ),
     [columnsConfig, textColor, selectedRows, tr, language],
   );
+
+  // Thao tác hàng loạt chỉ áp dụng cho các dòng đang hiển thị sau khi lọc, tìm kiếm
+  const selectableIds = filteredData.map((item) => item.id);
+  const isAllSelected = isAllVisibleSelected(selectedRows, selectableIds);
+  useVisibleSelection(filteredData, setSelectedRows);
 
   const table = useReactTable({
     data: filteredData,

@@ -1,13 +1,16 @@
 package com.example.demo.controller;
 
 import com.example.demo.config.OverdueBillSampleInitializer;
+import com.example.demo.entity.Apartment;
 import com.example.demo.entity.Bill;
 import com.example.demo.entity.Invoice;
 import com.example.demo.entity.ParkingLot;
 import com.example.demo.entity.ParkingRental;
+import com.example.demo.enums.ApartmentStatus;
 import com.example.demo.enums.BillStatus;
 import com.example.demo.enums.BillType;
 import com.example.demo.enums.ParkingLotStatus;
+import com.example.demo.repository.ApartmentRepository;
 import com.example.demo.repository.BillRepository;
 import com.example.demo.repository.ParkingLotRepository;
 import com.example.demo.repository.ParkingRentalRepository;
@@ -37,6 +40,7 @@ class ParkingAndPaymentNoticeTest {
     @Autowired private ParkingLotRepository parkingLotRepository;
     @Autowired private ParkingRentalRepository parkingRentalRepository;
     @Autowired private BillRepository billRepository;
+    @Autowired private ApartmentRepository apartmentRepository;
     @Autowired private InvoiceService invoiceService;
     @Autowired private OverdueBillSampleInitializer overdueBillSample;
 
@@ -140,5 +144,32 @@ class ParkingAndPaymentNoticeTest {
         assertThat(billRepository.findById(samples.get(0).getId()).orElseThrow().isPaidLate()).isTrue();
         assertThat(residentNotices()).contains("Thanh toán thành công! Hóa đơn tổng hợp " + invoice.getInvoiceNumber())
                 .contains("gồm 12.658 VNĐ tiền phạt quá hạn");
+    }
+
+    /** Căn 0601 (cudan01 trên trang đang chạy) có đúng 1 khoản quá hạn, khởi động lại không tạo thêm. */
+    @Test
+    void liveApartmentGetsOneOverdueSample() {
+        assertThat(overdueBillSample.seedLive()).isEmpty(); // chưa có căn 0601 thì bỏ qua
+        Apartment apartment = new Apartment();
+        apartment.setApartmentNumber("0601");
+        apartment.setRoomNumber("2");
+        apartment.setArea(75.0);
+        apartment.setType(com.example.demo.enums.ApartmentType.STANDARD);
+        apartment.setFloor(6);
+        apartment.setStatus(ApartmentStatus.OCCUPIED);
+        apartmentRepository.save(apartment);
+        try {
+            List<Bill> bills = overdueBillSample.seedLive();
+            assertThat(bills).singleElement().satisfies(b -> {
+                assertThat(b.getApartmentNumber()).isEqualTo("0601");
+                assertThat(b.getOverdueDays()).isEqualTo(30);
+                assertThat(b.getTotalDue()).isEqualTo(1209863);
+            });
+            assertThat(apartmentRepository.findByApartmentNumber("0601").getBillIds()).contains(bills.get(0).getId());
+            assertThat(overdueBillSample.seedLive()).isEmpty();
+            billRepository.deleteAll(bills);
+        } finally {
+            apartmentRepository.delete(apartmentRepository.findByApartmentNumber("0601"));
+        }
     }
 }

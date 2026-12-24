@@ -47,6 +47,7 @@ import Select from 'components/select/Select';
   import columnsBillIcon from './IconButton';
   import UserListModal from './UserListModal';
   import { useLanguage } from 'contexts/LanguageContext';
+  import { isAllVisibleSelected, useVisibleSelection } from 'utils/selection';
   import { paymentStatus, withStatus } from 'utils/dueDates';
   
   const columnHelper = createColumnHelper();
@@ -244,7 +245,6 @@ import Select from 'components/select/Select';
     const [selectedRows, setSelectedRows] = React.useState([]);
     const [selectedStatus, setSelectedStatus] = React.useState('');
     const [searchTerm, setSearchTerm] = React.useState('');
-    const [isAllSelected, setIsAllSelected] = React.useState(false);
   
     const [newUser, setNewUser] = React.useState({
       name: '',
@@ -496,10 +496,8 @@ import Select from 'components/select/Select';
     const handleToggleSelectAll = () => {
       if (isAllSelected) {
         setSelectedRows([]);
-        setIsAllSelected(false);
       } else {
-        setSelectedRows(data.map((item) => item.id));
-        setIsAllSelected(true);
+        setSelectedRows(selectableIds);
       }
     };
   
@@ -638,6 +636,11 @@ import Select from 'components/select/Select';
           .some((value) => String(value).toLowerCase().includes(keyword)),
       );
     }, [data, searchTerm]);
+
+    // Thao tác hàng loạt chỉ áp dụng cho các dòng đang hiển thị sau khi lọc, tìm kiếm
+    const selectableIds = filteredData.map((item) => item.id);
+    const isAllSelected = isAllVisibleSelected(selectedRows, selectableIds);
+    useVisibleSelection(filteredData, setSelectedRows);
 
     const table = useReactTable({
       data: filteredData,

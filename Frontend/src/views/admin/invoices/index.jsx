@@ -60,6 +60,7 @@ import {
   MdAddCircleOutline,
 } from 'react-icons/md';
 import { useLanguage } from 'contexts/LanguageContext';
+import { useVisibleSelection } from 'utils/selection';
 import { paymentStatus } from 'utils/dueDates';
 import { formatDateTime } from 'utils/vnFormat';
 
@@ -104,6 +105,8 @@ const InvoicesAdmin = () => {
   useEffect(() => {
     fetchInvoices();
   }, []);
+
+  useVisibleSelection(invoices, setSelectedInvoices);
 
   // Fetch invoice list
   const fetchInvoices = async () => {

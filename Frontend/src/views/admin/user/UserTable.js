@@ -54,6 +54,7 @@ import UserFilterModal from './FilterModal';
 import NotificationModal from './NotifModal';
 import columnsIcon from './IconButton';
 import { useLanguage } from 'contexts/LanguageContext';
+import { isAllVisibleSelected, useVisibleSelection } from 'utils/selection';
 
 const columnHelper = createColumnHelper();
 const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
@@ -592,7 +593,6 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
       apartmentNumbers: '',
   });
   const [selectedRows, setSelectedRows] = React.useState([]);
-  const [isAllSelected, setIsAllSelected] = React.useState(false);
   const {
       isOpen: isActivateModalOpen,
       onOpen: onActivateModalOpen,
@@ -874,12 +874,9 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
   const handleToggleSelectAll = () => {
       if (isAllSelected) {
           setSelectedRows([]);
-          setIsAllSelected(false);
       } else {
-          const validRows = data.filter(row => row.name !== 'admin').map(row => row.id);
-          setSelectedRows(validRows);
-          setIsAllSelected(true);
-          if (data.some(row => row.name === 'admin')) {
+          setSelectedRows(selectableIds);
+          if (filteredData.some(row => row.name === 'admin')) {
               toast({
                   title: tr('Giới hạn chọn!', 'Selection limited!'),
                   description: tr('Không thể chọn tài khoản quản trị viên.', 'Admin account cannot be selected.'),
@@ -954,7 +951,6 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
       if (deletedIds) {
           handleDeleted(deletedIds);
           setSelectedRows([]);
-          setIsAllSelected(false);
           onDeleteModalClose();
       }
   };
@@ -1007,6 +1003,11 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
           ),
       );
   }, [searchTerm, originalData]);
+
+  // Thao tác hàng loạt chỉ áp dụng cho các dòng đang hiển thị sau khi lọc, tìm kiếm
+  const selectableIds = filteredData.filter((row) => row.name !== 'admin').map((row) => row.id);
+  const isAllSelected = isAllVisibleSelected(selectedRows, selectableIds);
+  useVisibleSelection(filteredData, setSelectedRows);
 
   const table = useReactTable({
       data: filteredData,
