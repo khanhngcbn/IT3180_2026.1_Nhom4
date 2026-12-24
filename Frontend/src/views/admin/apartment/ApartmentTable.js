@@ -36,13 +36,14 @@ import {
 import axios from 'axios';
 import ApartmentFilterModal from './FilterModal';
 import Card from 'components/card/Card';
+import ImportExcelModal from 'components/importExcel/ImportExcelModal';
 import Menu from 'components/menu/TableMenu';
 import { IconButton } from '@chakra-ui/react';
 import { MdCancel, MdCheckCircle } from 'react-icons/md';
 import AppartmentModal from './ApartmentModal';
 import columnsDataIcon from '../dataTables/components/AppartmentIconButton';
 import UserListModal from '../dataTables/components/UserListModal';
-import { FiPlus, FiFilter, FiCheckSquare, FiXSquare, FiDownload, FiEdit } from 'react-icons/fi';
+import { FiPlus, FiFilter, FiCheckSquare, FiXSquare, FiDownload, FiEdit, FiUpload } from 'react-icons/fi';
 import { useLanguage } from 'contexts/LanguageContext';
 
 const columnHelper = createColumnHelper();
@@ -245,6 +246,7 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
   const [mode, setMode] = React.useState('');
   const { isOpen, onOpen, onClose } = useDisclosure();
   const { isOpen: isFilterOpen, onOpen: onFilterOpen, onClose: onFilterClose } = useDisclosure();
+  const { isOpen: isImportOpen, onOpen: onImportOpen, onClose: onImportClose } = useDisclosure();
   const { isOpen: isStatusModalOpen, onOpen: onStatusModalOpen, onClose: onStatusModalClose } = useDisclosure();
   const [selectedRows, setSelectedRows] = React.useState([]);
   const [selectedStatus, setSelectedStatus] = React.useState('');
@@ -793,6 +795,19 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
             {tr('Đặt trạng thái', 'Set Status')}
           </Button>
           <Button
+            leftIcon={<FiUpload />}
+            variant="darkBrand"
+            color="white"
+            fontSize="sm"
+            fontWeight="500"
+            borderRadius="10px"
+            px="15px"
+            py="5px"
+            onClick={onImportOpen}
+          >
+            {tr('Nhập Excel', 'Import')}
+          </Button>
+          <Button
             leftIcon={<FiDownload />}
             variant="darkBrand"
             color="white"
@@ -989,6 +1004,14 @@ export default function ColumnTable({ tableData, columnsConfig, refreshData }) {
           </ModalFooter>
         </ModalContent>
       </Modal>
+      <ImportExcelModal
+        isOpen={isImportOpen}
+        onClose={onImportClose}
+        title={tr('Nhập căn hộ từ Excel', 'Import apartments from Excel')}
+        endpoint="/admin/apartment-list/import"
+        templateUrl="/templates/mau-nhap-can-ho.xlsx"
+        onImported={refreshData}
+      />
     </Card>
   );
 }

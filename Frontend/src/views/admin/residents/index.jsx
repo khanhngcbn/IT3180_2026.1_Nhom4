@@ -30,7 +30,7 @@ import {
   useToast,
 } from '@chakra-ui/react';
 import { WarningIcon } from '@chakra-ui/icons';
-import { FiCheckSquare, FiDownload, FiFilter, FiPlus, FiTrash2, FiXSquare } from 'react-icons/fi';
+import { FiCheckSquare, FiDownload, FiFilter, FiPlus, FiTrash2, FiUpload, FiXSquare } from 'react-icons/fi';
 import { MdDelete, MdEdit, MdVisibility } from 'react-icons/md';
 import {
   createColumnHelper,
@@ -40,6 +40,7 @@ import {
   useReactTable,
 } from '@tanstack/react-table';
 import Card from 'components/card/Card';
+import ImportExcelModal from 'components/importExcel/ImportExcelModal';
 import Menu from 'components/menu/TableMenu';
 import Select from 'components/select/Select';
 import api from 'services/apiConfig';
@@ -87,6 +88,7 @@ export default function ResidentDirectory() {
   const formModal = useDisclosure();
   const filterModal = useDisclosure();
   const deleteModal = useDisclosure();
+  const importModal = useDisclosure();
   const [mode, setMode] = React.useState('create');
   const [editingId, setEditingId] = React.useState(null);
   const [form, setForm] = React.useState(EMPTY_FORM);
@@ -360,6 +362,9 @@ export default function ResidentDirectory() {
             <Button {...BUTTON} leftIcon={<FiTrash2 />} onClick={() => askDelete(residents.filter((r) => selectedIds.includes(r.id)))}>
               {tr('Xóa', 'Delete')}{selectedIds.length > 0 ? ` (${selectedIds.length})` : ''}
             </Button>
+            <Button {...BUTTON} leftIcon={<FiUpload />} onClick={importModal.onOpen}>
+              {tr('Nhập Excel', 'Import')}
+            </Button>
             <Button {...BUTTON} leftIcon={<FiDownload />} onClick={handleExport}>
               {tr('Xuất Excel', 'Export')}
             </Button>
@@ -427,6 +432,17 @@ export default function ResidentDirectory() {
           </>
         )}
       </Card>
+
+      <ImportExcelModal
+        isOpen={importModal.isOpen}
+        onClose={importModal.onClose}
+        title={tr('Nhập cư dân từ Excel', 'Import residents from Excel')}
+        endpoint="/admin/residents/import"
+        templateUrl="/templates/mau-nhap-cu-dan.xlsx"
+        note={tr('Căn hộ trong file phải có sẵn trong hệ thống. Căn hộ nhận cư dân đầu tiên sẽ được lập khoản phí ban đầu, giống như khi thêm bằng tay.',
+          'Apartments in the file must already exist. An apartment receiving its first resident gets its initial charges, as when adding by hand.')}
+        onImported={load}
+      />
 
       <Modal isOpen={formModal.isOpen} onClose={formModal.onClose} size="5xl">
         <ModalOverlay />

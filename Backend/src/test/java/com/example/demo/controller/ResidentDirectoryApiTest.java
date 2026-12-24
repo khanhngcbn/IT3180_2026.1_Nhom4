@@ -7,17 +7,24 @@ import com.example.demo.repository.ApartmentRepository;
 import com.example.demo.repository.ResidentRepository;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockHttpServletResponse;
+import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
+import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
@@ -139,5 +146,82 @@ class ResidentDirectoryApiTest {
         assertThat(dashboard.at("/apartments/total").asInt()).isEqualTo(apartments.size());
         assertThat(dashboard.at("/residents/total").asInt()).isGreaterThanOrEqualTo(samples.size());
         assertThat(dashboard.at("/fees/monthly").size()).isEqualTo(AdminDashboardController.MONTHS);
+    }
+
+    private MockHttpServletResponse upload(String path, byte[] content) throws Exception {
+        return call(multipart(path).file(new MockMultipartFile("file", "du-lieu.xlsx", null, content)), null);
+    }
+
+    private byte[] excel(Object[]... rows) throws Exception {
+        try (XSSFWorkbook workbook = new XSSFWorkbook(); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+            Sheet sheet = workbook.createSheet();
+            for (int i = 0; i < rows.length; i++) {
+                Row row = sheet.createRow(i);
+                for (int j = 0; j < rows[i].length; j++) {
+                    if (rows[i][j] instanceof Number n) row.createCell(j).setCellValue(n.doubleValue());
+                    else row.createCell(j).setCellValue((String) rows[i][j]);
+                }
+            }
+            workbook.write(out);
+            return out.toByteArray();
+        }
+    }
+
+    /** Hai file mẫu tải từ giao diện phải nhập được: căn hộ trước, cư dân sau. */
+    @Test
+    void importsTheTwoTemplates() throws Exception {
+        Path templates = Path.of("../Frontend/public/templates");
+        byte[] apartments = Files.readAllBytes(templates.resolve("mau-nhap-can-ho.xlsx"));
+        byte[] residents = Files.readAllBytes(templates.resolve("mau-nhap-cu-dan.xlsx"));
+
+        MockHttpServletResponse tooEarly = upload("/api/admin/residents/import", residents);
+        assertThat(tooEarly.getStatus()).isEqualTo(400);
+        assertThat(body(tooEarly).get("errors").get(0).get("message").asText()).contains("A0051 không tồn tại");
+
+        assertThat(body(upload("/api/admin/apartment-list/import", apartments)).get("imported").asInt()).isEqualTo(5);
+        Apartment penthouse = apartmentRepository.findByApartmentNumber("A0055");
+        assertThat(penthouse.getType().name()).isEqualTo("PENHOUSE");
+        assertThat(penthouse.getArea()).isEqualTo(120);
+        assertThat(penthouse.getRoomNumber()).isEqualTo("4");
+
+        assertThat(body(upload("/api/admin/residents/import", residents)).get("imported").asInt()).isEqualTo(7);
+        assertThat(apartmentRepository.findByApartmentNumber("A0051").getResidentIds()).hasSize(3);
+        Resident first = residentRepository.findByApartmentNumber("A0051").stream()
+                .filter(r -> r.getFullName().equals("Nguyễn Văn Hải")).findFirst().orElseThrow();
+        assertThat(first.getDateOfBirth()).isEqualTo(LocalDate.of(1982, 3, 14));
+
+        // Nhập lại cùng file thì báo trùng từng dòng, không tạo thêm
+        assertThat(body(upload("/api/admin/apartment-list/import", apartments)).get("errors")).hasSize(5);
+        assertThat(body(upload("/api/admin/residents/import", residents)).get("errors")).hasSize(7);
+    }
+
+    @Test
+    void importSavesNothingWhenAnyRowIsWrong() throws Exception {
+        long apartmentsBefore = apartmentRepository.count();
+        JsonNode apartments = body(upload("/api/admin/apartment-list/import", excel(
+                new Object[]{"DANH SÁCH CĂN HỘ"},
+                new Object[]{"Số căn hộ", "Số phòng", "Tầng", "Diện tích (m²)", "Trạng thái"},
+                new Object[]{"C0001", 2, 3, 60, "Trống"},
+                new Object[]{"C0001", 2.5, 0, -1, "Bỏ hoang"})));
+        assertThat(apartments.get("errors")).hasSize(1);
+        assertThat(apartments.get("errors").get(0).get("row").asInt()).isEqualTo(4);
+        assertThat(apartments.get("errors").get(0).get("message").asText())
+                .contains("bị lặp", "số phòng", "tầng", "diện tích", "trạng thái");
+        assertThat(apartmentRepository.count()).isEqualTo(apartmentsBefore);
+
+        long residentsBefore = residentRepository.count();
+        JsonNode residents = body(upload("/api/admin/residents/import", excel(
+                new Object[]{"Họ và tên", "Ngày sinh", "Giới tính", "Căn hộ"},
+                new Object[]{"Người Đúng", "20/05/1990", "nữ", "a0045"},
+                new Object[]{"Người Sai", "31/02/1990", "?", "Z9999"})));
+        assertThat(residents.get("errors")).hasSize(1);
+        assertThat(residents.get("errors").get(0).get("message").asText())
+                .contains("ngày sinh", "giới tính", "Z9999 không tồn tại");
+        assertThat(residentRepository.count()).isEqualTo(residentsBefore);
+
+        MockHttpServletResponse noColumns = upload("/api/admin/residents/import", excel(new Object[]{"Cột lạ"}, new Object[]{"x"}));
+        assertThat(noColumns.getStatus()).isEqualTo(400);
+        assertThat(body(noColumns).get("message").asText()).contains("thiếu cột");
+        assertThat(upload("/api/admin/residents/import", new byte[]{1, 2, 3}).getStatus()).isEqualTo(400);
     }
 }
