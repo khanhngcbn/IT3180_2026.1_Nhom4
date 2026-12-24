@@ -2,6 +2,7 @@ package com.example.demo.service;
 
 import com.example.demo.entity.Bill;
 import com.example.demo.enums.BillStatus;
+import com.example.demo.util.AppClock;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import org.slf4j.Logger;
@@ -10,9 +11,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.ToDoubleFunction;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -93,23 +96,38 @@ public class SepayPaymentService {
         if (transactionId != null && transactionId.equals(bill.getTransactionId())) {
             return "Transaction already recorded";
         }
-        if (bill.getAmount() == null || Math.abs(bill.getAmount() - amount) >= 0.5) {
+        LocalDate paidDate = paidDate(amount, bill::totalDueOn);
+        if (bill.getAmount() == null || paidDate == null) {
             bill.setPaymentError(String.format(com.example.demo.util.VnFormat.VN,
                     "Chuyển khoản %,.0f VNĐ không khớp số tiền %,.0f VNĐ (giao dịch %s)",
-                    amount, bill.getAmount() == null ? 0 : bill.getAmount(), transactionId));
+                    amount, bill.getTotalDue(), transactionId));
             bill.setTransactionId(transactionId);
             billService.save(bill);
             billService.sendPaymentMismatchNotice(bill, amount, transactionId);
             return "Amount does not match";
         }
 
-        bill.setStatus(BillStatus.PAID);
+        bill.settle(paidDate);
         bill.setPaymentError(null);
         bill.setTransactionId(transactionId);
         bill.setLastCheckTime(LocalDateTime.now());
         billService.save(bill);
         billService.sendPaymentConfirmation(bill);
         return "Bill payment processed";
+    }
+
+    /**
+     * Ngày mà số tiền nhận được khớp số phải nộp (gồm tiền phạt), hoặc null nếu không khớp.
+     * Chấp nhận cả số của hôm qua: cư dân quét mã trước nửa đêm thì tiền có thể về sang ngày hôm sau.
+     */
+    static LocalDate paidDate(double received, ToDoubleFunction<LocalDate> totalDueOn) {
+        LocalDate today = AppClock.today();
+        for (LocalDate date : List.of(today, today.minusDays(1))) {
+            if (Math.abs(totalDueOn.applyAsDouble(date) - received) < 0.5) {
+                return date;
+            }
+        }
+        return null;
     }
 
     static String find(Pattern pattern, String text) {

@@ -26,6 +26,9 @@ public class InvoiceExcelExportController {
     @Autowired
     private InvoiceRepository invoiceRepository;
 
+    @Autowired
+    private com.example.demo.service.InvoiceService invoiceService;
+
     @GetMapping("/invoices")
     public void exportInvoicesToExcel(HttpServletResponse response) throws IOException {
         List<Invoice> invoices = invoiceRepository.findAll();
@@ -38,11 +41,11 @@ public class InvoiceExcelExportController {
         Workbook workbook = ExcelExportUtil.createWorkbook();
         Sheet sheet = ExcelExportUtil.createSheet(workbook, "Danh sách hóa đơn tổng hợp");
 
-        ExcelExportUtil.createReportTitleRow(sheet, "DANH SÁCH HÓA ĐƠN THANH TOÁN", 10);
-        ExcelExportUtil.createExportInfoRow(sheet, 10);
+        ExcelExportUtil.createReportTitleRow(sheet, "DANH SÁCH HÓA ĐƠN THANH TOÁN", 12);
+        ExcelExportUtil.createExportInfoRow(sheet, 12);
 
         List<String> headers = Arrays.asList(
-                "ID", "Mã hóa đơn", "Số căn hộ", "Tên cư dân", "Tổng tiền", 
+                "ID", "Mã hóa đơn", "Số căn hộ", "Tên cư dân", "Tổng tiền", "Tiền phạt quá hạn", "Tổng phải nộp",
                 "Mô tả", "Ngày tạo", "Ngày hết hạn", "Trạng thái", "Mã tham chiếu thanh toán"
         );
 
@@ -56,11 +59,14 @@ public class InvoiceExcelExportController {
             rowData.add(invoice.getInvoiceNumber());
             rowData.add(invoice.getApartmentNumber());
             rowData.add(invoice.getResidentName());
+            long totalDue = invoiceService.totalDue(invoice);
             rowData.add(invoice.getTotalAmount());
+            rowData.add(totalDue - invoice.getTotalAmount());
+            rowData.add(totalDue);
             rowData.add(invoice.getDescription());
             rowData.add(invoice.getCreatedAt());
             rowData.add(invoice.getDueDate());
-            rowData.add(formatInvoiceStatus(invoice.getStatus() != null ? invoice.getStatus().name() : ""));
+            rowData.add(invoice.isPaidLate() ? "Thanh toán quá hạn" : formatInvoiceStatus(invoice.getStatus() != null ? invoice.getStatus().name() : ""));
             rowData.add(invoice.getPaymentReferenceCode());
 
             data.add(rowData);

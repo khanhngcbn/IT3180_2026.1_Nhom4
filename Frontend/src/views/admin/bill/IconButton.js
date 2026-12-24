@@ -3,6 +3,7 @@ import { MdDelete, MdCheckCircle, MdEdit, MdVisibility } from 'react-icons/md';
 import { Icon, IconButton, Spinner, Flex, Text, Button, Modal, ModalOverlay, ModalContent, ModalHeader, ModalFooter, ModalBody, ModalCloseButton, useDisclosure } from '@chakra-ui/react';
 import { createColumnHelper } from '@tanstack/react-table';
 import { useLanguage } from 'contexts/LanguageContext';
+import { withStatus } from 'utils/dueDates';
 
 const columnHelper = createColumnHelper();
 const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
@@ -88,7 +89,7 @@ const ActionsCell = ({ row, setData, toast, handleEdit, handleView }) => {
       setVerifyStatus('success');
       setData((prevData) =>
         prevData.map((item) =>
-          item.id === row.id ? { ...item, status: 'PAID' } : item
+          item.id === row.id ? withStatus(item, 'PAID') : item
         )
       );
 

@@ -180,6 +180,10 @@ public class InvoiceAPIController {
         dto.put("apartmentNumber", invoice.getApartmentNumber());
         dto.put("residentName", invoice.getResidentName());
         dto.put("totalAmount", invoice.getTotalAmount());
+        long totalDue = invoiceService.totalDue(invoice);
+        dto.put("lateFee", totalDue - (invoice.getTotalAmount() == null ? 0 : invoice.getTotalAmount()));
+        dto.put("totalDue", totalDue);
+        dto.put("paidLate", invoice.isPaidLate());
         dto.put("dueDate", invoice.getDueDate());
         dto.put("description", invoice.getDescription() != null ? invoice.getDescription() : "");
         dto.put("status", invoice.getStatus().name());

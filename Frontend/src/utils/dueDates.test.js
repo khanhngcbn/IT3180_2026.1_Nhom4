@@ -1,4 +1,4 @@
-import { dateKey, groupUnpaidByDueDate } from './dueDates';
+import { dateKey, groupUnpaidByDueDate, paymentStatus, withStatus } from './dueDates';
 
 test('only unpaid bills with a due date are marked, grouped by day', () => {
   const map = groupUnpaidByDueDate([
@@ -14,4 +14,13 @@ test('only unpaid bills with a due date are marked, grouped by day', () => {
 
 test('dateKey matches the backend date format', () => {
   expect(dateKey(new Date(2027, 0, 5))).toBe('2027-01-05');
+});
+
+test('a bill paid after its due date is shown as paid late', () => {
+  const tr = (vi) => vi;
+  const overdue = { status: 'UNPAID', overdueDays: 12, paidLate: false };
+  expect(paymentStatus(overdue, tr).text).toBe('Quá hạn 12 ngày');
+  expect(paymentStatus(withStatus(overdue, 'PAID'), tr).text).toBe('Thanh toán quá hạn');
+  expect(paymentStatus({ status: 'UNPAID', overdueDays: 0 }, tr).text).toBe('Chưa thanh toán');
+  expect(paymentStatus(withStatus({ status: 'UNPAID', overdueDays: 0 }, 'PAID'), tr).text).toBe('Đã thanh toán');
 });

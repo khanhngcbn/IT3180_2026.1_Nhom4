@@ -6,6 +6,8 @@ import com.example.demo.enums.BillStatus;
 import com.example.demo.enums.InvoiceStatus;
 import com.example.demo.enums.PaymentStatus;
 import com.example.demo.repository.*;
+import com.example.demo.util.AppClock;
+import com.example.demo.util.LateFee;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -146,7 +148,7 @@ public class InvoiceService {
         }
         invoice.setDescription("Hóa đơn " + apartmentNumber + " " + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss")));
         invoice.setPaymentReferenceCode(sepayQrService.generateInvoiceReferenceCode(invoice));
-        invoice.setQrCodeUrl(sepayQrService.generateQrCodeUrl(invoice, false));
+        invoice.setQrCodeUrl(sepayQrService.generateQrCodeUrl(invoice, false, totalDue(invoice)));
         invoice = invoiceRepository.save(invoice);
         sendInvoiceNotification(invoice, new ArrayList<>(apartment.getResidentIds()));
         
@@ -156,7 +158,7 @@ public class InvoiceService {
     public void regenerateAllQrCode() {
         List<Invoice> invoices = invoiceRepository.findAll();
         for (Invoice invoice : invoices) {
-            String qrCodeUrl = sepayQrService.generateQrCodeUrl(invoice, false);
+            String qrCodeUrl = sepayQrService.generateQrCodeUrl(invoice, false, totalDue(invoice));
             invoice.setQrCodeUrl(qrCodeUrl);
             invoiceRepository.save(invoice);
         }
@@ -235,46 +237,79 @@ public class InvoiceService {
             throw new RuntimeException("Hóa đơn đã được thanh toán trước đó");
         }
         
-        List<Long> billIds = invoice.getBillIds();
-        List<Bill> bills = new ArrayList<>();
-        if (billIds != null && !billIds.isEmpty()) {
-            Set<Long> billIdSet = new HashSet<>(billIds);
-            Set<Bill> billSet = billRepository.findByIdIn(billIdSet);
-            bills = new ArrayList<>(billSet);
+        settle(invoice, AppClock.today(), null);
+        System.out.println("Admin " + username + " đã xác nhận thanh toán cho hóa đơn ID: " + invoiceId);
+
+        return convertToDTO(invoice, billsOf(invoice));
+    }
+
+    private List<Bill> billsOf(Invoice invoice) {
+        return invoice.getBillIds().isEmpty() ? new ArrayList<>()
+                : new ArrayList<>(billRepository.findByIdIn(new HashSet<>(invoice.getBillIds())));
+    }
+
+    /** Số phải nộp nếu nộp vào ngày `date`: tổng các khoản thu cộng tiền phạt của từng khoản quá hạn. */
+    private long totalDueOn(Invoice invoice, List<Bill> bills, LocalDate date) {
+        double lateFee = bills.stream().filter(b -> !b.isPaid())
+                .mapToDouble(b -> b.totalDueOn(date) - (b.getAmount() == null ? 0 : b.getAmount())).sum();
+        return (invoice.getTotalAmount() == null ? 0 : invoice.getTotalAmount()) + Math.round(lateFee);
+    }
+
+    /** Tổng phải nộp (hoặc đã nộp) của hóa đơn, gồm cả tiền phạt quá hạn. */
+    public long totalDue(Invoice invoice) {
+        return totalDue(invoice, invoice.isPaid() ? List.of() : billsOf(invoice));
+    }
+
+    private long totalDue(Invoice invoice, List<Bill> bills) {
+        if (invoice.isPaid()) {
+            return (invoice.getTotalAmount() == null ? 0 : invoice.getTotalAmount())
+                    + (invoice.getLateFee() == null ? 0 : invoice.getLateFee());
         }
-        
+        return totalDueOn(invoice, bills, AppClock.today());
+    }
+
+    /**
+     * Ghi nhận hóa đơn đã nộp vào ngày `paidDate`: chốt tiền phạt, chuyển các khoản thu bên trong sang đã nộp,
+     * cộng tiền vào đợt đóng góp (nếu là hóa đơn đóng góp) và báo cho cư dân. Dùng chung cho mọi cách thanh toán.
+     */
+    private void settle(Invoice invoice, LocalDate paidDate, String transactionId) {
+        List<Bill> bills = billsOf(invoice);
+        invoice.setLateFee(totalDueOn(invoice, bills, paidDate) - invoice.getTotalAmount());
         invoice.setStatus(InvoiceStatus.PAID);
         invoice.setLastCheckTime(LocalDateTime.now());
-        invoice = invoiceRepository.save(invoice);
-        
+        invoiceRepository.save(invoice);
+
         for (Bill bill : bills) {
-            bill.setStatus(BillStatus.PAID);
+            if (bill.isPaid()) continue;
+            bill.settle(paidDate);
             bill.setLastCheckTime(LocalDateTime.now());
         }
         billRepository.saveAll(bills);
 
-        residentContributionRepository.findByInvoiceId(invoiceId).ifPresent(contribution -> {
+        residentContributionRepository.findByInvoiceId(invoice.getId()).ifPresent(contribution -> {
             contribution.setPaymentStatus(PaymentStatus.PAID);
             contribution.setPaidAt(LocalDateTime.now());
+            if (transactionId != null) contribution.setTransactionId(transactionId);
             residentContributionRepository.save(contribution);
+
+            contributionRepository.findById(contribution.getContributionId()).ifPresent(campaign -> {
+                campaign.setCurrentAmount(campaign.getCurrentAmount() + contribution.getAmount());
+                contributionRepository.save(campaign);
+            });
         });
 
-        System.out.println("Admin " + username + " đã xác nhận thanh toán cho hóa đơn ID: " + invoiceId);
-        
         Apartment apartment = apartmentRepository.findByApartmentNumber(invoice.getApartmentNumber());
         if (apartment != null) {
             sendPaymentConfirmation(invoice, new ArrayList<>(apartment.getResidentIds()));
         }
-        
-        return convertToDTO(invoice, bills);
     }
     
-    @Transactional
     /** Hóa đơn tổng hợp nhận sai số tiền: báo cho cư dân của căn hộ và Ban quản lý. */
+    @Transactional
     public void notifyPaymentMismatch(String referenceCode, Double amount, String transactionId) {
         invoiceRepository.findByPaymentReferenceCode(referenceCode).ifPresent(invoice -> {
             if (invoice.isPaid()) return;
-            long due = invoice.getTotalAmount() == null ? 0 : invoice.getTotalAmount();
+            long due = totalDue(invoice);
             double received = amount == null ? 0 : amount;
             Apartment apartment = apartmentRepository.findByApartmentNumber(invoice.getApartmentNumber());
             String message = String.format(com.example.demo.util.VnFormat.VN,
@@ -289,57 +324,22 @@ public class InvoiceService {
         });
     }
 
+    @Transactional
     public boolean processPaymentWebhook(String referenceCode, Double amount, String transactionId) {
-        Optional<Invoice> optInvoice = invoiceRepository.findByPaymentReferenceCode(referenceCode);
-        
-        if (optInvoice.isPresent()) {
-            Invoice invoice = optInvoice.get();
-            
-            if (invoice.isPaid()) {
-                return true;
-            }
-            
-            if (Math.abs(invoice.getTotalAmount() - amount) < 0.01) {
-                invoice.setStatus(InvoiceStatus.PAID);
-                invoice.setLastCheckTime(LocalDateTime.now());
-                invoiceRepository.save(invoice);
-                
-                List<Long> billIds = invoice.getBillIds();
-                List<Bill> bills = new ArrayList<>();
-                if (billIds != null && !billIds.isEmpty()) {
-                    Set<Long> billIdSet = new HashSet<>(billIds);
-                    Set<Bill> billSet = billRepository.findByIdIn(billIdSet);
-                    bills = new ArrayList<>(billSet);
-                }
-                
-                for (Bill bill : bills) {
-                    bill.setStatus(BillStatus.PAID);
-                    bill.setLastCheckTime(LocalDateTime.now());
-                }
-                billRepository.saveAll(bills);
-
-                residentContributionRepository.findByInvoiceId(invoice.getId()).ifPresent(contribution -> {
-                    contribution.setPaymentStatus(PaymentStatus.PAID);
-                    contribution.setPaidAt(LocalDateTime.now());
-                    contribution.setTransactionId(transactionId);
-                    residentContributionRepository.save(contribution);
-
-                    contributionRepository.findById(contribution.getContributionId()).ifPresent(contribution1 -> {
-                        contribution1.setCurrentAmount(contribution1.getCurrentAmount() + contribution.getAmount());
-                        contributionRepository.save(contribution1);
-                    });
-                });
-
-                Apartment apartment = apartmentRepository.findByApartmentNumber(invoice.getApartmentNumber());
-                if (apartment != null) {
-                    sendPaymentConfirmation(invoice, new ArrayList<>(apartment.getResidentIds()));
-                }
-                
-                return true;
-            }
+        Invoice invoice = invoiceRepository.findByPaymentReferenceCode(referenceCode).orElse(null);
+        if (invoice == null) {
+            return false;
         }
-        
-        return false;
+        if (invoice.isPaid()) {
+            return true;
+        }
+        List<Bill> bills = billsOf(invoice);
+        LocalDate paidDate = SepayPaymentService.paidDate(amount, date -> totalDueOn(invoice, bills, date));
+        if (paidDate == null) {
+            return false;
+        }
+        settle(invoice, paidDate, transactionId);
+        return true;
     }
     
     private void sendInvoiceNotification(Invoice invoice, List<Long> residentIds) {
@@ -348,7 +348,7 @@ public class InvoiceService {
         String notificationMessage = String.format(com.example.demo.util.VnFormat.VN, 
                 "Hóa đơn tổng hợp mới cho căn hộ %s. Số tiền: %,d VNĐ. Vui lòng thanh toán.",
                 invoice.getApartmentNumber(),
-                invoice.getTotalAmount()
+                totalDue(invoice)
         );
         
         for (Resident resident : residents) {
@@ -362,10 +362,11 @@ public class InvoiceService {
         List<Resident> residents = residentRepository.findAllById(residentIds);
         
         String notificationMessage = String.format(com.example.demo.util.VnFormat.VN, 
-                "Thanh toán thành công! Hóa đơn tổng hợp %s cho căn hộ %s đã được thanh toán. Số tiền: %,.0f VNĐ.",
+                "Thanh toán thành công! Hóa đơn tổng hợp %s cho căn hộ %s đã được thanh toán. Số tiền: %,d VNĐ%s.",
                 invoice.getInvoiceNumber(),
                 invoice.getApartmentNumber(),
-                invoice.getTotalAmount()
+                totalDue(invoice),
+                LateFee.paidNote(invoice.getLateFee() == null ? 0 : invoice.getLateFee())
         );
 
         List<User> admins = userRepository.findByRole("ADMIN");
@@ -398,6 +399,9 @@ public class InvoiceService {
         dto.setStatus(invoice.getStatus());
         dto.setDueDate(invoice.getDueDate());
         dto.setBills(bills != null ? bills : new ArrayList<>());
+        dto.setTotalDue(totalDue(invoice, dto.getBills()));
+        dto.setLateFee(dto.getTotalDue() - (invoice.getTotalAmount() == null ? 0 : invoice.getTotalAmount()));
+        dto.setPaidLate(invoice.isPaidLate());
         return dto;
     }
     
@@ -625,17 +629,13 @@ public class InvoiceService {
             
             List<Long> residentIds = new ArrayList<>(apartment.getResidentIds());
             if (!residentIds.isEmpty()) {
-                String reminderMessage = String.format(com.example.demo.util.VnFormat.VN, 
-                        "NHẮC NHỞ THANH TOÁN: Hóa đơn tổng hợp %s cho căn hộ %s sắp đến hạn. " +
-                        "Số tiền: %,.0f VNĐ. Hạn thanh toán: %s. Vui lòng thanh toán đúng hạn!",
-                        invoice.getInvoiceNumber(),
-                        invoice.getApartmentNumber(),
-                        invoice.getTotalAmount(),
-                        invoice.getDueDate().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
-                );
-                
-                sendInvoiceNotification(invoice, residentIds);
-                
+                double amount = invoice.getTotalAmount() == null ? 0 : invoice.getTotalAmount();
+                double lateFee = totalDue(invoice) - amount;
+                // Hóa đơn đóng góp tự nguyện (không có khoản thu) thì không báo quá hạn
+                LocalDate asOf = invoice.getBillIds().isEmpty() ? invoice.getDueDate() : AppClock.today();
+                String reminderMessage = LateFee.reminder("Hóa đơn tổng hợp " + invoice.getInvoiceNumber(),
+                        invoice.getApartmentNumber(), invoice.getDueDate(), asOf, amount, lateFee);
+
                 for (Long residentId : residentIds) {
                     notificationService.createNotification(
                             residentId,
@@ -650,18 +650,11 @@ public class InvoiceService {
         }
     }
 
+    /** Ban quản lý đánh dấu đã thanh toán ở màn Hóa đơn. */
+    @Transactional
     public void setPaid(Invoice invoice) {
-        invoice.setStatus(InvoiceStatus.PAID);
-        invoiceRepository.save(invoice);
-        residentContributionRepository.findByInvoiceId(invoice.getId()).ifPresent(contribution -> {
-            contribution.setPaymentStatus(PaymentStatus.PAID);
-            contribution.setPaidAt(LocalDateTime.now());
-            residentContributionRepository.save(contribution);
-
-            contributionRepository.findById(contribution.getId()).ifPresent(contribution1 -> {
-                contribution1.setCurrentAmount(contribution1.getCurrentAmount() + contribution.getAmount());
-                contributionRepository.save(contribution1);
-            });
-        });
+        if (!invoice.isPaid()) {
+            settle(invoice, AppClock.today(), null);
+        }
     }
-} 
+}

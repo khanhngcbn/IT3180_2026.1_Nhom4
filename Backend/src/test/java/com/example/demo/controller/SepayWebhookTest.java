@@ -32,6 +32,9 @@ class SepayWebhookTest {
     @Autowired
     private BillRepository billRepository;
 
+    @Autowired
+    private com.example.demo.service.SepayQrService sepayQrService;
+
     private Bill unpaidBill(String code, double amount) {
         Bill bill = new Bill();
         bill.setApartmentNumber("KHONG-TON-TAI");
@@ -96,6 +99,45 @@ class SepayWebhookTest {
         Bill after = billRepository.findById(bill.getId()).orElseThrow();
         assertThat(after.getStatus()).isEqualTo(BillStatus.UNPAID);
         assertThat(after.getPaymentError()).contains("không khớp");
+    }
+
+    private org.springframework.test.web.servlet.ResultActions transfer(String id, double amount, String code) throws Exception {
+        return mockMvc.perform(post("/api/webhook/sepay").header("Authorization", AUTH)
+                .contentType(MediaType.APPLICATION_JSON).content(payload(id, amount, code)));
+    }
+
+    /** 1.200.000 × 10% ÷ 365 × 30 ngày = 9.863 đồng. */
+    @Test
+    void overdueBillNeedsTheLateFeeAndBecomesPaidLate() throws Exception {
+        Bill bill = unpaidBill("RF90320261223101500", 1200000);
+        bill.setDueDate(LocalDate.now().minusDays(30));
+        billRepository.save(bill);
+        assertThat(bill.getLateFee()).isEqualTo(9863);
+        assertThat(sepayQrService.generateQrCodeUrl(bill, false)).contains("amount=1209863&");
+
+        transfer("TX-5", 1200000, "RF90320261223101500")
+                .andExpect(jsonPath("$.message").value("Amount does not match"));
+        transfer("TX-6", 1209863, "RF90320261223101500")
+                .andExpect(jsonPath("$.message").value("Bill payment processed"));
+
+        Bill paid = billRepository.findById(bill.getId()).orElseThrow();
+        assertThat(paid.isPaidLate()).isTrue();
+        assertThat(paid.getOverdueDays()).isEqualTo(30);
+        assertThat(paid.getTotalDue()).isEqualTo(1209863);
+    }
+
+    /** Quét mã trước nửa đêm, tiền về sang hôm sau: vẫn nhận số tiền phạt của hôm trước. */
+    @Test
+    void acceptsTheAmountShownTheDayBefore() throws Exception {
+        Bill bill = unpaidBill("RF90420261223101500", 1200000);
+        bill.setDueDate(LocalDate.now().minusDays(1));
+        billRepository.save(bill);
+
+        transfer("TX-7", 1200000, "RF90420261223101500")
+                .andExpect(jsonPath("$.message").value("Bill payment processed"));
+        Bill paid = billRepository.findById(bill.getId()).orElseThrow();
+        assertThat(paid.isPaidLate()).isFalse();
+        assertThat(paid.getLateFee()).isZero();
     }
 
     @Test

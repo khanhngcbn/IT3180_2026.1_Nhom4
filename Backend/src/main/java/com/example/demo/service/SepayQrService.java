@@ -36,7 +36,7 @@ public class SepayQrService {
     public String generateQrCodeUrl(Bill bill, boolean forced) {
         String accountNumber = sepayConfig.getAccountNumber();
         String bankName = sepayConfig.getAccountBank();
-        Double amount = bill.getAmount();
+        double amount = bill.getTotalDue(); // gồm tiền phạt nếu quá hạn
         
         if (forced || bill.getPaymentReferenceCode() == null || bill.getPaymentReferenceCode().isEmpty()) {
             bill.setPaymentReferenceCode(generateReferenceCode(bill));
@@ -69,9 +69,13 @@ public class SepayQrService {
     }
 
     public String generateQrCodeUrl(Invoice invoice, boolean forced) {
+        return generateQrCodeUrl(invoice, forced, invoice.getTotalAmount());
+    }
+
+    /** Mã QR hóa đơn tổng hợp với số phải nộp `amount` (gồm tiền phạt nếu quá hạn). */
+    public String generateQrCodeUrl(Invoice invoice, boolean forced, Long amount) {
         String accountNumber = sepayConfig.getAccountNumber();
         String bankName = sepayConfig.getAccountBank();
-        Long amount = invoice.getTotalAmount();
         
         if (forced || invoice.getPaymentReferenceCode() == null || invoice.getPaymentReferenceCode().isEmpty()) {
             invoice.setPaymentReferenceCode(generateInvoiceReferenceCode(invoice));

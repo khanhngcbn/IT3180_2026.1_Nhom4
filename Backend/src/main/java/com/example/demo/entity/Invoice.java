@@ -55,6 +55,10 @@ public class Invoice {
     @Enumerated(EnumType.STRING)
     private InvoiceStatus status = InvoiceStatus.UNPAID;
     
+    /** Tiền phạt quá hạn đã chốt khi nộp; để trống khi chưa nộp. */
+    @Column(name = "late_fee")
+    private Long lateFee;
+
     @ElementCollection
     @CollectionTable(name = "invoice_bill_mapping",
                     joinColumns = @JoinColumn(name = "invoice_id"))
@@ -65,6 +69,11 @@ public class Invoice {
         return status == InvoiceStatus.PAID;
     }
     
+    /** Đã nộp nhưng có khoản thu quá hạn: hiển thị "Thanh toán quá hạn". */
+    public boolean isPaidLate() {
+        return isPaid() && lateFee != null && lateFee > 0;
+    }
+
     public List<Long> getBillIds() {
         if (billIds == null) {
             billIds = new ArrayList<>();

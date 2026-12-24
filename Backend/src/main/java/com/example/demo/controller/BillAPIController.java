@@ -3,6 +3,7 @@ package com.example.demo.controller;
 import com.example.demo.entity.Bill;
 import com.example.demo.enums.BillStatus;
 import com.example.demo.enums.BillType;
+import com.example.demo.util.AppClock;
 import com.example.demo.repository.BillRepository;
 import com.example.demo.security.CurrentUserAccess;
 import com.example.demo.service.BillService;
@@ -182,9 +183,9 @@ public class BillAPIController {
         }
 
         boolean wasPaid = bill.getStatus() == BillStatus.PAID;
-        bill.setStatus(BillStatus.PAID);
-        billService.save(bill);
         if (!wasPaid) {
+            bill.settle(AppClock.today());
+            billService.save(bill);
             billService.sendPaymentConfirmation(bill); // US18
         }
 
@@ -231,7 +232,11 @@ public class BillAPIController {
                 .filter(b -> billStatus == BillStatus.PAID && b.getStatus() != BillStatus.PAID)
                 .collect(Collectors.toList());
         for (Bill bill : bills) {
-            bill.setStatus(billStatus);
+            if (billStatus == BillStatus.UNPAID) {
+                bill.reopen();
+            } else if (!bill.isPaid()) {
+                bill.settle(AppClock.today());
+            }
         }
         billService.saveAll(bills);
         newlyPaid.forEach(billService::sendPaymentConfirmation);
@@ -256,6 +261,10 @@ public class BillAPIController {
         dto.put("apartmentNumber", bill.getApartmentNumber());
         dto.put("billType", bill.getBillType());
         dto.put("amount", bill.getAmount());
+        dto.put("lateFee", bill.getLateFee());
+        dto.put("totalDue", bill.getTotalDue());
+        dto.put("overdueDays", bill.getOverdueDays());
+        dto.put("paidLate", bill.isPaidLate());
         dto.put("dueDate", bill.getDueDate());
         dto.put("description", bill.getDescription() != null ? bill.getDescription() : "");
         dto.put("status", bill.getStatus().name());

@@ -101,3 +101,13 @@ test('khoản thu tạo một lần cho tất cả căn hộ', () => {
   expect(notificationText('Khoản thu mới: Phí sửa thang máy căn hộ A0012. Số tiền: 50.000 VNĐ. Hạn thanh toán: 02/01/2027', 'en'))
     .toBe('New charge: Phí sửa thang máy, apartment A0012. Amount: 50.000 VND. Due date: 02/01/2027');
 });
+
+test('nhắc quá hạn và thanh toán kèm tiền phạt', () => {
+  const overdue = 'QUÁ HẠN THANH TOÁN: Khoản thu phí dịch vụ cho căn hộ A0012 đã quá hạn 30 ngày (hạn 24/11/2026). Số tiền: 1.200.000 VNĐ, tiền phạt: 9.863 VNĐ, tổng phải nộp: 1.209.863 VNĐ. Vui lòng thanh toán sớm!';
+  expect(notificationText(overdue, 'vi')).toBe(overdue);
+  expect(notificationText(overdue, 'en')).toBe(
+    'OVERDUE: service fee charge for apartment A0012 is 30 day(s) overdue (due 24/11/2026). Amount: 1.200.000 VND, late fee: 9.863 VND, total due: 1.209.863 VND. Please pay soon!');
+  const paid = 'Thanh toán thành công! Khoản thu phí dịch vụ cho căn hộ A0012 đã được thanh toán. Số tiền: 1.209.863 VNĐ (gồm 9.863 VNĐ tiền phạt quá hạn).';
+  expect(notificationText(paid, 'vi')).toBe(paid);
+  expect(notificationText(paid, 'en')).toContain('Amount: 1.209.863 VND (including a late fee of 9.863 VND).');
+});

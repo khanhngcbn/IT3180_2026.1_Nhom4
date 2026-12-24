@@ -183,6 +183,13 @@ public class WordDocumentService {
             row.getCell(4).setText(bill.getDueDate().format(DATE_FORMATTER));
         }
         
+        double lateFee = bills.stream().mapToDouble(Bill::getLateFee).sum();
+        if (lateFee > 0) {
+            XWPFTableRow feeRow = table.createRow();
+            feeRow.getCell(2).setText("Tiền phạt quá hạn");
+            feeRow.getCell(3).setText(CURRENCY_FORMAT.format(lateFee));
+        }
+
         XWPFTableRow totalRow = table.createRow();
         totalRow.getCell(0).setText("");
         totalRow.getCell(1).setText("");
@@ -191,7 +198,7 @@ public class WordDocumentService {
         XWPFParagraph totalPara = totalRow.getCell(2).getParagraphArray(0);
         totalPara.getRuns().get(0).setBold(true);
         
-        totalRow.getCell(3).setText(CURRENCY_FORMAT.format(invoice.getTotalAmount()));
+        totalRow.getCell(3).setText(CURRENCY_FORMAT.format(invoice.getTotalAmount() + lateFee));
         totalRow.getCell(4).setText("");
         
         XWPFParagraph amountPara = totalRow.getCell(3).getParagraphArray(0);

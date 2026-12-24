@@ -178,7 +178,7 @@ const HomePage = () => {
                     )}
                   </Box>
                   <Badge colorScheme={bill.day < todayKey ? 'red' : 'purple'} fontSize="sm" px={2} py={1} borderRadius="md" ml={3} flexShrink={0} textTransform="none">
-                    {formatMoney(bill.amount)} {tr('đ', 'VND')}
+                    {formatMoney(bill.totalDue ?? bill.amount)} {tr('đ', 'VND')}
                   </Badge>
                 </Flex>
               ))

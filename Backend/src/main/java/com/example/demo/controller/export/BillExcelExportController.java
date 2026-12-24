@@ -37,12 +37,12 @@ public class BillExcelExportController {
         Workbook workbook = ExcelExportUtil.createWorkbook();
         Sheet sheet = ExcelExportUtil.createSheet(workbook, "Danh sách khoản thu");
 
-        ExcelExportUtil.createReportTitleRow(sheet, "DANH SÁCH HÓA ĐƠN", 9);
-        ExcelExportUtil.createExportInfoRow(sheet, 9);
+        ExcelExportUtil.createReportTitleRow(sheet, "DANH SÁCH HÓA ĐƠN", 11);
+        ExcelExportUtil.createExportInfoRow(sheet, 11);
 
         List<String> headers = Arrays.asList(
-                "ID", "Số căn hộ", "Loại khoản thu", "Số tiền", "Ngày đến hạn", 
-                "Mô tả", "Trạng thái", "Ngày tạo", "Mã tham chiếu thanh toán"
+                "ID", "Số căn hộ", "Loại khoản thu", "Số tiền", "Tiền phạt quá hạn", "Tổng phải nộp",
+                "Ngày đến hạn", "Mô tả", "Trạng thái", "Ngày tạo", "Mã tham chiếu thanh toán"
         );
 
         ExcelExportUtil.createHeaderRow(sheet, headers, 3);
@@ -57,9 +57,11 @@ public class BillExcelExportController {
             rowData.add(bill.getApartmentNumber());
             rowData.add(formatBillType(bill.getBillType() != null ? bill.getBillType().name() : ""));
             rowData.add(bill.getAmount());
+            rowData.add(bill.getLateFee());
+            rowData.add(bill.getTotalDue());
             rowData.add(bill.getDueDate());
             rowData.add(bill.getDescription());
-            rowData.add(formatBillStatus(bill.getStatus() != null ? bill.getStatus().name() : ""));
+            rowData.add(bill.isPaidLate() ? "Thanh toán quá hạn" : formatBillStatus(bill.getStatus() != null ? bill.getStatus().name() : ""));
             rowData.add(bill.getCreatedAt());
             rowData.add(bill.getPaymentReferenceCode());
 

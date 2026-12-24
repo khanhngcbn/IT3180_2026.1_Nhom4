@@ -47,6 +47,7 @@ import Select from 'components/select/Select';
   import columnsBillIcon from './IconButton';
   import UserListModal from './UserListModal';
   import { useLanguage } from 'contexts/LanguageContext';
+  import { paymentStatus, withStatus } from 'utils/dueDates';
   
   const columnHelper = createColumnHelper();
   const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
@@ -117,18 +118,6 @@ import Select from 'components/select/Select';
     tr,
     language,
   ) => {
-    const translateBillStatus = (val) => {
-      switch (val) {
-        case 'PAID':
-          return tr('Đã thanh toán', 'PAID');
-        case 'UNPAID':
-          return tr('Chưa thanh toán', 'UNPAID');
-        case 'OVERDUE':
-          return tr('Quá hạn', 'OVERDUE');
-        default:
-          return val;
-      }
-    };
     const translateBillType = (val) => {
       switch (val) {
         case 'FIXED_COST':
@@ -213,11 +202,11 @@ import Select from 'components/select/Select';
             }
   
             let displayValue = cellValue;
-            if (accessor === 'status') displayValue = translateBillStatus(cellValue);
+            if (accessor === 'status') displayValue = paymentStatus(row, tr).text;
             if (accessor === 'billType') displayValue = translateBillType(cellValue);
             if (accessor === 'dueDate') displayValue = formatDate(cellValue);
             if (accessor === 'createdAt') displayValue = formatDateTime(cellValue);
-            if (accessor === 'amount') displayValue = formatMoney(cellValue);
+            if (accessor === 'amount' || accessor === 'lateFee') displayValue = formatMoney(cellValue);
 
             return (
               <Text color={textColor} fontSize="sm" fontWeight="700">
@@ -571,12 +560,12 @@ import Select from 'components/select/Select';
   
           setData((prevData) =>
             prevData.map((item) =>
-              selectedRows.includes(item.id) ? { ...item, status: selectedStatus } : item,
+              selectedRows.includes(item.id) ? withStatus(item, selectedStatus) : item,
             ),
           );
           setOriginalData((prevData) =>
             prevData.map((item) =>
-              selectedRows.includes(item.id) ? { ...item, status: selectedStatus } : item,
+              selectedRows.includes(item.id) ? withStatus(item, selectedStatus) : item,
             ),
           );
           setSelectedRows([]);

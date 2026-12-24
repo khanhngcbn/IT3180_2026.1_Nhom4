@@ -1,4 +1,5 @@
-import { formatDate } from 'utils/vnFormat';
+import { formatDate, formatMoney } from 'utils/vnFormat';
+import { paymentStatus } from 'utils/dueDates';
 import {
     Modal,
     ModalOverlay,
@@ -57,19 +58,6 @@ import {
     const startIndex = (currentPage - 1) * itemsPerPage;
     const displayedUsers = sortedUsers.slice(startIndex, startIndex + itemsPerPage);
   
-    const translateStatus = (status) => {
-      switch (status) {
-        case "PAID":
-          return tr("Đã thanh toán", "Paid");
-        case "UNPAID":
-          return tr("Chưa thanh toán", "Unpaid");
-        case "OVERDUE":
-          return tr("Quá hạn", "Overdue");
-        default:
-          return status || "N/A";
-      }
-    };
-
     return (
       <Modal isOpen={isOpen} onClose={onClose} size="6xl">
         <ModalOverlay />
@@ -101,10 +89,10 @@ import {
                 {displayedUsers.map((user) => (
                   <Tr key={user.id}>
                     <Td color={textColor} fontSize="sm" fontWeight="700">{user.billType}</Td>
-                    <Td color={textColor} fontSize="sm" fontWeight="700">{user.amount}</Td>
+                    <Td color={textColor} fontSize="sm" fontWeight="700">{formatMoney(user.totalDue ?? user.amount)}</Td>
                     <Td color={textColor} fontSize="sm" fontWeight="700">{formatDate(user.dueDate)}</Td>
                     <Td color={textColor} fontSize="sm" fontWeight="700">{user.description}</Td>
-                    <Td color={textColor} fontSize="sm" fontWeight="700">{translateStatus(user.status)}</Td>
+                    <Td color={textColor} fontSize="sm" fontWeight="700">{paymentStatus(user, tr).text}</Td>
                   </Tr>
                 ))}
               </Tbody>

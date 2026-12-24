@@ -43,6 +43,7 @@ import { billTypeLabel } from 'utils/billType';
   import PaymentModal from './PaymentModal';
   import { useSearchParams } from 'react-router-dom';
   import { useLanguage } from 'contexts/LanguageContext';
+  import { paymentStatus, withStatus } from 'utils/dueDates';
   
   const columnHelper = createColumnHelper();
   const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
@@ -180,20 +181,13 @@ import { billTypeLabel } from 'utils/billType';
                   iconColor = 'blue.500';
                   break;
                 case 'PAID':
-                  statusText = tr('Đã thanh toán', 'Paid');
-                  icon = MdCheckCircle;
-                  iconColor = 'green.500';
+                case 'UNPAID': {
+                  const view = paymentStatus(info.row.original, tr);
+                  statusText = view.text;
+                  icon = value === 'PAID' ? MdCheckCircle : MdCancel;
+                  iconColor = `${view.color}.500`;
                   break;
-                case 'OVERDUE':
-                  statusText = tr('Quá hạn', 'Overdue');
-                  icon = MdCancel;
-                  iconColor = 'red.500';
-                  break;
-                case 'UNPAID':
-                  statusText = tr('Chưa thanh toán', 'Unpaid');
-                  icon = MdCancel;
-                  iconColor = 'red.500';
-                  break;
+                }
                 default:
                   console.warn('Unexpected status value:', value);
                   statusText = String(value);
@@ -254,7 +248,7 @@ import { billTypeLabel } from 'utils/billType';
                   {accessor === 'createdAt' ? formatDateTime(value) : formatDate(value)}
                 </Text>
               );
-            } else if (accessor === 'amount') {
+            } else if (accessor === 'amount' || accessor === 'lateFee') {
               return (
                 <Text color={textColor} fontSize="sm" fontWeight="700">
                   {formatMoney(value)}
@@ -450,7 +444,7 @@ import { billTypeLabel } from 'utils/billType';
             onClose={onClose}
             id={selectedBillId}
             onPaid={(paidId) => {
-              const markPaid = (rows) => rows.map((r) => (r.id === paidId ? { ...r, status: 'PAID' } : r));
+              const markPaid = (rows) => rows.map((r) => (r.id === paidId ? withStatus(r, 'PAID') : r));
               setData(markPaid);
               setOriginalData(markPaid);
             }}

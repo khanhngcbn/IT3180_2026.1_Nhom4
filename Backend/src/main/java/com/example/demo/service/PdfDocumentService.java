@@ -183,6 +183,7 @@ public class PdfDocumentService {
         }
         
         double totalAmount = 0;
+        double lateFee = 0;
         for (int i = 0; i < bills.size(); i++) {
             Bill bill = bills.get(i);
             
@@ -202,10 +203,20 @@ public class PdfDocumentService {
             table.addCell(new Phrase(bill.getDueDate().format(DATE_FORMATTER), cellFont));
             
             totalAmount += bill.getAmount();
+            lateFee += bill.getLateFee();
         }
         
         PdfPCell emptyCell = new PdfPCell(new Phrase(""));
         emptyCell.setBorder(Rectangle.NO_BORDER);
+        if (lateFee > 0) {
+            table.addCell(emptyCell);
+            table.addCell(emptyCell);
+            table.addCell(new Phrase("Tiền phạt quá hạn", cellFont));
+            PdfPCell feeCell = new PdfPCell(new Phrase(CURRENCY_FORMAT.format(lateFee), cellFont));
+            feeCell.setHorizontalAlignment(Element.ALIGN_RIGHT);
+            table.addCell(feeCell);
+            table.addCell(emptyCell);
+        }
         table.addCell(emptyCell);
         table.addCell(emptyCell);
         
@@ -213,7 +224,7 @@ public class PdfDocumentService {
         totalLabel.setHorizontalAlignment(Element.ALIGN_RIGHT);
         table.addCell(totalLabel);
         
-        PdfPCell totalValue = new PdfPCell(new Phrase(CURRENCY_FORMAT.format(totalAmount), boldFont));
+        PdfPCell totalValue = new PdfPCell(new Phrase(CURRENCY_FORMAT.format(totalAmount + lateFee), boldFont));
         totalValue.setHorizontalAlignment(Element.ALIGN_RIGHT);
         table.addCell(totalValue);
         

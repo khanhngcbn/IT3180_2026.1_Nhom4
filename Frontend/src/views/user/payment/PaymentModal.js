@@ -154,6 +154,20 @@ const PaymentModal = ({ isOpen, onClose, id, onPaid }) => {
                         <Text fontSize="sm" color={textColor}>
                           {tr('Số tiền:', 'Amount:')} {formatMoney(billData.amount)} ₫
                         </Text>
+                        {billData.lateFee > 0 && (
+                          <>
+                            <Text fontSize="sm" color="red.500">
+                              {tr(
+                                `Tiền phạt quá hạn ${billData.overdueDays} ngày (10%/năm):`,
+                                `Late fee for ${billData.overdueDays} day(s) (10% per year):`,
+                              )}{' '}
+                              {formatMoney(billData.lateFee)} ₫
+                            </Text>
+                            <Text fontSize="sm" fontWeight="700" color={textColor}>
+                              {tr('Tổng phải nộp:', 'Total due:')} {formatMoney(billData.totalDue)} ₫
+                            </Text>
+                          </>
+                        )}
                         <Text fontSize="sm" color={textColor}>
                           {tr('Hạn thanh toán:', 'Due Date:')} {formatDate(billData.dueDate)}
                         </Text>
@@ -243,7 +257,7 @@ const PaymentModal = ({ isOpen, onClose, id, onPaid }) => {
                       )}
                       <Flex align="center">
                         <Text fontSize="sm" color={textColor}>
-                          {tr('Số tiền:', 'Amount:')} {formatMoney(billData?.amount)} ₫
+                          {tr('Số tiền:', 'Amount:')} {formatMoney(billData?.totalDue)} ₫
                         </Text>
                         <IconButton
                           aria-label={tr('Sao chép số tiền', 'Copy amount')}
@@ -252,7 +266,7 @@ const PaymentModal = ({ isOpen, onClose, id, onPaid }) => {
                           ml="8px"
                           onClick={() =>
                             copyToClipboard(
-                              billData?.amount.toString() || '50',
+                              billData?.totalDue?.toString() || '50',
                             )
                           }
                         />

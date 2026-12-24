@@ -10,6 +10,7 @@
 - Thiết lập đơn giá: phí căn hộ, phí dịch vụ và phí quản lý theo m², điện theo kWh, nước theo m³, gửi xe theo tháng và theo giờ.
 - Tạo, sửa, xóa và tìm khoản thu theo căn hộ; tạo phí dịch vụ, phí quản lý (theo diện tích) hoặc phí khác một lần cho tất cả căn hộ; tạo khoản thu điện, nước hàng loạt từ lượng tiêu thụ; xác nhận thanh toán tiền mặt. Cư dân chỉ xem được khoản thu của căn hộ mình.
 - Trang chủ của cư dân có lịch đánh dấu các hạn đóng tiền của căn hộ mình.
+- Khoản thu nộp sau hạn bị tính tiền phạt theo ngày: số tiền × 10% ÷ 365 × số ngày quá hạn (lãi chậm trả khi không có thỏa thuận khác, Điều 357 và 468 Bộ luật Dân sự 2015), cộng sẵn vào mã QR; sau khi nộp hiển thị **Thanh toán quá hạn**. Khoản đóng góp tự nguyện không bị phạt.
 - Quản lý loại và đợt đóng góp (mục tiêu số tiền, thời gian), đóng, hủy, mở lại đợt, tạo khoản đóng góp cho toàn bộ căn hộ và xuất Excel; cư dân xem và đăng ký đóng góp.
 - Gộp khoản chưa thanh toán thành hóa đơn tổng hợp, tải Word/PDF; thanh toán bằng mã QR SePay và đối soát tự động qua webhook.
 - Cư dân thuê chỗ đỗ xe (chọn chỗ, biển số, ngày bắt đầu, số tháng; ngày kết thúc tự tính); hệ thống tự tạo khoản phí gửi xe theo đơn giá tháng và gửi thông báo kèm liên kết thanh toán.

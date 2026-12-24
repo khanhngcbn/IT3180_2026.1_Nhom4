@@ -1,6 +1,8 @@
 package com.example.demo.controller;
 
+import com.example.demo.config.OverdueBillSampleInitializer;
 import com.example.demo.entity.Bill;
+import com.example.demo.entity.Invoice;
 import com.example.demo.entity.ParkingLot;
 import com.example.demo.entity.ParkingRental;
 import com.example.demo.enums.BillStatus;
@@ -9,6 +11,7 @@ import com.example.demo.enums.ParkingLotStatus;
 import com.example.demo.repository.BillRepository;
 import com.example.demo.repository.ParkingLotRepository;
 import com.example.demo.repository.ParkingRentalRepository;
+import com.example.demo.service.InvoiceService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -17,6 +20,8 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -32,6 +37,8 @@ class ParkingAndPaymentNoticeTest {
     @Autowired private ParkingLotRepository parkingLotRepository;
     @Autowired private ParkingRentalRepository parkingRentalRepository;
     @Autowired private BillRepository billRepository;
+    @Autowired private InvoiceService invoiceService;
+    @Autowired private OverdueBillSampleInitializer overdueBillSample;
 
     private String login(String name, String password) throws Exception {
         return "Bearer " + mockMvc.perform(post("/api/auth/login")
@@ -104,5 +111,34 @@ class ParkingAndPaymentNoticeTest {
                         .header("Authorization", login("cudan01", "Cudan@123")))
                 .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
         assertThat(body).contains("Thanh toán thành công!").contains("123.000");
+    }
+
+    private String residentNotices() throws Exception {
+        return mockMvc.perform(get("/api/notifications/check").header("Authorization", login("cudan01", "Cudan@123")))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+    }
+
+    /** Dữ liệu mẫu: 2 khoản quá hạn chưa nộp, 1 khoản nộp muộn; gộp 2 khoản vào hóa đơn rồi chuyển khoản. */
+    @Test
+    void overdueSamplesCanBePaidThroughOneInvoiceWithTheLateFee() throws Exception {
+        List<Bill> samples = overdueBillSample.seed();
+        assertThat(samples).extracting(Bill::getStatus)
+                .containsExactly(BillStatus.UNPAID, BillStatus.UNPAID, BillStatus.PAID);
+        assertThat(samples).extracting(Bill::getLateFee).containsExactly(9863.0, 2795.0, 4110.0);
+        assertThat(samples.get(2).isPaidLate()).isTrue();
+        assertThat(overdueBillSample.seed()).isEmpty(); // khởi động lại không tạo thêm
+        assertThat(residentNotices()).contains("QUÁ HẠN THANH TOÁN").contains("đã quá hạn 30 ngày").contains("1.209.863");
+
+        Invoice invoice = invoiceService.createInvoice("A0012", new ArrayList<>(List.of(samples.get(0).getId(), samples.get(1).getId())));
+        assertThat(invoice.getQrCodeUrl()).contains("amount=2062658&");
+        invoiceService.sendInvoicePaymentReminders();
+        assertThat(residentNotices()).contains("QUÁ HẠN THANH TOÁN: Hóa đơn tổng hợp " + invoice.getInvoiceNumber());
+
+        assertThat(invoiceService.processPaymentWebhook(invoice.getPaymentReferenceCode(), 2050000.0, "HD-1")).isFalse();
+        assertThat(invoiceService.processPaymentWebhook(invoice.getPaymentReferenceCode(), 2062658.0, "HD-2")).isTrue();
+        assertThat(invoiceService.findById(invoice.getId()).orElseThrow().isPaidLate()).isTrue();
+        assertThat(billRepository.findById(samples.get(0).getId()).orElseThrow().isPaidLate()).isTrue();
+        assertThat(residentNotices()).contains("Thanh toán thành công! Hóa đơn tổng hợp " + invoice.getInvoiceNumber())
+                .contains("gồm 12.658 VNĐ tiền phạt quá hạn");
     }
 }

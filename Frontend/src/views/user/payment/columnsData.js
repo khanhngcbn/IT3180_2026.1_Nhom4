@@ -130,6 +130,11 @@ export const columnsDataDevelopment = [
       accessor: "amount",
     },
     {
+      Header : "LATE FEE",
+      HeaderVi: "PHẠT QUÁ HẠN",
+      accessor: "lateFee",
+    },
+    {
       Header : "DUE DATE",
       HeaderVi: "HẠN THANH TOÁN",
       accessor: "dueDate",

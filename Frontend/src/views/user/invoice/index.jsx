@@ -62,6 +62,7 @@ import {
 } from 'react-icons/md';
 import { FaFileExcel } from 'react-icons/fa';
 import { useLanguage } from 'contexts/LanguageContext';
+import { paymentStatus } from 'utils/dueDates';
 import { formatDateTime } from 'utils/vnFormat';
 import { billTypeLabel } from 'utils/billType';
 import { useSearchParams } from 'react-router-dom';
@@ -860,7 +861,7 @@ const UserInvoice = () => {
                           <Td>{bill.billTypeName || billTypeLabel(bill.billType, tr)}</Td>
                           <Td>{formatDateTime(bill.createdAt)}</Td>
                           <Td>{formatDate(bill.dueDate)}</Td>
-                          <Td isNumeric>{formatCurrency(bill.amount)}</Td>
+                          <Td isNumeric>{formatCurrency(bill.totalDue ?? bill.amount)}</Td>
                           <Td>{bill.description || ''}</Td>
                         </Tr>
                       ))}
@@ -964,10 +965,10 @@ const UserInvoice = () => {
                           <Td>{invoice.invoiceNumber}</Td>
                           <Td>{formatDateTime(invoice.createdAt)}</Td>
                           <Td>{formatDate(invoice.dueDate)}</Td>
-                          <Td isNumeric>{formatCurrency(invoice.totalAmount)}</Td>
+                          <Td isNumeric>{formatCurrency(invoice.totalDue ?? invoice.totalAmount)}</Td>
                           <Td>
-                            <Badge colorScheme={getStatusColor(invoice.status)}>
-                              {getStatusText(invoice.status)}
+                            <Badge colorScheme={invoice.paidLate ? 'orange' : getStatusColor(invoice.status)}>
+                              {invoice.paidLate ? paymentStatus(invoice, tr).text : getStatusText(invoice.status)}
                             </Badge>
                           </Td>
                           <Td>
@@ -1052,7 +1053,7 @@ const UserInvoice = () => {
                   </FormControl>
                   <FormControl>
                     <FormLabel fontWeight='bold'>{tr('Tổng số tiền', 'Total Amount')}</FormLabel>
-                    <Text>{formatCurrency(invoiceDetail.totalAmount)}</Text>
+                    <Text>{formatCurrency(invoiceDetail.totalDue ?? invoiceDetail.totalAmount)}</Text>
                   </FormControl>
                   <FormControl>
                     <FormLabel fontWeight='bold'>{tr('Ngày tạo', 'Created Date')}</FormLabel>
@@ -1064,8 +1065,8 @@ const UserInvoice = () => {
                   </FormControl>
                   <FormControl>
                     <FormLabel fontWeight='bold'>{tr('Trạng thái', 'Status')}</FormLabel>
-                    <Badge colorScheme={getStatusColor(invoiceDetail.status)}>
-                      {getStatusText(invoiceDetail.status)}
+                    <Badge colorScheme={invoiceDetail.paidLate ? 'orange' : getStatusColor(invoiceDetail.status)}>
+                      {invoiceDetail.paidLate ? paymentStatus(invoiceDetail, tr).text : getStatusText(invoiceDetail.status)}
                     </Badge>
                   </FormControl>
                   <FormControl>
@@ -1123,9 +1124,15 @@ const UserInvoice = () => {
                         ))}
                       </Tbody>
                       <Tfoot>
+                        {invoiceDetail.lateFee > 0 && (
+                          <Tr>
+                            <Td colSpan={3} textAlign="right" color="red.500">{tr('Tiền phạt quá hạn:', 'Late fee:')}</Td>
+                            <Td isNumeric color="red.500">{formatCurrency(invoiceDetail.lateFee)}</Td>
+                          </Tr>
+                        )}
                         <Tr>
                           <Td colSpan={3} textAlign="right" fontWeight="bold">{tr('Tổng cộng:', 'Total:')}</Td>
-                          <Td isNumeric fontWeight="bold">{formatCurrency(invoiceDetail.totalAmount)}</Td>
+                          <Td isNumeric fontWeight="bold">{formatCurrency(invoiceDetail.totalDue ?? invoiceDetail.totalAmount)}</Td>
                         </Tr>
                       </Tfoot>
                     </Table>

@@ -26,4 +26,7 @@ public class InvoiceDTO {
     private InvoiceStatus status;
     private LocalDate dueDate;
     private List<Bill> bills;
+    private Long lateFee;
+    private Long totalDue;
+    private boolean paidLate;
 } 

@@ -97,13 +97,18 @@ const RULES = [
       : `NHẮC NHỞ THANH TOÁN: ${billName(m[1] || m[3])} cho căn hộ ${m[4]} sắp đến hạn. Số tiền: ${m[5]} VNĐ. Hạn thanh toán: ${m[6]}. Vui lòng thanh toán đúng hạn!`,
     en: (m) => `PAYMENT REMINDER: ${m[2] ? `invoice ${m[2]}` : billNameEn(m[1] || m[3])} for apartment ${m[4]} is almost due. Amount: ${m[5]} VND. Due date: ${m[6]}. Please pay on time!`,
   },
+  // Quá hạn, kèm tiền phạt tính đến ngày nhắc
+  {
+    re: /^QUÁ HẠN THANH TOÁN: (?:Khoản thu(?: (.+?))?|Hóa đơn tổng hợp (\S+)) cho căn hộ (\S+) đã quá hạn (\d+) ngày \(hạn (.+?)\)\. Số tiền: (.+?) VNĐ, tiền phạt: (.+?) VNĐ, tổng phải nộp: (.+?) VNĐ\. Vui lòng thanh toán sớm!$/,
+    en: (m) => `OVERDUE: ${m[2] ? `invoice ${m[2]}` : billNameEn(m[1])} for apartment ${m[3]} is ${m[4]} day(s) overdue (due ${m[5]}). Amount: ${m[6]} VND, late fee: ${m[7]} VND, total due: ${m[8]} VND. Please pay soon!`,
+  },
   // Thanh toán thành công
   {
-    re: /^Thanh toán thành công! (?:Khoản thu(?: \(?(.+?)\)?)?|Hóa đơn tổng hợp (\S+)|Hóa đơn ([A-Z_]+)) cho căn hộ (\S+) đã được thanh toán\. Số tiền: (.+?) VNĐ\.$/,
+    re: /^Thanh toán thành công! (?:Khoản thu(?: \(?(.+?)\)?)?|Hóa đơn tổng hợp (\S+)|Hóa đơn ([A-Z_]+)) cho căn hộ (\S+) đã được thanh toán\. Số tiền: (.+?) VNĐ(?: \(gồm (.+?) VNĐ tiền phạt quá hạn\))?\.$/,
     vi: (m) => m[2]
-      ? `Thanh toán thành công! Hóa đơn tổng hợp ${m[2]} cho căn hộ ${m[4]} đã được thanh toán. Số tiền: ${m[5]} VNĐ.`
-      : `Thanh toán thành công! ${billName(m[1] || m[3])} cho căn hộ ${m[4]} đã được thanh toán. Số tiền: ${m[5]} VNĐ.`,
-    en: (m) => `Payment successful! ${m[2] ? `Invoice ${m[2]}` : `The ${billNameEn(m[1] || m[3])}`} for apartment ${m[4]} has been paid. Amount: ${m[5]} VND.`,
+      ? `Thanh toán thành công! Hóa đơn tổng hợp ${m[2]} cho căn hộ ${m[4]} đã được thanh toán. Số tiền: ${m[5]} VNĐ${m[6] ? ` (gồm ${m[6]} VNĐ tiền phạt quá hạn)` : ''}.`
+      : `Thanh toán thành công! ${billName(m[1] || m[3])} cho căn hộ ${m[4]} đã được thanh toán. Số tiền: ${m[5]} VNĐ${m[6] ? ` (gồm ${m[6]} VNĐ tiền phạt quá hạn)` : ''}.`,
+    en: (m) => `Payment successful! ${m[2] ? `Invoice ${m[2]}` : `The ${billNameEn(m[1] || m[3])}`} for apartment ${m[4]} has been paid. Amount: ${m[5]} VND${m[6] ? ` (including a late fee of ${m[6]} VND)` : ''}.`,
   },
   // Chuyển khoản thiếu hoặc thừa
   {

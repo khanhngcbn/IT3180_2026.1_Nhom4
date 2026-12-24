@@ -18,6 +18,8 @@ import com.example.demo.dto.BillDTO;
 import com.example.demo.enums.BillStatus;
 import com.example.demo.enums.BillType;
 import com.example.demo.repository.ApartmentRepository;
+import com.example.demo.util.AppClock;
+import com.example.demo.util.LateFee;
 import com.example.demo.repository.BillRepository;
 import com.example.demo.repository.ResidentRepository;
 
@@ -390,26 +392,20 @@ public class BillService {
 
         List<Bill> billsWithDueDateApproaching = billRepository.findBillsWithDueDateApproaching(reminderDate, BillStatus.UNPAID);
 
-        for (Bill bill : billsWithDueDateApproaching) {
-            Apartment apartment = apartmentRepository.findByApartmentNumber(bill.getApartmentNumber());
-            if (apartment == null || apartment.getResidentIds() == null || apartment.getResidentIds().isEmpty()) {
-                continue;
-            }
+        billsWithDueDateApproaching.forEach(this::sendReminder);
+    }
 
-            Set<Long> residentIds = apartment.getResidentIds();
-            String reminderMessage = String.format(com.example.demo.util.VnFormat.VN, 
-                    "NHẮC NHỞ THANH TOÁN: %s cho căn hộ %s sắp đến hạn. " +
-                    "Số tiền: %,.0f VNĐ. Hạn thanh toán: %s. Vui lòng thanh toán đúng hạn!",
-                    billName(bill),
-                    bill.getApartmentNumber(),
-                    bill.getAmount(),
-                    bill.getDueDate().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
-            );
-
-            for (Long residentId : residentIds) {
-                notificationService.createNotification(residentId, reminderMessage,
-                        "Bill: " + bill.getDescription(), "/bills/" + bill.getId() + "/payment");
-            }
+    /** Nhắc cư dân của căn hộ: sắp đến hạn, hoặc đã quá hạn kèm tiền phạt tính đến hôm nay. */
+    public void sendReminder(Bill bill) {
+        Apartment apartment = apartmentRepository.findByApartmentNumber(bill.getApartmentNumber());
+        if (apartment == null || apartment.getResidentIds() == null) {
+            return;
+        }
+        String reminderMessage = LateFee.reminder(billName(bill), bill.getApartmentNumber(), bill.getDueDate(),
+                bill.getOverdueDays() > 0 ? AppClock.today() : bill.getDueDate(), bill.getAmount(), bill.getLateFee());
+        for (Long residentId : apartment.getResidentIds()) {
+            notificationService.createNotification(residentId, reminderMessage,
+                    "Bill: " + bill.getDescription(), "/bills/" + bill.getId() + "/payment");
         }
     }
 
@@ -455,10 +451,11 @@ public class BillService {
         List<Resident> residents = residentRepository.findAllById(apartment.getResidentIds());
 
         String notificationMessage = String.format(com.example.demo.util.VnFormat.VN, 
-                "Thanh toán thành công! %s cho căn hộ %s đã được thanh toán. Số tiền: %,.0f VNĐ.",
+                "Thanh toán thành công! %s cho căn hộ %s đã được thanh toán. Số tiền: %,.0f VNĐ%s.",
                 billName(bill),
                 bill.getApartmentNumber(),
-                bill.getAmount()
+                bill.getTotalDue(),
+                LateFee.paidNote(bill.getLateFee())
         );
 
         for (Resident resident : residents) {
@@ -477,7 +474,7 @@ public class BillService {
      */
     public void sendPaymentMismatchNotice(Bill bill, double received, String transactionId) {
         Apartment apartment = apartmentRepository.findByApartmentNumber(bill.getApartmentNumber());
-        double due = bill.getAmount() == null ? 0 : bill.getAmount();
+        double due = bill.getTotalDue();
         String message = String.format(com.example.demo.util.VnFormat.VN,
                 "CHƯA THANH TOÁN ĐỦ: %s căn hộ %s nhận được %,.0f VNĐ, số phải nộp là %,.0f VNĐ, %s %,.0f VNĐ. "
                         + "Mã giao dịch %s. Vui lòng liên hệ Ban quản lý để được hoàn tiền hoặc nộp bù.",
@@ -503,7 +500,7 @@ public class BillService {
             throw new RuntimeException("Khoản thu đã được thanh toán");
         }
         
-        bill.setStatus(BillStatus.PAID);
+        bill.settle(AppClock.today());
         billRepository.save(bill);
         // US18: cư dân nhận thông báo "thanh toán thành công" cả khi nộp tiền mặt
         sendPaymentConfirmation(bill);

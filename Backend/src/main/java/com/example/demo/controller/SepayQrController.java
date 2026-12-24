@@ -81,7 +81,7 @@ public class SepayQrController {
                 if (!access.canAccessApartment(invoice.getApartmentNumber())) {
                     return ResponseEntity.status(403).build();
                 }
-                String qrCodeUrl = sepayQrService.generateQrCodeUrl(invoice, true);
+                String qrCodeUrl = sepayQrService.generateQrCodeUrl(invoice, true, invoiceService.totalDue(invoice));
                 // Lưu mã tham chiếu và QR để webhook SePay đối soát được
                 invoice.setQrCodeUrl(qrCodeUrl);
                 invoiceService.save(invoice);
@@ -97,7 +97,7 @@ public class SepayQrController {
                 if (!access.canAccessApartment(invoice.getApartmentNumber())) {
                     return ResponseEntity.status(403).build();
                 }
-                String qrCodeUrl = sepayQrService.generateQrCodeUrl(invoice, false);
+                String qrCodeUrl = sepayQrService.generateQrCodeUrl(invoice, false, invoiceService.totalDue(invoice));
                 // Lưu mã tham chiếu và QR để webhook SePay đối soát được
                 invoice.setQrCodeUrl(qrCodeUrl);
                 invoiceService.save(invoice);
