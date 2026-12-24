@@ -134,4 +134,29 @@ class AccountDeletionApiTest {
         assertGone(deletable);
         assertThat(userRepository.existsById(complained.getId())).isTrue();
     }
+
+    /** Mã tài khoản và mã cư dân lệch nhau thì thông báo vẫn phải tới đúng người được chọn. */
+    @Test
+    void notificationReachesTheChosenAccountWhenIdsDiffer() throws Exception {
+        User user = userRepository.findByName("cudan01");
+        Resident profile = new Resident();
+        profile.setFullName("Trần Quốc Bảo");
+        profile = residentRepository.save(profile);
+        user.setResidentId(profile.getId());
+        userRepository.save(user);
+        assertThat(user.getId()).isNotEqualTo(profile.getId());
+
+        MockHttpServletResponse sent = mockMvc.perform(post("/api/admin/send-noti").header("Authorization", admin)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"userIds\":[" + user.getId() + "],\"message\":\"Họp tổ dân phố\"}")).andReturn().getResponse();
+        assertThat(sent.getStatus()).isEqualTo(200);
+        assertThat(notificationRepository.findByResidentAndReadFalse(profile))
+                .extracting(Notification::getMessage).containsExactly("Họp tổ dân phố");
+        assertThat(notificationRepository.findAll()).filteredOn(n -> "Họp tổ dân phố".equals(n.getMessage())).hasSize(1);
+
+        MockHttpServletResponse tooLong = mockMvc.perform(post("/api/admin/send-noti").header("Authorization", admin)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"userIds\":[" + user.getId() + "],\"message\":\"" + "a".repeat(256) + "\"}")).andReturn().getResponse();
+        assertThat(tooLong.getStatus()).isEqualTo(400);
+    }
 }

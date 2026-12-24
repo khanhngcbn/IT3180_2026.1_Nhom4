@@ -142,7 +142,7 @@ const NotificationModal = ({ isOpen, onClose }) => {
     try {
       const token = localStorage.getItem('token');
       const payload = {
-        residentIds: selectedIds,
+        userIds: selectedIds,
         message: message
       };
 
@@ -181,7 +181,7 @@ const NotificationModal = ({ isOpen, onClose }) => {
     } catch (error) {
       toast({
         title: tr('Lỗi', 'Error'),
-        description: tr('Không thể gửi thông báo.', 'Failed to send notification.'),
+        description: error.response?.data?.message || tr('Không thể gửi thông báo.', 'Failed to send notification.'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -211,6 +211,7 @@ const NotificationModal = ({ isOpen, onClose }) => {
             <Textarea
               value={message}
               onChange={(e) => setMessage(e.target.value)}
+              maxLength={255}
               variant="auth"
               fontSize="sm"
               mb="24px"

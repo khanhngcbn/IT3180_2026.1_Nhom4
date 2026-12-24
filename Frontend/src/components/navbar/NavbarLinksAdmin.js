@@ -99,6 +99,7 @@ export default function HeaderLinks(props) {
           Authorization: `Bearer ${token}`,
         },
       });
+      if (!response.ok) return;
       const data = await response.json();
 
       // Chỉ báo các thông báo chưa từng hiện (nhớ theo tài khoản), để chuyển trang không báo lại
@@ -125,10 +126,17 @@ export default function HeaderLinks(props) {
   useEffect(() => {
     fetchNotifications();
 
-    // Poll every 3 minutes (180,000 ms)
-    const interval = setInterval(fetchNotifications, 180000);
+    // Tải lại mỗi 30 giây khi tab đang mở, và ngay khi quay lại tab
+    const refreshIfVisible = () => {
+      if (document.visibilityState === 'visible') fetchNotifications();
+    };
+    const interval = setInterval(refreshIfVisible, 30000);
+    document.addEventListener('visibilitychange', refreshIfVisible);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener('visibilitychange', refreshIfVisible);
+    };
   }, [fetchNotifications]);
 
   // Handle mark all read

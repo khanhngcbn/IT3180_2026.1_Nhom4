@@ -39,11 +39,14 @@ const NotificationModal = ({ isOpen, onClose }) => {
   const toast = useToast();
 
   useEffect(() => {
+    // Hộp thoại luôn nằm sẵn trong trang, nên đọc danh sách đã chọn mỗi lần mở
+    if (!isOpen) return;
     const storedIds = JSON.parse(localStorage.getItem('ids') || '[]');
+    localStorage.removeItem('ids');
     setSelectedIds(storedIds);
     fetchUsers(storedIds);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [isOpen]);
 
   const fetchUsers = async (storedIds = []) => {
     setIsFetching(true);
@@ -140,7 +143,7 @@ const NotificationModal = ({ isOpen, onClose }) => {
     try {
       const token = localStorage.getItem('token');
       const payload = {
-        residentIds: selectedIds,
+        userIds: selectedIds,
         message: message
       };
 
@@ -179,7 +182,7 @@ const NotificationModal = ({ isOpen, onClose }) => {
     } catch (error) {
       toast({
         title: tr('Lỗi', 'Error'),
-        description: tr('Gửi thông báo thất bại.', 'Failed to send notification.'),
+        description: error.response?.data?.message || tr('Gửi thông báo thất bại.', 'Failed to send notification.'),
         status: 'error',
         duration: 3000,
         isClosable: true,
@@ -209,6 +212,7 @@ const NotificationModal = ({ isOpen, onClose }) => {
             <Textarea
               value={message}
               onChange={(e) => setMessage(e.target.value)}
+              maxLength={255}
               variant="auth"
               fontSize="sm"
               mb="24px"
